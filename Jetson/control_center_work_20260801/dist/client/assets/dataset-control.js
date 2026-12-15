@@ -1,1 +1,158 @@
-(()=>{if(document.getElementById("onmom-dataset-control"))return;const box=document.createElement("section");box.id="onmom-dataset-control";box.innerHTML='<div class="odc-head"><div><strong>\uc0c1\ub2f4 \ub370\uc774\ud130\uc14b</strong><small>\uc2e4\ub370\uc774\ud130 / 21\uc77c \ud569\uc131 \uc2dc\ub098\ub9ac\uc624</small></div><button type="button" aria-label="\uc811\uae30">\u2212</button></div><div class="odc-body"><label>\ud65c\uc131 \ub370\uc774\ud130\uc14b<select aria-label="\uc0c1\ub2f4 \ub370\uc774\ud130\uc14b \uc120\ud0dd"></select></label><p class="odc-status" role="status">\ubd88\ub7ec\uc624\ub294 \uc911...</p><p class="odc-note"></p></div>';document.body.append(box);const body=box.querySelector(".odc-body"),toggle=box.querySelector("button"),select=box.querySelector("select"),status=box.querySelector(".odc-status"),note=box.querySelector(".odc-note");const request=async(path,options)=>{const response=await fetch(path,options);const data=await response.json();if(!response.ok)throw new Error(data.error||data.detail||"request failed");return data};const load=async()=>{status.textContent="\ubd88\ub7ec\uc624\ub294 \uc911...";select.disabled=true;try{const data=await request("/api/counseling/datasets"),active=data.active_dataset||{},datasets=Array.isArray(data.datasets)?data.datasets:[];select.replaceChildren();for(const item of datasets){const option=document.createElement("option");option.value=item.id;option.textContent=item.label||item.id;option.selected=item.id===active.id;select.append(option)}status.textContent=(active.label||active.id||"\uc5c6\uc74c")+" \ud65c\uc131";note.textContent=active.id==="default"?"\uc2e4\ub370\uc774\ud130 \ubaa8\ub2c8\ud130\ub9c1 \uc911":"\ud569\uc131 \uc2dc\ub098\ub9ac\uc624 \uc120\ud0dd\ub428 \u00b7 \uc790\ub3d9 \ub2a5\ub3d9 \ubc1c\ud654 \ucc28\ub2e8";note.dataset.scenario=active.id==="default"?"false":"true";select.disabled=false}catch(error){status.textContent="\ub370\uc774\ud130\uc14b\uc744 \ubd88\ub7ec\uc624\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.";note.textContent=error.message}};select.addEventListener("change",async()=>{select.disabled=true;status.textContent="\ubcc0\uacbd \uc911...";try{await request("/api/counseling/datasets/select",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dataset_id:select.value})});await load()}catch(error){status.textContent="\ubcc0\uacbd\ud558\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4.";note.textContent=error.message;select.disabled=false}});toggle.addEventListener("click",()=>{const collapsed=body.hidden=!body.hidden;toggle.textContent=collapsed?"+":"\u2212";toggle.setAttribute("aria-label",collapsed?"\ud3bc\uce58\uae30":"\uc811\uae30")});load()})();
+(() => {
+  if (document.getElementById("onmom-dataset-control")) return;
+
+  const box = document.createElement("section");
+  box.id = "onmom-dataset-control";
+  box.innerHTML = `
+    <div class="odc-head">
+      <div><strong>상담 테스트</strong><small>수면 코치 데이터와 능동 발화</small></div>
+      <button type="button" aria-label="접기">−</button>
+    </div>
+    <div class="odc-body">
+      <label>활성 데이터셋<select class="odc-dataset" aria-label="상담 데이터셋 선택"></select></label>
+      <p class="odc-status" role="status">불러오는 중...</p>
+      <p class="odc-note"></p>
+      <div class="odc-divider"></div>
+      <label>강제 테스트 시나리오<select class="odc-scenario" aria-label="능동 발화 시나리오 선택"></select></label>
+      <button class="odc-run" type="button">선택한 능동 발화 테스트</button>
+      <p class="odc-test-status" role="status">실제 시간을 기다리지 않고 현재 상담 세션으로 보냅니다.</p>
+    </div>`;
+  const loading = document.createElement("div");
+  loading.id = "onmom-dataset-loading";
+  loading.hidden = true;
+  loading.setAttribute("role", "status");
+  loading.setAttribute("aria-live", "polite");
+  loading.innerHTML = `
+    <div class="odl-card">
+      <span class="odl-spinner" aria-hidden="true"></span>
+      <strong>시나리오 분석 중...</strong>
+      <small class="odl-detail"></small>
+    </div>`;
+  document.body.append(box, loading);
+
+  const body = box.querySelector(".odc-body");
+  const toggle = box.querySelector(".odc-head button");
+  const dataset = box.querySelector(".odc-dataset");
+  const scenario = box.querySelector(".odc-scenario");
+  const run = box.querySelector(".odc-run");
+  const status = box.querySelector(".odc-status");
+  const note = box.querySelector(".odc-note");
+  const testStatus = box.querySelector(".odc-test-status");
+  const loadingDetail = loading.querySelector(".odl-detail");
+
+  const setAnalyzing = (busy, label = "") => {
+    loading.hidden = !busy;
+    loadingDetail.textContent = busy ? `${label} 데이터를 분석하고 있습니다.` : "";
+    document.body.setAttribute("aria-busy", String(busy));
+  };
+
+  const request = async (path, options) => {
+    const response = await fetch(path, options);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || data.detail || "request failed");
+    return data;
+  };
+
+  const loadDatasets = async () => {
+    dataset.disabled = true;
+    status.textContent = "불러오는 중...";
+    try {
+      const data = await request("/api/counseling/datasets");
+      const active = data.active_dataset || {};
+      dataset.replaceChildren();
+      for (const item of Array.isArray(data.datasets) ? data.datasets : []) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.label || item.id;
+        option.selected = item.id === active.id;
+        dataset.append(option);
+      }
+      status.textContent = `${active.label || active.id || "없음"} 활성`;
+      note.textContent = active.id === "default"
+        ? "실데이터 모니터링 중"
+        : "합성 시나리오 선택됨 · 자동 능동 발화 차단";
+      note.dataset.scenario = active.id === "default" ? "false" : "true";
+    } catch (error) {
+      status.textContent = "데이터셋을 불러오지 못했습니다.";
+      note.textContent = error.message;
+    } finally {
+      dataset.disabled = false;
+    }
+  };
+
+  const loadScenarios = async () => {
+    scenario.disabled = true;
+    run.disabled = true;
+    try {
+      const data = await request("/api/counseling/policy");
+      scenario.replaceChildren();
+      for (const item of Array.isArray(data.test_scenarios) ? data.test_scenarios : []) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.label || item.id;
+        option.title = item.description || "";
+        scenario.append(option);
+      }
+      if (!scenario.options.length) throw new Error("사용 가능한 테스트가 없습니다.");
+      scenario.value = Array.from(scenario.options).some(item => item.value === "bedtime_light")
+        ? "bedtime_light"
+        : scenario.options[0].value;
+      scenario.disabled = false;
+      run.disabled = false;
+    } catch (error) {
+      testStatus.textContent = `테스트 목록 오류: ${error.message}`;
+    }
+  };
+
+  dataset.addEventListener("change", async () => {
+    const label = dataset.options[dataset.selectedIndex]?.textContent || dataset.value;
+    dataset.disabled = true;
+    status.textContent = "변경 중...";
+    setAnalyzing(true, label);
+    try {
+      await request("/api/counseling/datasets/select", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dataset_id: dataset.value }),
+      });
+      await loadDatasets();
+    } catch (error) {
+      status.textContent = "변경하지 못했습니다.";
+      note.textContent = error.message;
+      dataset.disabled = false;
+    } finally {
+      setAnalyzing(false);
+    }
+  });
+
+  run.addEventListener("click", async () => {
+    const label = scenario.options[scenario.selectedIndex]?.textContent || scenario.value;
+    if (!window.confirm(`${label} 테스트를 현재 상담 세션으로 보내시겠습니까?`)) return;
+    run.disabled = true;
+    testStatus.textContent = "LLM이 능동 대화 문장을 만드는 중...";
+    try {
+      const data = await request("/api/counseling/proactive-test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scenario: scenario.value }),
+      });
+      const delivery = data.delivery || {};
+      testStatus.textContent = delivery.created
+        ? `전달 완료: ${delivery.text || delivery.event_id}`
+        : "동일한 테스트가 이미 대기 중입니다.";
+    } catch (error) {
+      testStatus.textContent = `테스트 실패: ${error.message}`;
+    } finally {
+      run.disabled = false;
+    }
+  });
+
+  toggle.addEventListener("click", () => {
+    const collapsed = body.hidden = !body.hidden;
+    toggle.textContent = collapsed ? "+" : "−";
+    toggle.setAttribute("aria-label", collapsed ? "펼치기" : "접기");
+  });
+
+  loadDatasets();
+  loadScenarios();
+})();

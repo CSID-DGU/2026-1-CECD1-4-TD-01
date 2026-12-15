@@ -2,7 +2,6 @@ package com.example.counseling
 
 import android.Manifest
 import android.app.Activity
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -35,6 +34,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -69,11 +69,8 @@ import com.example.counseling.llm.ChatMessage
 import com.example.counseling.llm.ChatRole
 import com.example.counseling.llm.EngineStatus
 import com.example.counseling.llm.LiteRtLmCounselingEngine
-import com.example.counseling.voiceemotion.LiteRtVoiceEmotionAnalyzer
-import com.example.counseling.voiceemotion.VoiceEmotionResult
-import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.io.File
 import java.util.Locale
 
 @Composable
@@ -90,12 +87,7 @@ fun ChatScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val liteRtEngine = remember { LiteRtLmCounselingEngine(context.applicationContext) }
-    val voiceEmotionAnalyzer = remember { LiteRtVoiceEmotionAnalyzer(context.applicationContext) }
-    val jetsonAdaptiveClient = remember { JetsonAdaptiveContextClient() }
-    val jetsonDerivedClient = remember { JetsonDerivedInsightClient() }
-    val pendingJetsonOutcomeStore = remember {
-        PendingJetsonOutcomeStore(context.applicationContext)
-    }
+    val modelDownloader = remember { LiteRtModelDownloader(context.applicationContext) }
     val sessionStore = remember { ChatSessionStore(context.applicationContext) }
     val memoryStore = remember { ChatMemoryStore(context.applicationContext) }
     val imeBottomPadding = 0.dp
@@ -103,13 +95,15 @@ fun ChatScreen(
         mutableStateListOf(
             ChatMessage(
                 role = ChatRole.Assistant,
-                content = "모델 로드를 눌러 gemma-4-E4B-it.litertlm 파일을 선택해 주세요. 로드가 끝나면 바로 대화할 수 있습니다.",
+                content = "안녕하세요. 오늘 마음은 어떤가요? 편한 말부터 천천히 들려주세요.",
             ),
         )
     }
     val importantMemories = remember { mutableStateListOf<String>() }
 
-    var status by remember { mutableStateOf(EngineStatus(false, "모델 파일을 선택해 주세요.")) }
+    var status by remember { mutableStateOf(EngineStatus(false, "상담 모델을 준비해 주세요.")) }
+    var modelDownload by remember { mutableStateOf<ModelDownloadSnapshot?>(null) }
+    var selectedModel by remember { mutableStateOf(LiteRtModelOption.E2B) }
     var input by remember { mutableStateOf("") }
     var systemPrompt by remember { mutableStateOf(defaultUserCustomInstruction) }
     var showSystemPrompt by remember { mutableStateOf(false) }
@@ -117,20 +111,17 @@ fun ChatScreen(
     var promptPreview by remember { mutableStateOf<PromptPreviewState?>(null) }
     var showMemories by remember { mutableStateOf(false) }
     var showChatSettings by remember { mutableStateOf(false) }
-    var showJetsonSync by remember { mutableStateOf(false) }
+    var showModelChooser by remember { mutableStateOf(false) }
     var attachedAudioPath by remember { mutableStateOf<String?>(null) }
     var attachmentLabel by remember { mutableStateOf<String?>(null) }
     var thinkingMode by remember { mutableStateOf(ThinkingMode.Auto) }
     var includeHealthContext by remember { mutableStateOf(false) }
-    var includePhenotypeContext by remember { mutableStateOf(false) }
-    var includeGalleryAnalysisContext by remember { mutableStateOf(false) }
+    var includePhenotypeContext by remember { mutableStateOf(true) }
+    var includeGalleryAnalysisContext by remember { mutableStateOf(true) }
     var healthContextPeriod by remember { mutableStateOf(HealthPeriod.Week) }
     var directAttachmentMode by remember { mutableStateOf(true) }
     var chatFontSize by remember { mutableStateOf(ChatFontSize.Normal) }
     var currentSessionId by remember { mutableStateOf(ChatMemoryStore.DEFAULT_SESSION_ID) }
-    var pendingJetsonOutcome by remember {
-        mutableStateOf(pendingJetsonOutcomeStore.load())
-    }
     var showSessionList by remember { mutableStateOf(false) }
     var sessionSummaries by remember { mutableStateOf<List<ChatSessionSummary>>(emptyList()) }
     var isThinking by remember { mutableStateOf(false) }
@@ -140,6 +131,57 @@ fun ChatScreen(
     var isLoadingModel by remember { mutableStateOf(false) }
     var chromeLockedHidden by remember { mutableStateOf(false) }
     val listState = rememberLazyListState()
+
+    suspend fun monitorModelDownload(download: ActiveModelDownload) {
+        isLoadingModel = true
+        selectedModel = download.model
+        while (true) {
+            val snapshot = modelDownloader.query(download.id)
+            modelDownload = snapshot
+            if (snapshot == null) {
+                status = EngineStatus(false, "다운로드 정보를 찾지 못했습니다. 다시 시도해 주세요.")
+                modelDownloader.forget(download)
+                isLoadingModel = false
+                break
+            }
+            if (snapshot.isFailed) {
+                status = EngineStatus(false, "모델 다운로드에 실패했습니다. 네트워크를 확인하고 다시 시도해 주세요.")
+                modelDownloader.forget(download)
+                isLoadingModel = false
+                break
+            }
+            if (snapshot.isComplete) {
+                status = EngineStatus(false, "${download.model.name} 모델을 확인하고 있습니다...")
+                val verified = modelDownloader.verifyModel(download.model)
+                modelDownloader.forget(download)
+                status = if (verified) {
+                    liteRtEngine.initialize()
+                } else {
+                    modelDownloader.modelFile(download.model).delete()
+                    EngineStatus(false, "모델 확인에 실패했습니다. 다시 다운로드해 주세요.")
+                }
+                isLoadingModel = false
+                break
+            }
+            val progress = snapshot.progressPercent?.let { "$it%" }.orEmpty()
+            status = EngineStatus(false, "${download.model.name} 모델 다운로드 중 $progress".trim())
+            delay(1_000)
+        }
+    }
+
+    fun startModelDownload(model: LiteRtModelOption) {
+        selectedModel = model
+        runCatching { modelDownloader.start(model) }
+            .onSuccess { download ->
+                selectedModel = download.model
+                showModelChooser = false
+                scope.launch { monitorModelDownload(download) }
+            }
+            .onFailure { error ->
+                isLoadingModel = false
+                status = EngineStatus(false, "모델 다운로드를 시작하지 못했습니다: ${error.message ?: "저장 공간과 네트워크를 확인해 주세요."}")
+            }
+    }
 
     fun loadSelectedModel(uri: Uri) {
         isLoadingModel = true
@@ -460,7 +502,10 @@ fun ChatScreen(
             onToggleDirectAttachmentMode = { directAttachmentMode = !directAttachmentMode },
             chatFontSize = chatFontSize,
             onChatFontSizeChange = { chatFontSize = it },
-            onLoadModel = { modelPicker.launch(arrayOf("*/*")) },
+            onLoadModel = {
+                showChatSettings = false
+                showModelChooser = true
+            },
             onShowSystemPrompt = {
                 showPromptOverview = true
                 loadPromptPreview()
@@ -479,17 +524,17 @@ fun ChatScreen(
             },
             onExportSession = { exportSession.launch("counseling_session.json") },
             onImportSession = { importSession.launch(arrayOf("application/json", "text/*", "*/*")) },
-            onShowJetsonSync = {
-                showChatSettings = false
-                showJetsonSync = true
-            },
             onDismiss = { showChatSettings = false },
         )
     }
-    if (showJetsonSync) {
-        JetsonSyncDialog(
-            developerMode = !presentationMode,
-            onDismiss = { showJetsonSync = false },
+    if (showModelChooser) {
+        ModelChoiceDialog(
+            selectedModel = selectedModel,
+            isBusy = isLoadingModel,
+            onSelectModel = { selectedModel = it },
+            onDownload = { startModelDownload(selectedModel) },
+            onPickModel = { modelPicker.launch(arrayOf("*/*")) },
+            onDismiss = { showModelChooser = false },
         )
     }
     if (showSessionList) {
@@ -529,10 +574,18 @@ fun ChatScreen(
             memoryStore.reindexSession(messages.toList(), currentSessionId)
             sessionSummaries = sessionStore.listSessions()
         }
-        status = EngineStatus(false, "모델 파일을 선택해 주세요.")
+        isLoadingModel = true
+        status = EngineStatus(false, "저장된 상담 모델을 확인하고 있습니다...")
+        status = liteRtEngine.initialize()
+        isLoadingModel = false
+        modelDownloader.activeDownload()?.let { download ->
+            selectedModel = download.model
+            monitorModelDownload(download)
+        }
     }
 
-    val busyRowVisible = isGenerating || isLoadingModel
+    val isDownloadingModel = modelDownload?.let { !it.isComplete && !it.isFailed } == true
+    val busyRowVisible = isGenerating || (isLoadingModel && !isDownloadingModel)
     LaunchedEffect(messages.size, busyRowVisible) {
         if (messages.isNotEmpty()) {
             listState.animateScrollToItem(if (busyRowVisible) messages.size else messages.lastIndex)
@@ -591,7 +644,6 @@ fun ChatScreen(
             runCatching {
                 activeAudioRecording?.recorder?.stop()
                 activeAudioRecording?.recorder?.release()
-                voiceEmotionAnalyzer.close()
             }
         }
     }
@@ -626,6 +678,19 @@ fun ChatScreen(
             contentPadding = PaddingValues(start = 16.dp, top = 14.dp, end = 16.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(11.dp),
         ) {
+            if (!status.isModelLoaded || isDownloadingModel) {
+                item {
+                    ModelSetupCard(
+                        statusMessage = status.message,
+                        download = modelDownload,
+                        isBusy = isLoadingModel,
+                        selectedModel = selectedModel,
+                        onSelectModel = { selectedModel = it },
+                        onDownload = { startModelDownload(selectedModel) },
+                        onPickModel = { modelPicker.launch(arrayOf("*/*")) },
+                    )
+                }
+            }
             items(messages) { message ->
                 MessageBubble(message = message, fontSize = chatFontSize)
             }
@@ -704,16 +769,7 @@ fun ChatScreen(
                 val usePresentationMode = presentationMode
 
                 scope.launch {
-                    var currentVoiceEmotionState: JetsonEmotionState? = null
-                    val analyzedUserMessage = rawUserMessage.withVoiceEmotionContext(
-                        context = context,
-                        voiceEmotionAnalyzer = voiceEmotionAnalyzer,
-                        onAnalyzed = { result ->
-                            currentVoiceEmotionState = result.toJetsonEmotionState()
-                        },
-                    ) { message ->
-                        status = EngineStatus(status.isModelLoaded, message)
-                    }
+                    val analyzedUserMessage = rawUserMessage
                     val visibleUserMessage = if (usePresentationMode) {
                         rawUserMessage.copy(
                             attachmentLabel = when {
@@ -769,90 +825,6 @@ fun ChatScreen(
                     } else {
                         null
                     }
-                    val jetsonSettings = JetsonSyncSettingsStore(context)
-                    val jetsonEndpoint = jetsonSettings.loadEndpoint()
-                    val jetsonToken = jetsonSettings.loadToken()
-                    val jetsonConfigured = jetsonToken.isNotBlank()
-                    if (
-                        pendingJetsonOutcome?.conversationSessionId != currentSessionId ||
-                        pendingJetsonOutcome?.isWithinOutcomeWindow(System.currentTimeMillis()) == false
-                    ) {
-                        pendingJetsonOutcome = null
-                        pendingJetsonOutcomeStore.save(null)
-                    }
-                    val usableVoiceEmotion =
-                        currentVoiceEmotionState?.takeIf {
-                            it.confidence >=
-                                JetsonAdaptiveClientPolicy.MIN_USABLE_EMOTION_CONFIDENCE
-                        }
-                    val observedEmotion = usableVoiceEmotion
-                        ?: inferJetsonTextEmotionState(
-                            text = rawUserMessage.content,
-                        )?.takeIf {
-                            it.confidence >=
-                                JetsonAdaptiveClientPolicy.MIN_USABLE_EMOTION_CONFIDENCE
-                        }
-                    val observedEmotionModality = when {
-                        usableVoiceEmotion != null -> "VOICE"
-                        observedEmotion != null -> "TEXT"
-                        else -> null
-                    }
-                    val previousPending = pendingJetsonOutcome
-                    val outcomeDeferred = if (
-                        jetsonConfigured &&
-                        observedEmotion != null &&
-                        previousPending != null
-                    ) {
-                        async {
-                            runCatching {
-                                jetsonAdaptiveClient.sendOutcome(
-                                    context = context,
-                                    rawEndpoint = jetsonEndpoint,
-                                    token = jetsonToken,
-                                    pending = previousPending,
-                                    after = observedEmotion,
-                                )
-                            }.getOrDefault(false)
-                        }
-                    } else {
-                        null
-                    }
-                    val adaptiveContextDeferred = if (jetsonConfigured) {
-                        async {
-                            runCatching {
-                                jetsonAdaptiveClient.fetch(
-                                    context = context,
-                                    rawEndpoint = jetsonEndpoint,
-                                    token = jetsonToken,
-                                    topicDomains = inferJetsonTopicDomains(rawUserMessage.content),
-                                    currentEmotion = observedEmotion,
-                                )
-                            }.getOrNull()
-                        }
-                    } else {
-                        null
-                    }
-                    if (jetsonConfigured) {
-                        launch {
-                            runCatching {
-                                jetsonDerivedClient.sendLatest(
-                                    context = context,
-                                    rawEndpoint = jetsonEndpoint,
-                                    token = jetsonToken,
-                                    refreshLocalSummaries = true,
-                                    connectTimeoutMillis = 1_500,
-                                    readTimeoutMillis = 2_500,
-                                )
-                            }
-                        }
-                    }
-                    val adaptiveContextResult = adaptiveContextDeferred?.await()
-                    if (outcomeDeferred?.await() == true &&
-                        pendingJetsonOutcome?.outcomeId == previousPending?.outcomeId
-                    ) {
-                        pendingJetsonOutcome = null
-                        pendingJetsonOutcomeStore.save(null)
-                    }
                     val relevantMemories = memoryStore
                         .searchRelevant(text, sessionId = currentSessionId)
                         .filterNot { it.role == ChatRole.User && it.content == visibleUserMessage.content }
@@ -864,13 +836,9 @@ fun ChatScreen(
                         .withHealthContext(healthContext)
                         .withPhenotypeContext(phenotypeContext)
                         .withGalleryAnalysisContext(galleryAnalysisContext)
-                        .withJetsonAdaptiveContext(adaptiveContextResult?.promptContext)
                         .withThinkingInstruction(useThinking)
                         .toList()
                     liteRtEngine.setDirectAttachmentMode(directAttachmentMode || usePresentationMode)
-                    val responseStrategies = adaptiveContextResult
-                        ?.recommendedStrategies
-                        .orEmpty()
                     val reply = liteRtEngine.generateStreaming(promptMessages) { partial ->
                         messages[assistantIndex] = ChatMessage(ChatRole.Assistant, stripInternalThinking(partial))
                     }
@@ -879,52 +847,6 @@ fun ChatScreen(
                         stripInternalThinking(reply).ifBlank { "응답이 비어 있습니다." },
                     )
                     messages[assistantIndex] = finalAssistantMessage
-                    if (
-                        jetsonConfigured &&
-                        pendingJetsonOutcome == null
-                    ) {
-                        observedEmotion?.let { emotion ->
-                            val fallbackStrategies = when {
-                                emotion.valence >=
-                                    JetsonAdaptiveClientPolicy.POSITIVE_FALLBACK_VALENCE -> {
-                                    listOf("POSITIVE_REINFORCEMENT", "OPEN_QUESTION")
-                                }
-                                emotion.arousal >=
-                                    JetsonAdaptiveClientPolicy.HIGH_AROUSAL_FALLBACK -> {
-                                    listOf("EMPATHIC_REFLECTION", "GROUNDING")
-                                }
-                                else -> {
-                                    listOf("EMPATHIC_REFLECTION", "OPEN_QUESTION")
-                                }
-                            }
-                            pendingJetsonOutcome = PendingJetsonOutcome(
-                                conversationSessionId = currentSessionId,
-                                startedAt = emotion.observedAt,
-                                before = emotion,
-                                strategies = responseStrategies.ifEmpty { fallbackStrategies },
-                                responseStyle = adaptiveContextResult?.responseStyle,
-                            )
-                            pendingJetsonOutcomeStore.save(pendingJetsonOutcome)
-                        }
-                    }
-                    if (jetsonConfigured) {
-                        launch {
-                            runCatching {
-                                jetsonAdaptiveClient.sendConversationTurn(
-                                    context = context,
-                                    rawEndpoint = jetsonEndpoint,
-                                    token = jetsonToken,
-                                    topicDomains = inferJetsonTopicDomains(rawUserMessage.content),
-                                    currentEmotion = observedEmotion,
-                                    emotionModality = observedEmotionModality,
-                                    strategies = responseStrategies,
-                                    hasAudio = rawUserMessage.audioPath != null,
-                                    userMessageLength = rawUserMessage.content.length,
-                                    assistantMessageLength = finalAssistantMessage.content.length,
-                                )
-                            }
-                        }
-                    }
                     sessionStore.saveLastSession(messages.toList(), systemPrompt, importantMemories.toList(), currentSessionId)
                     memoryStore.reindexSession(messages.toList(), currentSessionId)
                     sessionSummaries = sessionStore.listSessions()
@@ -949,6 +871,120 @@ fun ChatScreen(
         )
     }
 }
+
+@Composable
+private fun ModelSetupCard(
+    statusMessage: String,
+    selectedModel: LiteRtModelOption,
+    onSelectModel: (LiteRtModelOption) -> Unit,
+    download: ModelDownloadSnapshot?,
+    isBusy: Boolean,
+    onDownload: () -> Unit,
+    onPickModel: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.primaryContainer,
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text("상담 모델 준비", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "원하는 크기를 고르세요. 처음 한 번만 내려받고 이후 대화는 기기 안에서 처리됩니다.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            ModelOptionSelector(
+                selectedModel = selectedModel,
+                enabled = !isBusy,
+                onSelectModel = onSelectModel,
+            )
+            download?.progressPercent?.let { progress ->
+                LinearProgressIndicator(
+                    progress = { progress / 100f },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text("$progress%", style = MaterialTheme.typography.labelMedium)
+            }
+            Text(
+                statusMessage,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                onClick = onDownload,
+                enabled = !isBusy,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(16.dp),
+            ) {
+                Text(if (isBusy) "준비 중..." else "${selectedModel.name} · ${selectedModel.displaySize} 다운로드")
+            }
+            TextButton(onClick = onPickModel, enabled = !isBusy) {
+                Text("이미 받은 모델 파일 사용")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelOptionSelector(
+    selectedModel: LiteRtModelOption,
+    enabled: Boolean,
+    onSelectModel: (LiteRtModelOption) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LiteRtModelOption.entries.forEach { option ->
+            OutlinedButton(
+                onClick = { onSelectModel(option) },
+                enabled = enabled,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+            ) {
+                Text(
+                    text = "${if (option == selectedModel) "✓ " else ""}${option.title}\n${option.description} · ${option.displaySize}",
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelChoiceDialog(
+    selectedModel: LiteRtModelOption,
+    isBusy: Boolean,
+    onSelectModel: (LiteRtModelOption) -> Unit,
+    onDownload: () -> Unit,
+    onPickModel: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("상담 모델 선택") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text("E4B는 저장공간과 메모리를 더 사용합니다.")
+                ModelOptionSelector(selectedModel, !isBusy, onSelectModel)
+                TextButton(onClick = onPickModel, enabled = !isBusy) {
+                    Text("이미 받은 모델 파일 사용")
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = onDownload, enabled = !isBusy) {
+                Text(if (isBusy) "준비 중..." else "${selectedModel.name} 다운로드")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("닫기") }
+        },
+    )
+}
+
+
+
 
 @Composable
 private fun UserPresentationHeader(
@@ -999,7 +1035,7 @@ private fun UserPresentationHeader(
                             text = if (modelReady) {
                                 "편하게 적거나 말해 주세요. 차분히 함께 정리해 볼게요."
                             } else {
-                                "상담 준비 파일을 선택하면 대화를 시작할 수 있어요."
+                                "상담 모델을 한 번 내려받으면 바로 대화를 시작할 수 있어요."
                             },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1105,40 +1141,5 @@ private fun DemoContextChip(text: String) {
             fontWeight = FontWeight.SemiBold,
         )
     }
-}
-
-private suspend fun ChatMessage.withVoiceEmotionContext(
-    context: Context,
-    voiceEmotionAnalyzer: LiteRtVoiceEmotionAnalyzer,
-    onAnalyzed: (VoiceEmotionResult) -> Unit = {},
-    updateStatus: (String) -> Unit,
-): ChatMessage {
-    val audio = audioPath?.let { File(it) }?.takeIf { it.exists() && it.length() > 44L }
-        ?: return this
-    updateStatus("음성 감정 분석 중입니다...")
-    val result = runCatching {
-        voiceEmotionAnalyzer.analyze(audio)
-    }.getOrNull()
-    if (result == null) {
-        updateStatus("음성 감정 모델을 찾지 못했거나 분석에 실패했습니다. 음성 첨부만 전달합니다.")
-        return this
-    }
-    onAnalyzed(result)
-    val contextText = voiceEmotionAnalyzer.buildPromptContext(result)
-    runCatching { storeLatestVoiceEmotionInsight(context, contextText) }
-    updateStatus("음성 감정 분석 완료: ${result.displaySummary()} · ${result.probabilitySummary()}")
-    val visibleLabel = listOfNotNull(
-        attachmentLabel,
-        result.displaySummary(),
-    ).joinToString(" · ")
-    return copy(
-        attachmentLabel = visibleLabel,
-        content = """
-            $contextText
-
-            [사용자 입력]
-            ${content.trim()}
-        """.trimIndent(),
-    )
 }
 

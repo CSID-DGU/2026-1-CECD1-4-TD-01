@@ -1,8 +1,7 @@
-from typing import Any
-
+﻿from typing import Any
+import json
 import httpx
 from PySide6.QtCore import QThread, Signal
-
 
 class ApiWorker(QThread):
     succeeded = Signal(str, object)
@@ -44,3 +43,32 @@ class ApiWorker(QThread):
         except Exception as exc:
             self.failed.emit(self.operation, str(exc))
 
+
+class SseWorker(QThread):
+    transcript_received = Signal(str)
+    
+    def __init__(self, base_url: str, session_id: str):
+        super().__init__()
+        self.base_url = base_url.rstrip("/")
+        self.session_id = session_id
+        self._running = True
+
+    def run(self) -> None:
+        try:
+            with httpx.stream("GET", f"{self.base_url}/voice/auto/events", params={"session_id": self.session_id}, timeout=None) as r:
+                for line in r.iter_lines():
+                    if not self._running:
+                        break
+                    if line.startswith("data: "):
+                        data_str = line[len("data: "):]
+                        try:
+                            payload = json.loads(data_str)
+                            if "transcript" in payload:
+                                self.transcript_received.emit(payload["transcript"])
+                        except Exception:
+                            pass
+        except Exception:
+            pass
+
+    def stop(self) -> None:
+        self._running = False

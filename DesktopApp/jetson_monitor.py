@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import queue
 import sys
 import threading
 import urllib.error
@@ -62,6 +63,14 @@ def local_time(value: str) -> str:
         return "--:--:--"
 
 
+def is_unspoken_session_opening(message: dict[str, Any], first_event: bool) -> bool:
+    return (
+        first_event
+        and message.get("role") == "assistant"
+        and str(message.get("source", "")).startswith("proactive:")
+    )
+
+
 class MonitorApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
@@ -73,8 +82,10 @@ class MonitorApp:
         self.llm = tk.StringVar(value="-")
         self.current_session: str | None = None
         self.after_id = 0
+        self.first_event = True
         self.fetching = False
         self.closed = False
+        self.results = queue.SimpleQueue()
         self._build()
         self.root.protocol("WM_DELETE_WINDOW", self._close)
         self.root.after(50, self._poll)
@@ -122,18 +133,35 @@ class MonitorApp:
     def _poll(self) -> None:
         if self.closed:
             return
+        while True:
+            try:
+                base_url, snapshot, error = self.results.get_nowait()
+            except queue.Empty:
+                break
+            self.fetching = False
+            if base_url != self.url.get():
+                continue
+            if error:
+                self._show_error(error)
+            else:
+                self._apply(snapshot)
         if not self.fetching:
             self.fetching = True
-            threading.Thread(target=self._fetch, daemon=True).start()
+            base_url = self.url.get()
+            threading.Thread(
+                target=self._fetch,
+                args=(base_url, self.after_id),
+                daemon=True,
+            ).start()
         self.root.after(POLL_MS, self._poll)
 
-    def _fetch(self) -> None:
+    def _fetch(self, base_url: str, after_id: int) -> None:
         try:
-            snapshot = fetch_snapshot(self.url.get(), self.after_id)
+            snapshot = fetch_snapshot(base_url, after_id)
         except (RuntimeError, ValueError) as exc:
-            self.root.after(0, self._show_error, str(exc))
+            self.results.put((base_url, None, str(exc)))
             return
-        self.root.after(0, self._apply, snapshot)
+        self.results.put((base_url, snapshot, None))
 
     def _apply(self, snapshot: dict[str, Any]) -> None:
         self.fetching = False
@@ -142,6 +170,7 @@ class MonitorApp:
         if isinstance(session_id, str) and session_id != self.current_session:
             self.current_session = session_id
             self.after_id = 0
+            self.first_event = True
             self._clear_chat()
         self.session.set(str(session_id or "-"))
         status = snapshot.get("llm")
@@ -155,6 +184,10 @@ class MonitorApp:
                 if message_id <= self.after_id:
                     continue
                 self.after_id = message_id
+                if is_unspoken_session_opening(message, self.first_event):
+                    self.first_event = False
+                    continue
+                self.first_event = False
                 self._append_message(message)
 
     def _append_message(self, message: dict[str, Any]) -> None:
@@ -176,6 +209,7 @@ class MonitorApp:
     def _reconnect(self) -> None:
         self.current_session = None
         self.after_id = 0
+        self.first_event = True
         self.connection.set("다시 연결 중")
         self._clear_chat()
 
@@ -191,6 +225,12 @@ class MonitorApp:
 
 def self_test() -> None:
     assert normalized_url(" http://100.93.236.68:8000/ ") == "http://100.93.236.68:8000"
+    assert is_unspoken_session_opening(
+        {"role": "assistant", "source": "proactive:session:opening"}, True
+    )
+    assert not is_unspoken_session_opening(
+        {"role": "assistant", "source": "proactive:dashboard_test:topic"}, False
+    )
     assert llm_label({"state": "sleeping", "inflight": 0}) == "수면"
     assert llm_label({"state": "ready", "inflight": 1}) == "생각 중"
     print("jetson_monitor self-test: OK")

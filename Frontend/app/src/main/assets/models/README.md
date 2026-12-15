@@ -1,5 +1,2 @@
-Put your fine-tuned GGUF model here as:
-
-gemma4-e4b-counselor-q4_k_m.gguf
-
-The app copies this asset to app-private storage on first launch, then passes that file path to the native engine.
+상담 LLM은 APK에 넣지 않습니다.
+앱에서 E2B 또는 E4B를 선택하면 Android DownloadManager가 앱 전용 저장소로 내려받습니다.

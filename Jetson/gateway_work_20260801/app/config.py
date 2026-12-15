@@ -15,7 +15,9 @@ class Settings(BaseSettings):
     whisper_threads: int = 6
     whisper_prompt: str = (
         "다음은 한국어 일상 및 상담 대화입니다. "
-        "자연스러운 한국어 문장으로 정확하게 받아씁니다."
+        "호출어 '마음아'가 문장 맨 앞에 나올 수 있습니다. "
+        "'마음아'가 들리면 생략하거나 다른 말로 바꾸지 않고 반드시 "
+        "'마음아'로 정확하게 받아씁니다."
     )
     piper_model: Path = Path("/models/piper/ko_KR-kss-medium.onnx")
     tts_backend: str = "supertonic_int8"

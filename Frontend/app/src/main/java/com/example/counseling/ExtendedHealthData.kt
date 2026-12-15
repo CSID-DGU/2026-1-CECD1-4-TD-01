@@ -823,16 +823,14 @@ suspend fun readRawSleepSessions(context: Context): List<RawSleepSession>? = wit
         return@withContext null
     }
 
-    val response = runCatching {
-        client.readRecords(
-            ReadRecordsRequest(
-                recordType = SleepSessionRecord::class,
-                timeRangeFilter = TimeRangeFilter.after(Instant.EPOCH),
-            ),
+    val records = runCatching {
+        client.readAllRecords(
+            SleepSessionRecord::class,
+            TimeRangeFilter.after(Instant.EPOCH),
         )
     }.getOrNull() ?: return@withContext null
 
-    response.records
+    records
         .filter { Duration.between(it.startTime, it.endTime).toMinutes() in 7..(24 * 60) }
         .map { RawSleepSession(it.startTime.toEpochMilli(), it.endTime.toEpochMilli()) }
 }

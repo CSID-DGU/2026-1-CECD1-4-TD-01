@@ -16,13 +16,7 @@ internal fun screensFor(role: AppRole, developerMode: Boolean): List<AppScreen> 
         )
     } else {
         when (role) {
-            AppRole.User -> listOf(
-                AppScreen.Chat,
-                AppScreen.Gallery,
-                AppScreen.Health,
-                AppScreen.Phenotype,
-                AppScreen.Iot,
-            )
+            AppRole.User -> listOf(AppScreen.Chat, AppScreen.Gallery, AppScreen.Phenotype)
             AppRole.Guardian -> listOf(AppScreen.Guardian, AppScreen.Iot)
         }
     }

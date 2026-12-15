@@ -88,14 +88,6 @@ fun PhenotypeScreen(presentationMode: Boolean = false) {
         },
     )
 
-    val calendarPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-        onResult = {
-            message = if (it) "캘린더 권한을 허용했습니다." else "캘린더 권한을 허용하지 않았습니다."
-            refresh()
-        },
-    )
-
     LaunchedEffect(Unit) {
         refresh()
     }
@@ -116,7 +108,7 @@ fun PhenotypeScreen(presentationMode: Boolean = false) {
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = {
                         if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED) {
@@ -126,36 +118,26 @@ fun PhenotypeScreen(presentationMode: Boolean = false) {
                         }
                     },
                     enabled = !isLoading,
-                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
                 ) {
-                    Text(if (presentationMode) "연락 리듬 연결" else "통화 권한")
+                    Text("연락 리듬 연결")
                 }
                 OutlinedButton(
                     onClick = { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) },
                     enabled = !isLoading,
-                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
                 ) {
-                    Text(if (presentationMode) "생활 리듬 연결" else "앱 사용 설정")
-                }
-                Button(
-                    onClick = {
-                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED) {
-                            refresh()
-                        } else {
-                            calendarPermissionLauncher.launch(Manifest.permission.READ_CALENDAR)
-                        }
-                    },
-                    enabled = !isLoading,
-                    shape = RoundedCornerShape(8.dp),
-                ) {
-                    Text("캘린더 권한")
+                    Text("앱 사용 리듬 연결")
                 }
                 OutlinedButton(
                     onClick = { refresh() },
                     enabled = !isLoading,
-                    shape = RoundedCornerShape(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
                 ) {
-                    Text("새로고침")
+                    Text(if (isLoading) "확인 중..." else "새로고침")
                 }
             }
         }

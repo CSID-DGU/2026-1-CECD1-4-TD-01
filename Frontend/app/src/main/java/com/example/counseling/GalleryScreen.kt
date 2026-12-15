@@ -162,36 +162,50 @@ fun GalleryScreen(presentationMode: Boolean = false) {
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(message, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+        if (presentationMode) {
             Button(
                 onClick = {
                     access = galleryAccess(context)
                     if (access == GalleryAccess.None) showPermissionDialog = true else loadImages()
                 },
                 enabled = !isLoadingGallery && !isAnalyzingGallery,
-                shape = RoundedCornerShape(8.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                shape = RoundedCornerShape(16.dp),
             ) {
-                Text(
-                    when (access) {
-                        GalleryAccess.None -> "사진 권한"
-                        GalleryAccess.Partial -> "사진 추가"
-                        GalleryAccess.Full -> "새로고침"
-                    },
-                )
+                Text(if (access == GalleryAccess.None) "내 사진 연결하기" else "사진 다시 살펴보기")
             }
-            OutlinedButton(
-                onClick = { openAppSettings(context) },
-                enabled = !isLoadingGallery && !isAnalyzingGallery,
-                shape = RoundedCornerShape(8.dp),
+        } else {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(if (access == GalleryAccess.Full) "권한 줄이기" else "권한 설정")
+                Text(message, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                Button(
+                    onClick = {
+                        access = galleryAccess(context)
+                        if (access == GalleryAccess.None) showPermissionDialog = true else loadImages()
+                    },
+                    enabled = !isLoadingGallery && !isAnalyzingGallery,
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(
+                        when (access) {
+                            GalleryAccess.None -> "사진 권한"
+                            GalleryAccess.Partial -> "사진 추가"
+                            GalleryAccess.Full -> "새로고침"
+                        },
+                    )
+                }
+                OutlinedButton(
+                    onClick = { openAppSettings(context) },
+                    enabled = !isLoadingGallery && !isAnalyzingGallery,
+                    shape = RoundedCornerShape(8.dp),
+                ) {
+                    Text(if (access == GalleryAccess.Full) "권한 줄이기" else "권한 설정")
+                }
             }
         }
 

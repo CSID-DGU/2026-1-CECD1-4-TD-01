@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.clickable
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -187,12 +186,10 @@ fun ChatSettingsDialog(
     onShowSessions: () -> Unit,
     onExportSession: () -> Unit,
     onImportSession: () -> Unit,
-    onShowJetsonSync: () -> Unit,
     onDismiss: () -> Unit,
 ) {
     var conversationOpen by remember { mutableStateOf(false) }
     var responseOpen by remember { mutableStateOf(true) }
-    var versionTapCount by remember { mutableStateOf(0) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -210,7 +207,7 @@ fun ChatSettingsDialog(
                 item {
                     Text(
                         if (presentationMode) {
-                            if (status.isModelLoaded) "대화를 시작할 준비가 되었습니다." else "처음 실행했다면 상담 모델 파일을 선택해 주세요."
+                            if (status.isModelLoaded) "대화를 시작할 준비가 되었습니다." else "처음 한 번만 상담 모델을 다운로드해 주세요."
                         } else {
                             status.message
                         },
@@ -220,23 +217,8 @@ fun ChatSettingsDialog(
                 }
                 item {
                     Button(onClick = onLoadModel, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(8.dp)) {
-                        Text(if (presentationMode) "상담 준비 파일 선택" else "모델 파일 선택")
+                        Text("모델 다운로드")
                     }
-                }
-                item {
-                    SettingsPlainSectionTitle("Jetson")
-                }
-                item {
-                    SettingsActionButton(onClick = onShowJetsonSync, modifier = Modifier.fillMaxWidth()) {
-                        Text("파생 정보 전송")
-                    }
-                }
-                item {
-                    Text(
-                        "원본 사진·음성·통화기록·앱 이벤트·대화 내용은 전송하지 않습니다.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
 
                 if (!presentationMode) {
@@ -350,17 +332,8 @@ fun ChatSettingsDialog(
 
                 item {
                     Text(
-                        text = "v${BuildConfig.VERSION_NAME} " + if (presentationMode) "사용자 화면" else "개발자 화면",
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 8.dp)
-                            .clickable {
-                                versionTapCount += 1
-                                if (versionTapCount >= 5) {
-                                    versionTapCount = 0
-                                    onPresentationModeChange(!presentationMode)
-                                }
-                            },
+                        text = "v${BuildConfig.VERSION_NAME}",
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

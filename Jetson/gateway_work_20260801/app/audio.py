@@ -286,7 +286,9 @@ class AutomaticVoiceDetector:
                 error = (await process.stderr.read()).decode(errors="replace").strip()
                 raise RuntimeError(f"Jetson 마이크를 열 수 없습니다: {error}")
 
-            pre_roll: deque[bytes] = deque(maxlen=15)
+            # Keep the softly spoken wake word even when VAD triggers on the
+            # following command. 48 frames is about 1.5 seconds at 32 ms.
+            pre_roll: deque[bytes] = deque(maxlen=48)
             captured: list[bytes] = []
             noise_rms = 120.0
             voiced_frames = 0

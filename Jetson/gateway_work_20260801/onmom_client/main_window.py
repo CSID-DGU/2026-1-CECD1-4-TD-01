@@ -1,24 +1,15 @@
+﻿import re
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtTextToSpeech import QTextToSpeech
 from PySide6.QtWidgets import (
-    QCheckBox,
-    QFrame,
-    QHBoxLayout,
-    QLabel,
-    QLineEdit,
-    QMainWindow,
-    QMessageBox,
-    QPushButton,
-    QScrollArea,
-    QSizePolicy,
-    QSpacerItem,
-    QVBoxLayout,
-    QWidget,
+    QCheckBox, QFrame, QHBoxLayout, QLabel, QLineEdit, QMainWindow,
+    QMessageBox, QPushButton, QScrollArea, QSizePolicy, QSpacerItem, QVBoxLayout, QWidget
 )
 
-from .api import ApiWorker
+from .api import ApiWorker, SseWorker
 
+WAKE_WORD = re.compile(r'마\s*음\s*아|마\s*으\s*마|맘\s*아|마\s*마|바\s*다')
 
 class MessageBubble(QFrame):
     def __init__(self, role: str, text: str):
@@ -34,7 +25,6 @@ class MessageBubble(QFrame):
         layout.addWidget(body)
         self.setMaximumWidth(680)
 
-
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -43,62 +33,55 @@ class MainWindow(QMainWindow):
         self.session_id: str | None = None
         self.recording = False
         self.workers: set[ApiWorker] = set()
+        self.sse_worker: SseWorker | None = None
         self.tts = QTextToSpeech(self)
         self._build_ui()
         self._apply_style()
         self.check_connection()
 
     def _build_ui(self) -> None:
-        root = QWidget()
-        self.setCentralWidget(root)
-        outer = QVBoxLayout(root)
-        outer.setContentsMargins(28, 22, 28, 24)
-        outer.setSpacing(16)
+        central = QWidget()
+        self.setCentralWidget(central)
+        outer = QVBoxLayout(central)
+        outer.setContentsMargins(40, 40, 40, 40)
+        outer.setSpacing(24)
 
         header = QHBoxLayout()
         title_box = QVBoxLayout()
         title = QLabel("온마음 홈")
         title.setObjectName("title")
-        subtitle = QLabel("편안하게 말씀해 주세요. Jetson 안에서 음성을 처리합니다.")
+        subtitle = QLabel("언제든 말씀하시면 대화가 시작됩니다.")
         subtitle.setObjectName("subtitle")
         title_box.addWidget(title)
         title_box.addWidget(subtitle)
         header.addLayout(title_box)
-        header.addStretch()
+        header.addStretch(1)
 
-        self.status = QLabel("● 연결 확인 중")
+        conn_panel = QFrame()
+        conn_panel.setObjectName("connectionPanel")
+        conn_layout = QHBoxLayout(conn_panel)
+        conn_layout.setContentsMargins(20, 16, 20, 16)
+        conn_layout.addWidget(QLabel("서버:"))
+        self.url = QLineEdit("http://192.168.137.70:8000")
+        self.url.setMaximumWidth(220)
+        conn_layout.addWidget(self.url)
+        self.status = QLabel("연결 확인 중...")
         self.status.setObjectName("statusPending")
-        header.addWidget(self.status)
-        outer.addLayout(header)
-
-        connection = QFrame()
-        connection.setObjectName("connectionPanel")
-        connection_layout = QHBoxLayout(connection)
-        connection_layout.addWidget(QLabel("Jetson 주소"))
-        self.url = QLineEdit("http://10.61.230.134:8000")
-        self.url.setMinimumWidth(320)
-        connection_layout.addWidget(self.url)
-        self.connect_button = QPushButton("연결 확인")
-        self.connect_button.clicked.connect(self.check_connection)
-        connection_layout.addWidget(self.connect_button)
-        self.auto_tts = QCheckBox("답변 음성으로 듣기")
+        conn_layout.addWidget(self.status)
+        self.auto_tts = QCheckBox("음성 답변")
         self.auto_tts.setChecked(True)
-        connection_layout.addWidget(self.auto_tts)
-        connection_layout.addStretch()
-        outer.addWidget(connection)
+        conn_layout.addWidget(self.auto_tts)
+        header.addWidget(conn_panel)
+        outer.addLayout(header)
 
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.NoFrame)
         self.message_host = QWidget()
         self.messages = QVBoxLayout(self.message_host)
-        self.messages.setAlignment(Qt.AlignTop)
-        self.messages.setSpacing(12)
+        self.messages.addStretch(1)
         self.messages.addWidget(
-            MessageBubble(
-                "assistant",
-                "안녕하세요. 오늘은 어떤 이야기를 나누고 싶으세요?",
-            ),
+            MessageBubble("assistant", "안녕하세요. 말씀하시면 바로 대화가 시작됩니다."),
             alignment=Qt.AlignLeft,
         )
         self.scroll.setWidget(self.message_host)
@@ -108,10 +91,9 @@ class MainWindow(QMainWindow):
         controls.setObjectName("controls")
         control_layout = QVBoxLayout(controls)
         voice_row = QHBoxLayout()
-        self.voice_button = QPushButton("🎙  말하기 시작")
+        self.voice_button = QPushButton("음성 인식 중...")
         self.voice_button.setObjectName("voiceButton")
         self.voice_button.setMinimumHeight(58)
-        self.voice_button.clicked.connect(self.toggle_recording)
         self.voice_button.setEnabled(False)
         voice_row.addWidget(self.voice_button, 2)
         self.stop_tts_button = QPushButton("음성 멈춤")
@@ -136,7 +118,7 @@ class MainWindow(QMainWindow):
 
     def _apply_style(self) -> None:
         self.setStyleSheet(
-            """
+            '''
             QMainWindow, QWidget { background: #F5F3EE; color: #26312D;
                 font-family: "Malgun Gothic"; font-size: 17px; }
             QLabel#title { font-size: 30px; font-weight: 700; color: #183C34; }
@@ -159,7 +141,7 @@ class MainWindow(QMainWindow):
             QPushButton#voiceButton { background: #1F6B57; color: white;
                 font-size: 20px; }
             QPushButton#voiceButton:hover { background: #195947; }
-            """
+            '''
         )
 
     def check_connection(self) -> None:
@@ -167,28 +149,6 @@ class MainWindow(QMainWindow):
 
     def create_session(self) -> None:
         self._request("session", "POST", "/sessions", {})
-
-    def toggle_recording(self) -> None:
-        self.tts.stop()
-        if not self.session_id:
-            return
-        if self.recording:
-            self.voice_button.setText("음성을 처리하고 있어요…")
-            self.voice_button.setEnabled(False)
-            self._request(
-                "voice_stop",
-                "POST",
-                "/voice/stop",
-                {"session_id": self.session_id},
-                timeout=180,
-            )
-        else:
-            self._request(
-                "voice_start",
-                "POST",
-                "/voice/start",
-                {"session_id": self.session_id},
-            )
 
     def send_text(self) -> None:
         text = self.input.text().strip()
@@ -198,22 +158,9 @@ class MainWindow(QMainWindow):
         self.input.clear()
         self._add_message("user", text)
         self._set_busy(True)
-        self._request(
-            "chat",
-            "POST",
-            "/chat",
-            {"session_id": self.session_id, "text": text},
-            timeout=120,
-        )
+        self._request("chat", "POST", "/chat", {"session_id": self.session_id, "text": text}, timeout=120)
 
-    def _request(
-        self,
-        operation: str,
-        method: str,
-        path: str,
-        payload: dict | None = None,
-        timeout: float = 120,
-    ) -> None:
+    def _request(self, operation: str, method: str, path: str, payload: dict | None = None, timeout: float = 120) -> None:
         worker = ApiWorker(operation, self.url.text(), method, path, payload, timeout)
         self.workers.add(worker)
         worker.succeeded.connect(self._on_success)
@@ -229,7 +176,7 @@ class MainWindow(QMainWindow):
         payload = dict(data)
         if operation == "health":
             healthy = payload.get("llm") and payload.get("whisper_model")
-            self.status.setText("● Jetson 연결됨" if healthy else "● 일부 기능 점검 필요")
+            self.status.setText("🟢 Jetson 연결됨" if healthy else "🔴 일부 기능 점검 필요")
             self.status.setObjectName("statusOnline" if healthy else "statusPending")
             self.status.style().unpolish(self.status)
             self.status.style().polish(self.status)
@@ -237,34 +184,32 @@ class MainWindow(QMainWindow):
                 self.create_session()
         elif operation == "session":
             self.session_id = payload["session_id"]
-            self.voice_button.setEnabled(True)
             self.send_button.setEnabled(True)
-        elif operation == "voice_start":
-            self.recording = True
-            self.voice_button.setText("■  말하기 완료")
-            self.status.setText("● Jetson 마이크로 듣고 있어요")
-        elif operation == "voice_stop":
-            self.recording = False
-            self.voice_button.setText("🎙  말하기 시작")
-            self.voice_button.setEnabled(True)
-            self.status.setText("● Jetson 연결됨")
-            self._add_message("user", payload["transcript"])
-            self._show_answer(payload["assistant"])
+            self.sse_worker = SseWorker(self.url.text(), self.session_id)
+            self.sse_worker.transcript_received.connect(self._on_transcript)
+            self.sse_worker.start()
+        elif operation == "wake":
+            pass
         elif operation == "chat":
             self._set_busy(False)
-            self._show_answer(payload["assistant"])
+            self._show_answer(payload.get("assistant", ""))
+
+    def _on_transcript(self, transcript: str) -> None:
+        transcript = transcript.strip()
+        if not transcript:
+            return
+        if WAKE_WORD.search(transcript):
+            self._request("wake", "POST", "/llm/wake", {})
 
     def _on_failure(self, operation: str, message: str) -> None:
-        self.recording = False
         self._set_busy(False)
-        self.voice_button.setText("🎙  말하기 시작")
-        self.voice_button.setEnabled(self.session_id is not None)
+        self.send_button.setEnabled(self.session_id is not None)
         if operation == "health":
-            self.status.setText("● Jetson 연결 안 됨")
+            self.status.setText("🔴 Jetson 연결 실패")
             self.status.setObjectName("statusOffline")
             self.status.style().unpolish(self.status)
             self.status.style().polish(self.status)
-        QMessageBox.warning(self, "온마음 홈", message)
+        QMessageBox.warning(self, "오류", message)
 
     def _show_answer(self, answer: str) -> None:
         self._add_message("assistant", answer)
@@ -273,18 +218,16 @@ class MainWindow(QMainWindow):
 
     def _add_message(self, role: str, text: str) -> None:
         bubble = MessageBubble(role, text)
-        self.messages.addWidget(
-            bubble,
-            alignment=Qt.AlignRight if role == "user" else Qt.AlignLeft,
-        )
+        self.messages.addWidget(bubble, alignment=Qt.AlignRight if role == "user" else Qt.AlignLeft)
         self.scroll.verticalScrollBar().setValue(self.scroll.verticalScrollBar().maximum())
 
     def _set_busy(self, busy: bool) -> None:
         self.input.setEnabled(not busy)
         self.send_button.setEnabled(not busy and self.session_id is not None)
-        self.voice_button.setEnabled(not busy and self.session_id is not None)
 
     def closeEvent(self, event: QCloseEvent) -> None:
         self.tts.stop()
+        if self.sse_worker:
+            self.sse_worker.stop()
+            self.sse_worker.wait()
         event.accept()
-
