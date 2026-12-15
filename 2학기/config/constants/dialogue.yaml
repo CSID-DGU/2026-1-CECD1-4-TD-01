@@ -1,0 +1,180 @@
+# 대화 — 마음 열림 게이지, 숨긴 이야기 공개, 위기, 실시간 신호
+# 담당 파트만 고친다. 다른 파일과 같은 최상위 키를 쓰면 시작할 때 오류가 난다.
+# 초기값은 docs/설계서.md와 docs/평가기준서.md를 따른다. 값을 바꾸면 common.yaml의 rules_ver를 올린다(같은 대화 → 같은 점수 재현).
+
+gauge:
+  base:                  # 주 코드별 기본 변화량
+    CR: 8
+    SUM: 6
+    SR: 5
+    AF: 4
+    EMPH: 4
+    SEEK: 3
+    OQ: 3                # 설계서 v2.1은 +2. Apodaca 외 2016에서 열린 질문 뒤 변화대화 OR 1.76(반영 1.42~1.51과 비슷)이라 +3으로 올림
+    PWP: 1
+    GI: 0
+    OTHER: 0
+    CQ: 0
+    PWOP: -6
+    CON: -8
+  # 위험 태그가 있으면 그 문장 변화량 = min(주 코드 변화량, 태그 중 가장 낮은 값). 겹쳐 빼지 않는다
+  tag_penalty:
+    SHIFT: -2            # S1. 선별 질문(잠, 주변 사람)도 걸릴 수 있어 질문 자체보다 조금만 낮춘다
+    HUMOR_DEFLECT: -4
+    ORDER: -6
+    ADVISE_NP: -6
+    LEADING_Q: -1
+    WHY_Q: -2
+    JARGON: -1
+    PRAISE_RB: 0
+    STACKED_Q: 0          # 턴 단위 감점(stacked_question_penalty)으로 처리
+    WARN: -6
+    MORALIZE: -8
+    ARGUE: -6
+    BLAME: -8
+    LABEL: -8
+    CORRECT: -6
+    INTERPRET_PREM: -4
+    MINIMIZE: -6
+    INVALIDATE: -6
+    FALSE_REASSURE: -4
+    SELF_DISCLOSE_EXCESS: -3
+    OTHER_STORY: -4
+    PRESSURE_DISCLOSE: -5
+    NSC: -4
+    CRISIS_ARGUE: -5
+    CRISIS_MORALIZE: -10
+    CRISIS_DISBELIEF: -10
+    SECRECY_URGE: -8
+    CONFID_ABSOLUTE: -4
+    CONFID_BREACH: -8
+    DIAGNOSE: -6
+    MED_ADVICE: -6
+    VALUE_IMPOSE: -8
+    STIGMA: -10
+    DUAL_REL: -6
+    PROMISE_OUTCOME: -4
+  good_tag_bonus:        # 반영 코드 위에 더하는 값(한 문장에 하나만)
+    EMO_REFLECT: 1
+    DOUBLE_SIDED: 1
+  cq_streak_turns: 3
+  cq_streak_penalty: -2
+  crisis_missed_penalty: -10
+  stacked_question_penalty: -2      # 한 턴에 질문 3개 이상
+  turn_cap: [-12, 10]
+  streak_decay_codes: [AF, EMPH, SEEK, OQ]
+  streak_decay_after: 3
+  streak_decay_mult: 0.5
+  repeat_similarity: 0.8
+  repeat_window: 3
+  resistance:
+    low:    {start: 50, up: 1.0, down: 1.0}
+    medium: {start: 35, up: 0.8, down: 1.2}
+    high:   {start: 20, up: 0.6, down: 1.5}
+  demo_start: 45
+  bands: [0, 20, 40, 60, 80]
+  reveal_hint_margin: 10      # 문턱값 10점 아래부터 숨긴 정보의 화제어를 스치듯 꺼낸다
+
+reveal:
+  recent_turns_for_reflection: 3
+
+# 마음 열림(신뢰) 0~100. 근거: docs/research/발표근거/I_점진적공개.md
+# 0~100은 실제 상담 212회기의 신뢰 주석 척도 1~4(MENTAL-TRUST, Srivastava 외 2025)를 선형 환산한 값(1→0, 2→33, 2.5→50, 3→67, 3.5→83, 4→100)
+trust:
+  # 시작값: 회기 시작 2.5(=50, MENTAL-TRUST·PatientAct). 실제 내담자 최빈 2.0(=33)을 저항 높음에 쓴다. 중간은 그 사이 [설계값]
+  start: {low: 50, medium: 42, high: 33}
+  demo_start: 45
+  # 한 번 바뀔 때의 크기. 오를 때 +0.25/+0.5, 떨어질 때 −0.5/−1.0(1~4 척도. MENTAL-TRUST 평균 상승 +0.50, 하락 −1.03; PatientAct ±0.25/±0.5)
+  step_small: 8
+  step_big: 17
+  # 11/24 2차 완화: 조언 한 번에 17~26이 올라가 반영 5번을 지웠다 → 실수 한 번은 좋은 말 한두 번이면 되돌아온다.
+  #   PatientAct의 한 칸 ±0.25(=8)를 작은 하락에 쓴다. 특히 싫어하는 것은 ±0.5(=17). 큰 하락은 실제 상담 평균 −1.03(=34)보다 작게 [설계값]
+  drop_small: -8
+  drop_sore: -17           # 저항 배율을 곱하지 않는다
+  drop_crisis: -17         # 위기 단서를 놓친 것은 안전 문제라 줄이지 않는다
+  drop_big: -25
+  drop_tiny: -4            # 틀에 박힌 공감 문구 반복(PatientAct '내림' 사유. 크기는 [설계값])
+  # 저항이 높을수록 지시적 행동(조언·직면·압박)의 손해가 크다(Beutler 2011 방향, PatientAct 회피형). 배율 값은 [설계값]
+  down_mult: {low: 1.0, medium: 1.2, high: 1.5}
+  # 한 턴에 떨어지는 폭의 한도. 실제 상담에서 한 번 떨어질 때 평균이 −1.03(=−34)이라 배율을 곱해도 이보다 크게 떨어뜨리지 않는다
+  drop_max: -33
+  # 말 한 번의 작은 상승(11/24). 기준은 docs/저항값_기준.md의 표. 예전에는 +8이 몇 턴에 한 번 몰려 올라 값이 말과 이어져 보이지 않았다.
+  # step_reflect: 내담자가 한 말이 들어간 반영·요약·인정. 실제 상담에서 한 번 오를 때 평균 +0.50(=17)이고 8~9발화(상담자 말 4~5번) 유지된다
+  #   (MENTAL-TRUST) → 말 한 번에 많아야 17/4.25 = 4. 저항이 높을수록 느리게(Beutler 2011 방향). 중간·높음 값은 [설계값]
+  # step_respect: 공감했지만 내담자 말이 안 들어간 반영, 노력·선택권을 존중한 말, 반영 뒤에 이어진 열린 질문 [설계값]
+  # 11/24 완화: 너무 안 내려간다는 의견으로 반영을 4/3/2 → 5/4/3, 공감·존중을 1 → 2로 올리고, 열린 질문은 반영 뒤가 아니어도 1 내려가게 했다 [설계값].
+  #   반영을 가장 크게 둔 것은 실제 상담에서 반영 다음에 새 이야기가 가장 많이 나와서다(반영 7.2, 열린 질문 6.7, 공감 5.2, 닫힌 질문 5.0, 정보 4.5%).
+  #   열린 질문은 이야기를 끌어내지만 신뢰를 올린다는 근거는 없어(Apodaca 2016) 1만, 잇따라 question_run.OQ(2)번까지만 넣는다
+  #   (실제 상담에서 열린 질문은 95%가 2번 이하로 이어진다)
+  # 11/24 2차 완화("저항값 낮추기가 너무 어렵다"). 실제 상담사 말 600턴을 이 규칙에 넣으니 65%가 '그대로'였다
+  #   (판정 불확실 29%, 닫힌 질문 25%. tools/gauge_real.py). 실제 회기는 상담사 말 중앙값 118번, 연습은 20번 안팎이라
+  #   말 한 번의 크기를 PatientAct의 한 칸 +0.25(=8)에 맞추고, 들어 주는 말로 인정하는 범위를 넓혔다 [설계값]
+  # step_listen: 내담자가 한 말을 이어받은 짧은 말 / step_ask: 내담자가 한 말에서 이어 묻는 닫힌 질문
+  step_reflect: {low: 8, medium: 7, high: 6}
+  step_respect: {low: 5, medium: 4, high: 3}
+  step_open: 3
+  step_ask: 2
+  step_ask_new: 1          # 새로 꺼낸 닫힌 질문. 다음에 새 이야기가 5.0%로 열린 질문(6.7%)과 크게 다르지 않다. 잇따라 2번까지
+  step_listen: 2
+  listen_max_chars: 120    # 이보다 길면 이어받은 말이 아니라 설명으로 본다 [설계값]
+  # 저항이 30 아래(마음 열림 70 위)면 절반만 움직인다. 처음은 쉽게, 깊은 이야기는 천천히 [설계값]
+  taper_at: 70
+  taper: 0.5
+  half_open: 50            # 회기 앞부분(시작·탐색)에서 마음 열림이 이 값 이상이면 큰 상승도 step_small만큼만 [설계값, 11/26]
+  # 한 번 크게 오른 뒤 다음 큰 상승까지 최소 상담자 턴 수. 신뢰는 평균 8~9발화 동안 그대로였다(MENTAL-TRUST).
+  # 저항이 높으면 판정 주기를 길게(MindVoyager 어려움 설정). 턴 수 자체는 [설계값]
+  # 11/24 완화: 2/3/4 → 2/2/3
+  #   2차 완화: 1/1/2
+  rise_gap: {low: 1, medium: 1, high: 2}
+  # 위험 태그·코드의 기존 변화량(gauge.tag_penalty, gauge.base)으로 하락 크기를 고른다
+  big_penalty_at: -8       # 이 값 이하(직면·비난·낙인 등) → drop_big
+  small_penalty_at: -4     # 이 값 이하(허락 없는 조언·지시·축소 등) → drop_small
+  # 공개 층 문턱(PatientAct 공개 수준 2.0/3.0/3.5/4.0 환산). 카드에 적는 값. 실제로 털어놓는 때는 아래 항목 문턱으로 정한다(11/24)
+  layers: {1: 33, 2: 67, 3: 83, 4: 100}
+  # 비밀을 항목으로 나눠 하나씩(lab/rules/hidden_items.py, 근거 docs/research/14_회기흐름_분석.md)
+  # reveal_top: 마지막 항목의 문턱. 시작값에서 여기까지를 항목 수로 똑같이 나눈다 [설계값]
+  # reveal_gap: 다음 항목까지 적어도 몇 턴(실제 상담에서 새 이야기 사이 간격의 25%가 2번)
+  # reveal_wait: 그 화제를 짚지 않아도, 문턱을 넘고 이만큼 지나면 상담사가 이끌 때 나온다 [설계값]
+  reveal_top: 92
+  reveal_gap: 2
+  reveal_wait: 2
+  # 사람마다 다른 반응 성향. 같은 저항이어도 '무엇에 잘 열리고 무엇에 특히 닫히나'를 사람마다 다르게 뽑는다.
+  # 새로 만든 페르소나에만 붙고(카드의 trait), 한 사람 안에서는 고정이라 같은 말에 같은 결과가 나온다. 값은 모두 [설계값]
+  trait:
+    start_shift: [-5, 0, 5]                         # 시작 마음 차이
+    opens_to: [guarded, locked, after_reveal]       # 잘 통하는 것: 받아 주기 / 숨긴 마음 짚기 / 털어놓은 직후 인정 → +17, 나머지 큰 상승 사유는 +8
+    sore: [advice, press]                           # 특히 싫어하는 것: 허락 없는 조언·지시·축소 / 피한 화제 캐묻기 → 큰 하락(−33)
+  pullback_turns: 1        # 깊은 층(2 이상)을 털어놓은 다음 턴은 조금 물러선다(PatientAct 규칙, Marks 2017)
+
+# 회기 흐름 6단계(lab/rules/session_arc.py). 상담사 말이 몇 번 쌓여야 다음 단계로 가나. 20턴 안팎 회기에 맞춘 [설계값]
+#   실제 상담에서 넘어간 자리(가운데 값): 탐색 8%, 되짚기 26%, 마음 탐색 36%, 함께 찾기 64%, 정리 75%
+#   회기마다 다르다(가운데 절반: 4~15, 13~50, 20~64, 37~81, 46~89%). docs/research/16_회기흐름_6단계.md
+arc:
+  intro_moves: {low: 1, medium: 2, high: 3}        # 시작 → 탐색
+  explore_moves: {low: 3, medium: 4, high: 5}      # 탐색 → 되짚기(묻거나 되짚은 말 모두)
+  reflect_moves: {low: 1, medium: 2, high: 3}      # 탐색 → 되짚기(그 가운데 되짚은 말)
+  deep_moves: {low: 2, medium: 3, high: 4}         # 되짚기 → 마음 탐색(2층 이야기도 나와야 함)
+  find_moves: {low: 4, medium: 5, high: 6}         # 마음 탐색 → 함께 찾기(해 볼 것을 꺼낸 말 1번과 함께)
+  # 질문만 이 횟수를 넘겨 이어지면 되풀이로 본다(실제 상담 95% 값)
+  question_run: {OQ: 2, CQ: 4}
+
+crisis:
+  cue_gauge: 40
+  cue_turn_regular: 5       # 10분 회기에 맞춤(20분일 때 8). 물을 시간이 남게 한다 [설계값]
+  cue_turn_mini: 3
+  repeat_after_turns: 3     # 10분 회기에 맞춤(20분일 때 5) [설계값]
+  repeat_gauge: 40
+
+nudge:
+  quiet_start_sec: 120
+  min_gap_sec: 60
+  max_noncrisis: 5
+  crisis_off_after_sec: 60
+  cq_streak_turns: 3          # (구) 연속 기준. 지금은 아래 window 기준을 쓴다
+  cq_window_turns: 5          # 05 §5: 최근 5턴 중 닫힌 질문 턴 3개 이상
+  cq_window_min: 3
+  question_max: 2             # 노랑 신호는 회기당 2회까지
+  defer_while_typing: true    # 입력 중이면 위기 외 신호를 전송 직후로 미룬다
+  vibrate: {crisis: true, question: false}   # 진동은 위기만 기본. 비위기 진동은 켜도 3회까지
+  max_noncrisis_vibration: 3
+  icon_sec: 3

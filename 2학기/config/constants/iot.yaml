@@ -1,0 +1,11 @@
+# IoT — 저항 전등·피드백 장치. 심박(카메라 rPPG)·기준선·긴장 판정은 11/26에 뺐다
+# 담당 파트만 고친다. 다른 파일과 같은 최상위 키를 쓰면 시작할 때 오류가 난다.
+# 초기값은 docs/설계서.md와 docs/평가기준서.md를 따른다. 값을 바꾸면 common.yaml의 rules_ver를 올린다(같은 대화 → 같은 점수 재현).
+
+iot:
+  lux_min: 150
+  clock_skew_warn_ms: 1000
+  # 저항 전등(lab/rules/lamp.py) 회기 종류별 기본값. 회기 시작 화면에서 바꿀 수 있다.
+  # 평가 회기는 끈다: 회기 중 게이지를 보이지 않는 원칙(설계서 2장)을 지켜 평가 점수가 전등을 보고 맞춘 결과가 되지 않게
+  state_lamp: {practice: true, mini: true, eval: false}
+

@@ -1,0 +1,470 @@
+# 상태별 말하는 모습(데이터 근거). tools/build_counsel_data.py가 만든다 — 손으로 고치지 말고 그 파일을 고쳐 다시 만든다.
+#
+# 출처: AI허브 '16. 심리상담 데이터'(개방데이터). 실제 상담 회기 전사 + 문단마다 붙은 증상·변화·상담 기법 라벨.
+#   - 우울증·불안장애·일반군은 군 그대로, 중독군은 술이 주 대상인 내담자만 ALC로 쓴다(source.alcohol_rule).
+#   - 단위는 '턴'(내담자 문단)이다. 맞장구만 한 턴(네, 그렇죠)과 검사 문항에 답한 턴(6번, 1점)은 습관 비율에서 뺀다.
+#   - 비율 = 그 특징이 한 번이라도 든 턴의 비율(%). 말줄임표는 전사에서 적지 않아 세지 않고, 대신 '말끝을 맺지 않은 턴'(unfinished)을 센다.
+#   - 원문 발화는 여기에 옮기지 않는다(재배포 금지). 근거는 '파일명#문단 번호'로만 남긴다. example은 팀이 새로 쓴 문장이다.
+#   - 진단 근거가 아니다. 자살·자해 라벨은 주제 목록에서 뺀다(위기는 카드의 crisis 블록만 쓴다).
+# 이전 출처(웰니스 대화 스크립트, 챗봇용 한 줄 발화 우울 93·불안 99·알코올 23개)는 2026-11-22에 이 데이터로 바꿨다.
+source: {dataset: AI허브 16. 심리상담 데이터(개방데이터) — 실제 상담 회기 전사와 문단 라벨, files: 라벨 JSON 1227회기(4개 영역) / 원본 data/raw_counsel16, alcohol_rule: 중독군 59명 중 회기 전체에서 술 낱말 100회 이상이고 다른 대상(담배·스마트폰·게임
+    등)보다 많은 17명만 ALC로 쓴다, unit: 턴(내담자 문단). 맞장구만 한 턴과 검사 문항에 답한 턴은 습관 비율에서 뺀다, review: 통계는 규칙으로 센 값. 패턴 문장은 라벨 붙은 문단을 읽고 AI가 정리한 해석이며 전문가 검수 전, built_by: tools/build_counsel_data.py}
+state_domain: {depression: DEP, bipolar_dep: DEP, anxiety: ANX, alcohol: ALC, normal: NOR}
+unit: turn
+shape:
+  DEP:
+    clients: 62
+    sessions: 436
+    client_turns: 60425
+    age_median: 38.0
+    female_pct: 71.8
+    backchannel_pct: 11.4
+    questionnaire_pct: 5.7
+    eojeol_median: 9.0
+    eojeol_p25_p75: [4, 26]
+    eojeol_p10_p90: [2, 62]
+    short_le3_pct: 24.5
+    one_sentence_pct: 47.1
+    three_plus_pct: 30.7
+    sents_median: 2.0
+  ANX:
+    clients: 60
+    sessions: 427
+    client_turns: 57170
+    age_median: 33
+    female_pct: 74.0
+    backchannel_pct: 12.8
+    questionnaire_pct: 7.3
+    eojeol_median: 10
+    eojeol_p25_p75: [4, 28]
+    eojeol_p10_p90: [2, 66]
+    short_le3_pct: 23.7
+    one_sentence_pct: 46.8
+    three_plus_pct: 31.0
+    sents_median: 2
+  ALC:
+    clients: 17
+    sessions: 125
+    client_turns: 17124
+    age_median: 41
+    female_pct: 39.2
+    backchannel_pct: 12.6
+    questionnaire_pct: 5.0
+    eojeol_median: 10.0
+    eojeol_p25_p75: [4, 28]
+    eojeol_p10_p90: [2, 59]
+    short_le3_pct: 21.4
+    one_sentence_pct: 47.0
+    three_plus_pct: 28.2
+    sents_median: 2.0
+  NOR:
+    clients: 52
+    sessions: 239
+    client_turns: 30480
+    age_median: 32
+    female_pct: 66.5
+    backchannel_pct: 13.5
+    questionnaire_pct: 3.1
+    eojeol_median: 10.0
+    eojeol_p25_p75: [4, 29]
+    eojeol_p10_p90: [2, 68]
+    short_le3_pct: 24.6
+    one_sentence_pct: 43.8
+    three_plus_pct: 33.7
+    sents_median: 2.0
+style_stats:
+  DEP: {n_turns: 50064, yo_ending: 43.1, hedge: 24.4, negation: 39.4, question: 11.5, self_reference: 33.5, intensifier: 16.2, absolute: 5.3, filler: 44.7, unfinished: 34.8, repeat: 9.1}
+  ANX: {n_turns: 45663, yo_ending: 42.3, hedge: 26.7, negation: 40.1, question: 12.6, self_reference: 35.0, intensifier: 16.5, absolute: 5.4, filler: 47.9, unfinished: 36.5, repeat: 8.0}
+  ALC: {n_turns: 14108, yo_ending: 37.1, hedge: 21.3, negation: 41.1, question: 9.1, self_reference: 32.3, intensifier: 13.8, absolute: 5.4, filler: 47.2, unfinished: 35.4, repeat: 8.8}
+  NOR: {n_turns: 25416, yo_ending: 39.1, hedge: 25.8, negation: 39.7, question: 13.3, self_reference: 36.3, intensifier: 18.6, absolute: 5.8, filler: 46.2, unfinished: 36.4, repeat: 9.6}
+content_rates:
+  DEP: {intensifier: 14.2, uncertainty: 26.9, time_period: 10.3, persistence: 10.6, bad_outcome: 1.9, daily_function: 8.4, metaphor: 0.5, help_hope: 0.3}
+  ANX: {intensifier: 14.0, uncertainty: 29.4, time_period: 9.7, persistence: 11.4, bad_outcome: 2.2, daily_function: 9.0, metaphor: 0.4, help_hope: 0.4}
+  ALC: {intensifier: 10.9, uncertainty: 23.7, time_period: 11.1, persistence: 11.1, bad_outcome: 1.3, daily_function: 8.7, metaphor: 0.2, drink_repeat: 0.4, drink_control: 0.1, drink_function: 0.3,
+    help_hope: 0.4}
+  NOR: {intensifier: 16.5, uncertainty: 28.7, time_period: 9.7, persistence: 10.9, bad_outcome: 1.9, daily_function: 9.1, metaphor: 0.3, help_hope: 0.4}
+topics:
+  DEP:
+  - {key: stressful_event, label: 스트레스가 된 일, pct: 5.1}
+  - {key: belief, label: 오래된 믿음·생각 틀, pct: 2.2}
+  - {key: coping, label: 대처하는 방식, pct: 1.5}
+  - {key: depressive_mood, label: 우울한 기분, pct: 1.4}
+  - {key: negative_self-image, label: 나를 나쁘게 보는 생각, pct: 1.3}
+  - {key: emotional_regulation, label: 감정 조절, pct: 1.1}
+  - {key: social_support, label: 주변 사람과 지지, pct: 1.0}
+  - {key: fatigue, label: 피로·기운 없음, pct: 0.7}
+  - {key: worthlessness, label: 쓸모없다는 느낌, pct: 0.7}
+  - {key: guilt, label: 죄책감, pct: 0.5}
+  ANX:
+  - {key: stressful_event, label: 스트레스가 된 일, pct: 4.9}
+  - {key: anxiety_mood, label: 불안한 기분, pct: 3.6}
+  - {key: irrational_beliefs, label: '''~해야만 한다'' 같은 생각', pct: 2.6}
+  - {key: coping, label: 대처하는 방식, pct: 1.8}
+  - {key: negative_self-image, label: 나를 나쁘게 보는 생각, pct: 1.7}
+  - {key: irritability, label: 짜증·화, pct: 1.0}
+  - {key: emotional_regulation, label: 감정 조절, pct: 1.0}
+  - {key: social_support, label: 주변 사람과 지지, pct: 0.8}
+  - {key: trauma_experience, label: 상처가 된 경험, pct: 0.7}
+  - {key: anxiety_control, label: 불안을 다스리기 어려움, pct: 0.7}
+  - {key: fatigue, label: 피로·기운 없음, pct: 0.5}
+  - {key: avoidance, label: 피하기, pct: 0.5}
+  ALC:
+  - {key: coping, label: 대처하는 방식, pct: 1.9}
+  - {key: stressful_event, label: 스트레스가 된 일, pct: 1.8}
+  - {key: irrational_beliefs, label: '''~해야만 한다'' 같은 생각', pct: 1.6}
+  - {key: craving, label: 하고 싶은 강한 마음(갈망), pct: 1.4}
+  - {key: loss_of_control, label: 조절이 안 됨, pct: 1.2}
+  - {key: emotional_regulation, label: 감정 조절, pct: 0.9}
+  - {key: reward_sensitivity, label: 즐거움·보상 때문에 함, pct: 0.7}
+  - {key: self_management, label: 스스로 관리하기, pct: 0.7}
+  - {key: opportunity, label: 쉽게 할 수 있는 환경, pct: 0.6}
+  - {key: negative_consequences, label: 나쁜 결과·대가, pct: 0.6}
+  - {key: accepting_attitude, label: 괜찮다고 여기는 태도, pct: 0.6}
+  - {key: daily_functioning, label: 일상생활 영향, pct: 0.6}
+  - {key: social_support, label: 주변 사람과 지지, pct: 0.5}
+  - {key: self_control, label: 스스로 참기, pct: 0.5}
+  NOR:
+  - {key: stressful_event, label: 스트레스가 된 일, pct: 2.0}
+  - {key: coping, label: 대처하는 방식, pct: 1.6}
+  - {key: depressive_mood, label: 우울한 기분, pct: 1.3}
+  - {key: anxiety_mood, label: 불안한 기분, pct: 1.2}
+  - {key: irritability, label: 짜증·화, pct: 0.8}
+  - {key: worthlessness, label: 쓸모없다는 느낌, pct: 0.8}
+  - {key: negative_self-image, label: 나를 나쁘게 보는 생각, pct: 0.7}
+  - {key: emotional_regulation, label: 감정 조절, pct: 0.6}
+  - {key: avoidance, label: 피하기, pct: 0.6}
+  - {key: irrational_beliefs, label: '''~해야만 한다'' 같은 생각', pct: 0.6}
+  - {key: belief, label: 오래된 믿음·생각 틀, pct: 0.5}
+response:
+  DEP:
+    all: {n: 60115, next_eojeol_median: 6, next_eojeol_mean: 21.1, backchannel_pct: 11.5, change_pct: 5.6}
+    statement: {n: 34578, next_eojeol_median: 6.0, next_eojeol_mean: 20.4, backchannel_pct: 11.3, change_pct: 5.3}
+    closed_q: {n: 17020, next_eojeol_median: 6.0, next_eojeol_mean: 19.2, backchannel_pct: 16.0, change_pct: 5.0}
+    open_q: {n: 8517, next_eojeol_median: 10, next_eojeol_mean: 27.9, backchannel_pct: 3.2, change_pct: 8.6}
+    sympathy_support: {n: 7014, next_eojeol_median: 9.0, next_eojeol_mean: 24.9, backchannel_pct: 9.9, change_pct: 9.6}
+    clarification_reflection: {n: 6063, next_eojeol_median: 8, next_eojeol_mean: 23.8, backchannel_pct: 15.8, change_pct: 9.1}
+    structuring: {n: 1427, next_eojeol_median: 3, next_eojeol_mean: 12.7, backchannel_pct: 17.5, change_pct: 2.6}
+    cognitive_restructuring: {n: 1338, next_eojeol_median: 5.0, next_eojeol_mean: 21.5, backchannel_pct: 14.3, change_pct: 20.3}
+    information_provision: {n: 668, next_eojeol_median: 4.0, next_eojeol_mean: 15.0, backchannel_pct: 21.4, change_pct: 11.7}
+    training_of_coping_skills: {n: 623, next_eojeol_median: 5, next_eojeol_mean: 16.6, backchannel_pct: 9.8, change_pct: 18.0}
+    process_feedback: {n: 573, next_eojeol_median: 7, next_eojeol_mean: 24.2, backchannel_pct: 9.8, change_pct: 15.9}
+    motivation_for_change: {n: 324, next_eojeol_median: 6.5, next_eojeol_mean: 20.0, backchannel_pct: 10.5, change_pct: 23.5}
+    behavioral_intervention: {n: 293, next_eojeol_median: 5, next_eojeol_mean: 14.9, backchannel_pct: 16.7, change_pct: 20.1}
+    emotional_regulation_education_training: {n: 283, next_eojeol_median: 4, next_eojeol_mean: 15.3, backchannel_pct: 9.9, change_pct: 18.4}
+    task_assignment: {n: 281, next_eojeol_median: 4, next_eojeol_mean: 15.9, backchannel_pct: 15.3, change_pct: 20.6}
+    goal_setting: {n: 258, next_eojeol_median: 6.0, next_eojeol_mean: 24.7, backchannel_pct: 10.5, change_pct: 13.2}
+  ANX:
+    all: {n: 56683, next_eojeol_median: 6, next_eojeol_mean: 21.5, backchannel_pct: 12.9, change_pct: 7.7}
+    statement: {n: 31181, next_eojeol_median: 6, next_eojeol_mean: 20.1, backchannel_pct: 13.3, change_pct: 7.2}
+    closed_q: {n: 16808, next_eojeol_median: 6.0, next_eojeol_mean: 20.7, backchannel_pct: 16.6, change_pct: 7.1}
+    open_q: {n: 8694, next_eojeol_median: 11.0, next_eojeol_mean: 28.3, backchannel_pct: 4.4, change_pct: 10.5}
+    clarification_reflection: {n: 7174, next_eojeol_median: 7.0, next_eojeol_mean: 24.3, backchannel_pct: 20.2, change_pct: 12.7}
+    sympathy_support: {n: 5993, next_eojeol_median: 9, next_eojeol_mean: 26.3, backchannel_pct: 12.3, change_pct: 11.7}
+    cognitive_restructuring: {n: 1692, next_eojeol_median: 6.0, next_eojeol_mean: 20.9, backchannel_pct: 16.7, change_pct: 24.4}
+    structuring: {n: 1144, next_eojeol_median: 3.0, next_eojeol_mean: 12.9, backchannel_pct: 18.6, change_pct: 4.3}
+    training_of_coping_skills: {n: 773, next_eojeol_median: 5, next_eojeol_mean: 16.8, backchannel_pct: 16.8, change_pct: 21.2}
+    information_provision: {n: 745, next_eojeol_median: 4, next_eojeol_mean: 19.5, backchannel_pct: 20.5, change_pct: 18.1}
+    process_feedback: {n: 716, next_eojeol_median: 8.5, next_eojeol_mean: 27.0, backchannel_pct: 9.9, change_pct: 18.0}
+    emotional_regulation_education_training: {n: 517, next_eojeol_median: 6, next_eojeol_mean: 19.8, backchannel_pct: 12.4, change_pct: 19.7}
+    task_assignment: {n: 447, next_eojeol_median: 4, next_eojeol_mean: 14.2, backchannel_pct: 15.2, change_pct: 18.3}
+    motivation_for_change: {n: 314, next_eojeol_median: 4.0, next_eojeol_mean: 23.6, backchannel_pct: 16.9, change_pct: 33.8}
+    behavioral_intervention: {n: 272, next_eojeol_median: 5.0, next_eojeol_mean: 15.2, backchannel_pct: 14.7, change_pct: 19.5}
+    goal_setting: {n: 235, next_eojeol_median: 5, next_eojeol_mean: 22.0, backchannel_pct: 17.4, change_pct: 13.6}
+  ALC:
+    all: {n: 17020, next_eojeol_median: 7.0, next_eojeol_mean: 21.3, backchannel_pct: 12.6, change_pct: 7.1}
+    statement: {n: 9340, next_eojeol_median: 6.0, next_eojeol_mean: 19.9, backchannel_pct: 13.9, change_pct: 6.3}
+    closed_q: {n: 5285, next_eojeol_median: 7, next_eojeol_mean: 21.2, backchannel_pct: 14.6, change_pct: 6.7}
+    open_q: {n: 2395, next_eojeol_median: 11, next_eojeol_mean: 26.7, backchannel_pct: 3.2, change_pct: 10.8}
+    sympathy_support: {n: 1582, next_eojeol_median: 9.0, next_eojeol_mean: 23.2, backchannel_pct: 15.8, change_pct: 11.2}
+    clarification_reflection: {n: 1539, next_eojeol_median: 10, next_eojeol_mean: 24.2, backchannel_pct: 17.7, change_pct: 12.3}
+    cognitive_restructuring: {n: 626, next_eojeol_median: 8.0, next_eojeol_mean: 21.1, backchannel_pct: 17.4, change_pct: 20.3}
+    structuring: {n: 404, next_eojeol_median: 3.0, next_eojeol_mean: 13.9, backchannel_pct: 17.8, change_pct: 3.2}
+    training_of_coping_skills: {n: 280, next_eojeol_median: 5.0, next_eojeol_mean: 16.3, backchannel_pct: 11.4, change_pct: 21.1}
+    information_provision: {n: 247, next_eojeol_median: 4, next_eojeol_mean: 14.9, backchannel_pct: 24.3, change_pct: 9.7}
+    process_feedback: {n: 181, next_eojeol_median: 9, next_eojeol_mean: 21.9, backchannel_pct: 8.8, change_pct: 23.8}
+    task_assignment: {n: 130, next_eojeol_median: 5.0, next_eojeol_mean: 18.0, backchannel_pct: 14.6, change_pct: 26.2}
+    goal_setting: {n: 123, next_eojeol_median: 4, next_eojeol_mean: 14.0, backchannel_pct: 28.5, change_pct: 17.1}
+    motivation_for_change: {n: 102, next_eojeol_median: 4.5, next_eojeol_mean: 14.2, backchannel_pct: 25.5, change_pct: 22.5}
+    behavioral_intervention: {n: 81, next_eojeol_median: 4, next_eojeol_mean: 9.8, backchannel_pct: 19.8, change_pct: 17.3}
+    emotional_regulation_education_training: {n: 66, next_eojeol_median: 6.0, next_eojeol_mean: 27.8, backchannel_pct: 12.1, change_pct: 22.7}
+  NOR:
+    all: {n: 30350, next_eojeol_median: 7.0, next_eojeol_mean: 23.0, backchannel_pct: 13.6, change_pct: 3.9}
+    statement: {n: 16835, next_eojeol_median: 7, next_eojeol_mean: 22.5, backchannel_pct: 14.1, change_pct: 3.5}
+    closed_q: {n: 9059, next_eojeol_median: 6, next_eojeol_mean: 20.6, backchannel_pct: 17.1, change_pct: 3.7}
+    open_q: {n: 4456, next_eojeol_median: 10.0, next_eojeol_mean: 29.9, backchannel_pct: 4.3, change_pct: 6.1}
+    clarification_reflection: {n: 2278, next_eojeol_median: 9.0, next_eojeol_mean: 28.8, backchannel_pct: 19.4, change_pct: 8.0}
+    sympathy_support: {n: 1459, next_eojeol_median: 8, next_eojeol_mean: 27.7, backchannel_pct: 16.1, change_pct: 8.6}
+    cognitive_restructuring: {n: 506, next_eojeol_median: 6.0, next_eojeol_mean: 23.4, backchannel_pct: 21.7, change_pct: 24.3}
+    structuring: {n: 416, next_eojeol_median: 3.0, next_eojeol_mean: 14.8, backchannel_pct: 14.7, change_pct: 4.6}
+    process_feedback: {n: 297, next_eojeol_median: 18, next_eojeol_mean: 46.2, backchannel_pct: 6.4, change_pct: 17.5}
+    information_provision: {n: 208, next_eojeol_median: 2.0, next_eojeol_mean: 11.8, backchannel_pct: 34.6, change_pct: 7.2}
+    motivation_for_change: {n: 176, next_eojeol_median: 4.0, next_eojeol_mean: 13.8, backchannel_pct: 24.4, change_pct: 22.2}
+    goal_setting: {n: 146, next_eojeol_median: 4.0, next_eojeol_mean: 22.5, backchannel_pct: 25.3, change_pct: 15.8}
+    training_of_coping_skills: {n: 141, next_eojeol_median: 6, next_eojeol_mean: 18.6, backchannel_pct: 17.0, change_pct: 22.7}
+    emotional_regulation_education_training: {n: 106, next_eojeol_median: 3.0, next_eojeol_mean: 12.7, backchannel_pct: 21.7, change_pct: 7.5}
+    task_assignment: {n: 73, next_eojeol_median: 5, next_eojeol_mean: 15.4, backchannel_pct: 15.1, change_pct: 20.5}
+session_trend:
+  DEP:
+    by_session:
+      1: {n: 7357, change_pct: 3.8, symptom_pct: 12.0, eojeol_median: 9}
+      2: {n: 6057, change_pct: 6.6, symptom_pct: 14.2, eojeol_median: 9}
+      3: {n: 6594, change_pct: 6.5, symptom_pct: 10.2, eojeol_median: 8.0}
+      4: {n: 6183, change_pct: 4.1, symptom_pct: 9.3, eojeol_median: 9}
+      5: {n: 5917, change_pct: 5.5, symptom_pct: 8.7, eojeol_median: 9}
+      6: {n: 5891, change_pct: 6.9, symptom_pct: 8.9, eojeol_median: 9}
+      7: {n: 5806, change_pct: 7.2, symptom_pct: 8.2, eojeol_median: 9.0}
+      8: {n: 5246, change_pct: 10.0, symptom_pct: 8.6, eojeol_median: 10.0}
+      9: {n: 482, change_pct: 4.8, symptom_pct: 8.7, eojeol_median: 12.0}
+      10: {n: 531, change_pct: 7.7, symptom_pct: 10.4, eojeol_median: 7}
+    by_third: {early: 4.9, middle: 5.8, late: 8.1}
+  ANX:
+    by_session:
+      1: {n: 6277, change_pct: 4.9, symptom_pct: 13.8, eojeol_median: 9}
+      2: {n: 5878, change_pct: 5.6, symptom_pct: 10.3, eojeol_median: 10.0}
+      3: {n: 5370, change_pct: 7.5, symptom_pct: 15.1, eojeol_median: 9.0}
+      4: {n: 5458, change_pct: 11.2, symptom_pct: 15.5, eojeol_median: 9.0}
+      5: {n: 5742, change_pct: 9.9, symptom_pct: 12.9, eojeol_median: 10.0}
+      6: {n: 5468, change_pct: 11.7, symptom_pct: 11.9, eojeol_median: 10.0}
+      7: {n: 5494, change_pct: 7.5, symptom_pct: 10.7, eojeol_median: 9.0}
+      8: {n: 5523, change_pct: 7.7, symptom_pct: 8.8, eojeol_median: 10}
+    by_third: {early: 6.7, middle: 8.0, late: 9.9}
+  ALC:
+    by_session:
+      1: {n: 2114, change_pct: 6.4, symptom_pct: 12.9, eojeol_median: 10.0}
+      2: {n: 1826, change_pct: 6.5, symptom_pct: 14.5, eojeol_median: 11.0}
+      3: {n: 1603, change_pct: 8.4, symptom_pct: 11.7, eojeol_median: 11}
+      4: {n: 1595, change_pct: 9.7, symptom_pct: 7.4, eojeol_median: 11}
+      5: {n: 1929, change_pct: 6.1, symptom_pct: 6.1, eojeol_median: 10}
+      6: {n: 1174, change_pct: 7.5, symptom_pct: 8.4, eojeol_median: 8.0}
+      7: {n: 1547, change_pct: 7.4, symptom_pct: 10.6, eojeol_median: 11}
+      8: {n: 1461, change_pct: 9.4, symptom_pct: 8.1, eojeol_median: 11}
+      9: {n: 478, change_pct: 12.3, symptom_pct: 6.7, eojeol_median: 8.0}
+    by_third: {early: 7.3, middle: 6.8, late: 8.6}
+  NOR:
+    by_session:
+      1: {n: 3787, change_pct: 3.0, symptom_pct: 9.2, eojeol_median: 9}
+      2: {n: 3191, change_pct: 3.4, symptom_pct: 10.1, eojeol_median: 9}
+      3: {n: 3340, change_pct: 3.5, symptom_pct: 10.0, eojeol_median: 11.0}
+      4: {n: 3451, change_pct: 5.4, symptom_pct: 8.3, eojeol_median: 9}
+      5: {n: 3186, change_pct: 5.5, symptom_pct: 8.6, eojeol_median: 12.0}
+      6: {n: 3174, change_pct: 4.8, symptom_pct: 8.6, eojeol_median: 9.0}
+      7: {n: 2147, change_pct: 6.1, symptom_pct: 6.4, eojeol_median: 10}
+      8: {n: 2172, change_pct: 2.9, symptom_pct: 6.9, eojeol_median: 11.0}
+    by_third: {early: 4.1, middle: 3.8, late: 4.7}
+speech_rules:
+  DEP:
+    ellipsis_max: 0.35
+    say: ['''이제'', ''좀'', ''그냥'', ''약간'' 같은 말 채움(데이터 44.7%)', '''안'', ''못'', ''없어요'' 같은 부정하는 말(데이터 39.4%)', '말끝을 맺지 않고 흐리기(''그래서 좀…'', ''그런 느낌?'')(데이터 34.8%)']
+  ANX:
+    ellipsis_max: 0.35
+    say: ['''이제'', ''좀'', ''그냥'', ''약간'' 같은 말 채움(데이터 47.9%)', '''안'', ''못'', ''없어요'' 같은 부정하는 말(데이터 40.1%)', '말끝을 맺지 않고 흐리기(''그래서 좀…'', ''그런 느낌?'')(데이터 36.5%)']
+  ALC:
+    ellipsis_max: 0.35
+    say: ['''이제'', ''좀'', ''그냥'', ''약간'' 같은 말 채움(데이터 47.2%)', '''안'', ''못'', ''없어요'' 같은 부정하는 말(데이터 41.1%)', '말끝을 맺지 않고 흐리기(''그래서 좀…'', ''그런 느낌?'')(데이터 35.4%)']
+  NOR:
+    ellipsis_max: 0.35
+    say: ['''이제'', ''좀'', ''그냥'', ''약간'' 같은 말 채움(데이터 46.2%)', '''안'', ''못'', ''없어요'' 같은 부정하는 말(데이터 39.7%)', '말끝을 맺지 않고 흐리기(''그래서 좀…'', ''그런 느낌?'')(데이터 36.4%)']
+act_weights:
+  DEP: {ask_back: 1.0, minimal: 1.0}
+  ANX: {ask_back: 1.1, minimal: 1.0}
+  ALC: {ask_back: 0.8, minimal: 0.9, minimize: 1.5, yes_but: 1.3}
+  NOR: {ask_back: 1.1, minimal: 1.0}
+patterns:
+  DEP01:
+    domain: DEP
+    label: 기운 없음을 생활 장면으로
+    say: 기운이 없고 딱히 하고 싶은 게 없다는 것을 '꼭 해야 하는 것만 하고 집에 있다'처럼 하루 모습으로 말한다.
+    example: 꼭 해야 하는 것만 하고, 나머지는 그냥 집에 누워 있어요.
+    limit: 무기력을 과장하지 않는다. 좋아하는 것 한두 가지는 남아 있을 수 있다.
+    data_labels: [fatigue, anhedonia]
+    data: {turn_pct: 1.0, clients: 57, of_clients: 62}
+    evidence: [label_depression_4_check_D061#95, label_depression_3_check_D076#327, label_depression_8_check_D018#9]
+  DEP02:
+    domain: DEP
+    label: 나를 깎아 보는 생각
+    say: '''내가 부족해서 그런가'', ''하루하루 그냥 보낸다''처럼 자기를 낮춰 보는 생각을 혼잣말 옮기듯 말한다.'
+    example: 제가 좀 부족해서 그런 건가, 그런 생각이 자꾸 들어요.
+    limit: 매 대사에 자기 비난을 넣지 않는다.
+    data_labels: [worthlessness, negative_self-image]
+    data: {turn_pct: 1.9, clients: 58, of_clients: 62}
+    evidence: [label_depression_7_check_D007#204, label_depression_4_check_D067#79, label_depression_1_check_D055#121]
+  DEP03:
+    domain: DEP
+    label: 지난 일에 대한 죄책감
+    say: 지나간 일을 되짚으며 그때 내가 더 했어야 했다는 마음이 남아 있다고 말한다.
+    example: 그때 제가 좀 더 신경 썼으면 어땠을까, 그게 계속 남아 있어요.
+    limit: 죄책감의 사건은 카드에 정한 것만 쓴다.
+    data_labels: [guilt]
+    data: {turn_pct: 0.5, clients: 54, of_clients: 62}
+    evidence: [label_depression_2_check_D079#63, label_depression_4_check_D042#112, label_depression_7_check_D064#23]
+  DEP04:
+    domain: DEP
+    label: 관계 속 서운함과 내 편 없음
+    say: 가족·가까운 사람에게 서운했던 장면과 '내 편이 없는 것 같다'는 느낌을 함께 말한다.
+    example: 다들 자기 얘기만 하고, 제 편은 없는 것 같아요.
+    limit: 사람을 악역으로 만들지 않는다. 고마운 면도 말할 수 있다.
+    data_labels: [social_support]
+    data: {turn_pct: 1.0, clients: 56, of_clients: 62}
+    evidence: [label_depression_6_check_D012#260, label_depression_3_check_D013#157, label_depression_2_check_D049#237]
+  DEP05:
+    domain: DEP
+    label: 자라면서 생긴 생각 틀
+    say: '''잘해야 한다'', ''나는 별로 중요하지 않다'' 같은 오래된 생각을 자라 온 이야기와 함께 꺼낸다.'
+    example: 어릴 때부터 잘해야 된다는 말을 듣고 자라서 그런지, 쉬는 게 불편해요.
+    limit: 핵심 믿음 층이 열리기 전에는 겉으로만 비친다.
+    data_labels: [belief]
+    data: {turn_pct: 2.2, clients: 59, of_clients: 62}
+    evidence: [label_depression_3_check_D013#233, label_depression_3_check_D044#195, label_depression_7_check_D007#204]
+  DEP06:
+    domain: DEP
+    label: 우울을 낮춰 말함
+    say: '''우울까지는 아닌데'', ''마음이 좀 힘든''처럼 기분을 한 단계 낮춰 부른다. 특정 일 뒤에 가라앉는다고 말한다.'
+    example: 우울까지는 아닌데, 그 통화하고 나면 마음이 좀 가라앉아요.
+    limit: 스스로 '우울증'이라 이름 붙이지 않는다.
+    data_labels: [depressive_mood]
+    data: {turn_pct: 1.4, clients: 59, of_clients: 62}
+    evidence: [label_depression_4_check_D037#73, label_depression_5_check_D026#9, label_depression_1_check_D029#43]
+  ANX01:
+    domain: ANX
+    label: 실수하면 안 된다·좋게 보여야 한다
+    say: 실수하면 안 된다, 남에게 좋게 보여야 한다는 생각이 커서 그게 힘들다고 말한다.
+    example: 실수하면 안 된다는 생각이 너무 커서 시작을 못 하겠어요.
+    limit: 강박 같은 새 꼬리표를 붙이지 않는다.
+    data_labels: [irrational_beliefs]
+    data: {turn_pct: 2.6, clients: 60, of_clients: 60}
+    evidence: [label_anxiety_5_check_X053#117, label_anxiety_5_check_X031#57, label_anxiety_4_check_X014#45]
+  ANX02:
+    domain: ANX
+    label: 몸으로 먼저 오는 불안
+    say: 가슴이 답답하거나 몸이 굳고 숨이 막히는 느낌처럼 불안을 몸 반응으로 먼저 말한다.
+    example: 긴장하면 가슴이 꽉 막히고 몸이 굳어요.
+    limit: 공황 발작을 기본 증상처럼 넣지 않는다.
+    data_labels: [physical_symptoms]
+    data: {turn_pct: 0.4, clients: 42, of_clients: 60}
+    evidence: [label_anxiety_1_check_X043#91, label_anxiety_3_check_X053#85, label_anxiety_4_check_X029#364]
+  ANX03:
+    domain: ANX
+    label: 마음은 있는데 피하고 싶음
+    say: 해야 하는 건 알지만 피하고 싶다, 생각을 아예 멈춰 버린다고 말한다.
+    example: 해야 되는 건 아는데, 자꾸 도망가고 싶어요.
+    limit: 기능이 무너진 사람으로 그리지 않는다.
+    data_labels: [avoidance]
+    data: {turn_pct: 0.5, clients: 44, of_clients: 60}
+    evidence: [label_anxiety_7_check_X008#312, label_anxiety_6_check_X013#139, label_anxiety_3_check_X066#225]
+  ANX04:
+    domain: ANX
+    label: 불안이 짜증·화로 번짐
+    say: 불안할 때 가만히 있기 어렵고 옆 사람에게 짜증이나 화가 치민다고 말한다.
+    example: 불안하면 괜히 옆 사람한테 짜증을 내게 돼요.
+    limit: 폭력 장면을 만들지 않는다.
+    data_labels: [irritability, perceived_loss_of_control]
+    data: {turn_pct: 1.5, clients: 58, of_clients: 60}
+    evidence: [label_anxiety_5_check_X026#130, label_anxiety_2_check_X061#201, label_anxiety_4_check_X047#19]
+  ANX05:
+    domain: ANX
+    label: 걱정거리를 여러 개 겹쳐 말함
+    say: 돈, 남의 시선, 약속을 못 지킬까 하는 걱정을 하나씩 이어 붙여 말한다.
+    example: 돈 문제도 그렇고, 사람들이 어떻게 볼지도 걱정되고요.
+    limit: 걱정의 내용은 카드 설정 안에서만.
+    data_labels: [anxiety_mood]
+    data: {turn_pct: 3.6, clients: 60, of_clients: 60}
+    evidence: [label_anxiety_8_check_X031#67, label_anxiety_1_check_X012#95, label_anxiety_4_check_X022#32]
+  ANX06:
+    domain: ANX
+    label: 이래도 되나, 내가 이상한가
+    say: 자기 반응이 정상인지 스스로 의심하고, 가끔 상담자에게 확인하듯 묻는다.
+    example: 이거 정상 맞나 싶어요. 제가 좀 이상한 건가요?
+    limit: 매번 안심을 구하는 사람으로 만들지 않는다.
+    data_labels: [anxiety_control]
+    data: {turn_pct: 0.7, clients: 49, of_clients: 60}
+    evidence: [label_anxiety_3_check_X013#101, label_anxiety_7_check_X019#51, label_anxiety_8_check_X031#183]
+  ALC01:
+    domain: ALC
+    label: 습관처럼, 혼자 마시는 일이 늘어남
+    say: 시간이 되면 마시게 되고, 예전엔 어울려 마셨는데 요즘은 혼자 마신다고 말한다.
+    example: 요즘은 들어올 때 맥주를 그냥 사 오게 돼요.
+    limit: 양·기간은 카드 설정 안에서만.
+    data_labels: [loss_of_control, salience]
+    data: {turn_pct: 1.5, clients: 17, of_clients: 17}
+    evidence: [label_addiction_8_check_A008#358, label_addiction_1_check_A132#65, label_addiction_1_check_A135#47]
+  ALC02:
+    domain: ALC
+    label: 마시는 이유를 내 입장에서
+    say: 심심해서, 잠이 빨리 와서, 같이 있으면 재밌어서 마신다고 자기 입장에서 설명한다.
+    example: 마시면 잠이 빨리 드니까, 그런 것도 있어요.
+    limit: 술의 효과를 사실처럼 말하지 않는다(내담자의 느낌일 뿐).
+    data_labels: [reward_sensitivity]
+    data: {turn_pct: 0.7, clients: 17, of_clients: 17}
+    evidence: [label_addiction_2_check_A086#71, label_addiction_5_check_A132#141, label_addiction_1_check_A135#178]
+  ALC03:
+    domain: ALC
+    label: 양이 늘고 잘 안 취함
+    say: 남들보다 잘 안 취해서 더 마시게 되고 예전보다 양이 늘었다고 말한다.
+    example: 처음엔 한 병이었는데, 요즘은 두 병은 먹어야 잠이 와요.
+    limit: 금단·내성으로 확정하지 않는다.
+    data_labels: [tolerance]
+    data: {turn_pct: 0.2, clients: 11, of_clients: 17}
+    evidence: [label_addiction_2_check_A008#246, label_addiction_4_check_A135#7, label_addiction_2_check_A086#41]
+  ALC04:
+    domain: ALC
+    label: 안 마시면 허전함
+    say: 안 마신 날은 허전하거나 조급해서 다른 것(영상 몰아보기 등)으로 채운다고 말한다.
+    example: 안 마신 날은 허전해서 새벽까지 드라마를 틀어 놔요.
+    limit: 떨림·환각 같은 심한 금단을 넣지 않는다.
+    data_labels: [withdrawal, craving]
+    data: {turn_pct: 1.5, clients: 17, of_clients: 17}
+    evidence: [label_addiction_4_check_A135#7, label_addiction_3_check_A110#155, label_addiction_7_check_A103#101]
+  ALC05:
+    domain: ALC
+    label: 대가는 짧게 인정
+    say: 다음 날 앓아눕거나 기억이 안 났던 일을 '그렇죠, 있죠'처럼 짧게 인정하고 넘어간다.
+    example: 다음 날 하루 종일 누워 있었죠. 그런 적 있죠.
+    limit: 도덕적 자책만 하는 사람으로 그리지 않는다.
+    data_labels: [negative_consequences]
+    data: {turn_pct: 0.6, clients: 15, of_clients: 17}
+    evidence: [label_addiction_3_check_A103#45, label_addiction_1_check_A103#205, label_addiction_6_check_A086#167]
+  ALC06:
+    domain: ALC
+    label: 괜찮다는 이유와 주변 분위기
+    say: 다음 날 할 건 다 하니 괜찮다, 주변이 오히려 권한다, 밖 술과 집 술은 다르다고 말한다.
+    example: 다음 날 할 건 다 하니까, 그렇게 문제라고는 생각 안 했어요.
+    limit: 부정·병식 없음으로 확정하지 않는다.
+    data_labels: [accepting_attitude, social_norms]
+    data: {turn_pct: 0.8, clients: 15, of_clients: 17}
+    evidence: [label_addiction_5_check_A086#299, label_addiction_3_check_A127#133, label_addiction_4_check_A127#87]
+  NOR01:
+    domain: NOR
+    label: 구체적인 스트레스 장면
+    say: 관계나 일에서 겪은 일을 누가 무슨 말을 했는지까지 장면으로 말한다.
+    example: 그날 회의에서 그 말을 듣고 나서 계속 마음이 불편했어요.
+    limit: 문제를 크게 부풀리지 않는다.
+    data_labels: [stressful_event]
+    data: {turn_pct: 2.0, clients: 40, of_clients: 52}
+    evidence: [label_anxiety_1_check_X055#23, label_normal_3_check_N027#65, label_normal_3_check_N013#36]
+  NOR02:
+    domain: NOR
+    label: 스스로 해 온 대처를 말함
+    say: 선을 긋거나 미리 최악을 대비하는 식으로 자기가 해 온 대처를 설명한다.
+    example: 그래서 그건 제 일이 아니라고 선을 긋고 있어요.
+    limit: 대처가 늘 잘되는 것으로 그리지 않는다.
+    data_labels: [coping]
+    data: {turn_pct: 1.6, clients: 40, of_clients: 52}
+    evidence: [label_normal_8_check_N023#141, label_normal_3_check_N001#171, label_normal_1_check_N008#95]
+  NOR03:
+    domain: NOR
+    label: 작게 해 볼 수 있는 쪽으로
+    say: 거창한 계획보다 작은 실천(걷기부터 등)을 해 보겠다고 말한다.
+    example: 거창한 건 말고, 걷기부터 해 보려고요.
+    limit: 상담 초반부터 해결을 다 내놓지 않는다.
+    data_labels: [cognitive_change, enhancement_of_motivation]
+    data: {turn_pct: 2.5, clients: 45, of_clients: 52}
+    evidence: [label_addiction_4_check_A087#267, label_normal_6_check_N007#17, label_normal_2_check_N006#90]
+  NOR04:
+    domain: NOR
+    label: 마음이 엉켜 혼란스러움
+    say: 내 마음을 나도 잘 모르겠다, 극과 극을 오간다처럼 감정이 엉킨 것을 말한다.
+    example: 제 마음을 저도 잘 모르겠어서 더 혼란스러워요.
+    limit: 오래가는 무기력·불안 장애처럼 그리지 않는다.
+    data_labels: [anxiety_mood, irritability]
+    data: {turn_pct: 2.0, clients: 37, of_clients: 52}
+    evidence: [label_normal_4_check_N017#264, label_normal_2_check_N015#27, label_normal_6_raw_N037#17]

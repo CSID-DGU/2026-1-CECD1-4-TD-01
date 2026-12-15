@@ -1,0 +1,287 @@
+# 상담 신청서(접수 기록). 내담자를 고르기 전에 상담사(수련생)가 읽는다(lab/persona/intake.py).
+# 카드에 있는 것(이름·나이·성별·직업·가족·상담 경험·수면·식사)은 카드에서 가져오고, 여기에는 내담자가 신청서에 손으로 적는 칸만 둔다.
+# 숨긴 이야기(content/secret_items.yaml)는 적지 않는다. 낱말이 겹치면 intake.build가 그 칸을 비운다(tests/test_intake.py가 막는다).
+# 항목 근거(docs/research/15_접수기록_근거.md): 강남구청소년상담복지센터 온라인 신청 양식(이름·연락처·성별·생년월일·거주지·관계·상담 가능 시간대·신청 이유),
+#   CACTUS(2024)의 접수면접지(이름·성별·나이·주호소·과거력), ASPE 표준화 환자 사례 항목(과거력·배경), PHQ-9 3·5번(수면·식사).
+# 값은 이 팀이 카드에 맞춰 썼다 [설계값].
+fields:
+  path: 신청 경로
+  onset: 문제가 시작된 때
+  often: 얼마나 자주
+  severity: 스스로 느끼는 어려움(0~10)
+  daily: 일상에서 불편한 점
+  insight: 본인이 생각하는 문제
+  want: 달라지고 싶은 정도(0~10)
+  goal: 상담에서 바라는 것
+  reason: 신청 사유
+  living: 거주 형태
+  helper: 도움받을 사람
+  style: 원하는 상담 방식
+  prefer: 선호하는 상담사
+  time: 가능한 시간
+  # 11/26 두 번째 요청으로 더한 칸
+  referral: 의뢰처 소견
+  stress: 최근 스트레스 사건
+  body: 신체 질환
+  drink: 음주
+  smoke: 흡연
+  exercise: 운동
+  family_hist: 가족의 정신건강·음주 문제
+  strengths: 여가·강점
+  areas: 상담받고 싶은 영역
+presets:
+  P1:
+    path: 본인
+    reason: "회사를 옮길지 말지 몇 달째 결정을 못 하고 있습니다. 잠은 그럭저럭 자는데 생각이 많아졌습니다."
+    living: 혼자 자취
+    helper: 주말마다 통화하는 대학 친구
+    style: "해결책 중심. 어떻게 정하면 좋을지 같이 정리해 주면 좋겠습니다."
+    prefer: 상관없음
+    time: 평일 저녁 7시 이후
+    onset: "몇 달 전부터. 최근 한 달 사이 더 심해짐"
+    often: "퇴근 뒤 거의 매일 같은 고민을 함"
+    severity: "4 / 10"
+    daily: "퇴근 뒤에도 고민하느라 잘 쉬지 못함. 회사 일은 그럭저럭 함"
+    insight: "결정을 못 하고 미루는 게 문제라고 생각함"
+    want: "7 / 10"
+    goal: "옮길지 말지 스스로 정할 수 있으면 좋겠음"
+    referral: "없음"
+    stress: "다른 회사로 옮길지 결정해야 함"
+    body: "없음"
+    drink: "일주일에 한 번, 맥주 두세 잔"
+    smoke: "안 피움"
+    exercise: "거의 안 함"
+    family_hist: "없음"
+    strengths: "해외 축구 경기 보기. 일은 꼼꼼하게 한다는 말을 들음"
+    areas: "진로·직업, 스트레스"
+  P2:
+    path: 주변 권유
+    reason: "요즘 아무것도 하기 싫어요."
+    living: 부모님, 남동생과 함께 삶
+    helper: 고등학교 친구 1명
+    style: 잘 모르겠음
+    prefer: 여성
+    time: 평일 오후
+    onset: "잘 모르겠음. 몇 달 됨"
+    often: "거의 매일"
+    severity: "잘 모르겠음"
+    daily: "하루 대부분 집에 있음"
+    insight: "그냥 의욕이 좀 없는 것뿐"
+    want: "2 / 10"
+    goal: "모르겠음"
+    referral: "없음(어머니가 신청을 권함)"
+    stress: "취업 준비가 1년 넘게 길어짐"
+    body: "없음"
+    drink: "거의 안 마심"
+    smoke: "안 피움"
+    exercise: "안 함"
+    family_hist: "모름"
+    strengths: "고양이 영상 보기. 예전에는 웹툰을 따라 그림"
+    areas: "정서(기분·의욕), 진로"
+  P2a:
+    path: 주변 권유
+    reason: "졸업을 앞두고 아무것도 손에 안 잡혀요."
+    living: 부모님과 함께 삶
+    helper: 언니
+    style: 편하게 들어 주는 방식
+    prefer: 여성
+    time: 평일 오후
+    onset: "한 달쯤 전부터"
+    often: "거의 매일"
+    severity: "6 / 10"
+    daily: "학교에 가는 날이 줄었음"
+    insight: "요즘 게을러진 것 같음"
+    want: "4 / 10"
+    goal: "다시 학교에 나가고 싶음"
+    stress: "졸업 준비"
+  P2b:
+    path: 주변 권유
+    reason: "요즘 기운이 없고 아무것도 하기 싫어요."
+    living: 혼자 자취
+    helper: 대학 친구
+    style: 잘 모르겠음
+    prefer: 상관없음
+    time: 시간 상관없음
+    onset: "두 달쯤 전부터"
+    often: "거의 매일"
+    severity: "6 / 10"
+    daily: "집안일이나 약속을 자꾸 미룸"
+    insight: "좀 지친 것뿐이라고 생각함"
+    want: "4 / 10"
+    goal: "모르겠음"
+    stress: "직장 일로 걱정이 많음"
+  P3:
+    path: 본인
+    reason: "밤에 누우면 걱정이 멈추지 않습니다. 요즘 회사 분위기가 좋지 않은데 자꾸 그 생각이 납니다. 낮에도 집중이 잘 안 됩니다."
+    living: 배우자, 초등학생 자녀 2명과 함께 삶
+    helper: 오랜 친구
+    style: "이야기를 충분히 들어 주고, 걱정을 줄이는 방법도 알려 주면 좋겠습니다."
+    prefer: 상관없음
+    time: 토요일 오전
+    onset: "두세 달 전 회사 분위기가 나빠진 뒤부터"
+    often: "거의 매일 밤"
+    severity: "7 / 10"
+    daily: "잠들기까지 두세 시간 걸림. 낮에도 집중이 잘 안 됨"
+    insight: "걱정이 지나친 건 알지만 멈출 수가 없음"
+    want: "7 / 10"
+    goal: "밤에 걱정을 덜 하고 잠을 잘 자고 싶음"
+    referral: "없음"
+    stress: "회사 분위기가 뒤숭숭함"
+    body: "두통약을 자주 먹음"
+    drink: "회식 때만, 소주 반 병"
+    smoke: "하루 반 갑"
+    exercise: "안 함"
+    family_hist: "없음"
+    strengths: "주말 아침 아이들과 배드민턴"
+    areas: "스트레스·불안, 직장"
+  P4:
+    path: 담임 선생님 권유
+    reason: "학교 가기 싫음"
+    living: 부모님, 여동생과 함께 삶
+    helper: 이모
+    style: 모르겠음
+    prefer: 상관없음
+    time: 월·화·목 방과 후
+    onset: "이번 학기"
+    often: "학교 가는 날 아침마다"
+    severity: "몰라요"
+    daily: "아침에 배가 아파서 지각할 때가 많음"
+    insight: "별문제 없음. 담임 선생님이 걱정이 많은 것 같음"
+    want: "1 / 10"
+    goal: "빨리 끝났으면 좋겠음"
+    referral: "담임 선생님: 지각이 잦고 수업 중 엎드려 있음"
+    stress: "학교 성적"
+    body: "아침 복통(소아청소년과 진료, 이상 없음)"
+    drink: "안 마심"
+    smoke: "안 피움"
+    exercise: "체육 시간만"
+    family_hist: "모름"
+    strengths: "아이돌 노래 듣기. 예전에는 그림 그리기"
+    areas: "정서, 학업, 가족"
+  P5:
+    path: 배우자 권유
+    reason: "새로 벌인 사업이 잘될 것 같은데 가족이 반대합니다. 저는 컨디션이 아주 좋습니다."
+    living: 배우자와 함께 삶(대학생 자녀는 기숙사)
+    helper: 아내
+    style: "해결책 중심. 가족을 설득할 방법을 알고 싶습니다."
+    prefer: 상관없음
+    time: 평일 아침
+    onset: "몇 주 전부터 컨디션이 아주 좋음"
+    often: "해당 없음"
+    severity: "0 / 10(문제 없음)"
+    daily: "없음. 가족이 잠을 너무 안 잔다고 걱정함"
+    insight: "문제는 가족이 사업을 반대하는 것"
+    want: "2 / 10"
+    goal: "가족을 설득하고 싶음"
+    stress: "새 일을 시작하려고 준비 중"
+  P6:
+    path: 배우자 권유
+    reason: "아내가 술을 줄이라고 해서 왔습니다."
+    living: 배우자, 초등학생 자녀 1명과 함께 삶
+    helper: 아내
+    style: "선생님께서 편하신 방식이면 됩니다."
+    prefer: 상관없음
+    time: 토요일 오전
+    onset: "2년쯤 전, 일이 바빠진 뒤부터"
+    often: "일주일에 서너 번, 맥주 한두 캔"
+    severity: "3 / 10"
+    daily: "특별히 없음. 술 때문에 아내와 다툼이 잦음"
+    insight: "남들 마시는 만큼이라고 생각함. 아내가 걱정이 많은 편"
+    want: "3 / 10"
+    goal: "아내 걱정을 좀 덜어 주고 싶음"
+    referral: "없음(아내가 신청을 권함)"
+    stress: "팀 실적 압박이 2년째 이어짐"
+    body: "회식 다음 날 두통"
+    drink: "일주일에 서너 번, 맥주 한두 캔"
+    smoke: "하루 반 갑"
+    exercise: "안 함(예전엔 주말 등산)"
+    family_hist: ""
+    strengths: "프로야구 중계 보기. 아들과 자전거 타기"
+    areas: "가족 관계, 스트레스"
+  P7:
+    path: 병원(내과) 권유
+    reason: "건강검진에서 간 수치가 높다고 병원에서 가 보라고 해서 왔습니다."
+    living: 배우자, 고등학생 아들과 함께 삶
+    helper: 딱히 없음
+    style: "짧게 끝났으면 좋겠습니다."
+    prefer: 상관없음
+    time: 월요일(가게 쉬는 날) 오전
+    onset: "잘 모르겠음. 장사하면서부터 마심"
+    often: "손님이 있으면 마심. 한두 병"
+    severity: "2 / 10"
+    daily: "없음. 가게 잘 돌아감"
+    insight: "장사하는 사람은 다 이 정도 마심. 간 수치는 나이 탓"
+    want: "1 / 10"
+    goal: "병원에 상담 받았다고 말할 수 있으면 됨"
+    referral: "동네 내과: 건강검진에서 간 수치가 높게 나옴. 음주 상담을 받아 보라고 권함"
+    stress: "5년 전부터 가게 빚이 늘어남"
+    body: "간 수치 높음(이번 건강검진)"
+    drink: "손님이 있으면 마심. 한두 병"
+    smoke: "하루 한 갑"
+    exercise: "안 함"
+    family_hist: "없음"
+    strengths: "프로야구 중계 보기. 예전엔 주말 낚시"
+    areas: "건강(병원 권유)"
+same_as: {P2-demo: P2, P4b: P4}
+# 새로 만든 내담자: 카드 조건으로 고른다
+template:
+  path: {precontemplation: 주변 권유, contemplation: 본인, preparation: 본인}
+  style:
+    plain: 편하게 들어 주는 방식
+    upset: 모르겠음
+    verbose: "이야기를 충분히 들어 주면 좋겠습니다."
+    reserved: 잘 모르겠음
+    tangent: "해결책 중심. 바로 쓸 수 있는 방법을 알고 싶습니다."
+    pleasing: "선생님께서 편하신 방식이면 됩니다."
+  prefer: 상관없음
+  time: {teen: 방과 후, young_adult: 평일 오후, middle: 평일 저녁, senior: 평일 오전}
+  onset: 몇 달 전부터
+  often: 자주
+  severity: {minimal: "3 / 10", mild: "5 / 10", moderate: "6 / 10", moderately_severe: "7 / 10", severe: "8 / 10"}
+  insight: {precontemplation: "큰 문제는 아니라고 생각함", contemplation: "문제인 줄은 알지만 어떻게 할지 모르겠음", preparation: "바꿔야 할 때라고 생각함"}
+  want: {precontemplation: "2 / 10", contemplation: "5 / 10", preparation: "7 / 10"}
+  goal: {precontemplation: 잘 모르겠음, contemplation: 어떻게 하면 좋을지 같이 생각해 보고 싶음, preparation: 바로 해 볼 방법을 찾고 싶음}
+  referral: 없음
+  body: 없음
+  drink: {alcohol: 자주 마심, default: 가끔}
+  smoke: 안 피움
+  exercise: 거의 안 함
+  family_hist: 모름
+  areas: {normal: "진로·직업, 스트레스", depression: "정서(기분·의욕)", bipolar_dep: "정서(기분·의욕)", anxiety: "스트레스·불안",
+          alcohol: "음주, 가족 관계", bipolar_hypo: "정서(기분 변화)"}
+# 사전 설문(상담 전에 내담자가 스스로 답한 선별 검사). 카드의 설문 점수를 보여 준다. 점수는 선별용이고 진단이 아니다
+pre_survey:
+  phq9: {label: "PHQ-9(우울)", max: 27}
+  gad7: {label: "GAD-7(불안)", max: 21}
+  audit: {label: "AUDIT(음주)", max: 40}
+  asrm: {label: "ASRM(들뜬 기분)", max: 20}
+  bands: {minimal: 정상 범위, mild: 가벼운 정도, moderate: 중간 정도, moderately_severe: 중간보다 심함, severe: 심함,
+          negative: 해당 없음, positive: 확인 필요, low: 낮은 위험, hazardous: 위험 음주, harmful: 해로운 음주, dependence: 의존 의심}
+  note: "선별 검사 점수이며 진단이 아닙니다. 내담자가 스스로 답해서 실제보다 낮게 답했을 수도 있습니다."
+# PHQ-9 3번(수면)·5번(식사)의 최근 2주 응답(0~3)을 신청서 말로
+past2weeks: [변화 없음, 최근 2주 중 며칠 불편함, 최근 2주 중 7일 넘게 불편함, 최근 2주 거의 매일 불편함]
+# 상담사가 이 낱말을 말하면 내담자에게 신청서에 적은 것을 알려 준다(말이 어긋나지 않게)
+recall:
+  path: "신청서|접수|누가 권|권하|권유"
+  reason: "신청서|접수|적어 주신|적으신|쓰신"
+  history: "상담(을|은|도)? *(받|해 보|처음)|치료받|병원|진료|정신과"
+  medicine: "약(을|은|도) |복용|처방"
+  sleep: "잠|수면|주무"
+  appetite: "식사|식욕|입맛|밥|드시"
+  living: "누구와 (사|지내)|같이 사|함께 사|혼자 사|거주"
+  helper: "도와줄|도움받을|기댈|의지할|터놓을"
+  style: "기대|바라|원하(시|는)|어떤 방식"
+  time: "시간대|무슨 요일|언제 오"
+  birth: "생일|생년|몇 살|나이"
+  onset: "언제부터|처음 (시작|그러)|얼마나 (오래|됐)|시작된|몇 달|몇 년"
+  often: "얼마나 자주|몇 번|며칠|매일|자주 그러"
+  severity: "얼마나 (힘드|심하|괴로)|몇 점|점수로"
+  daily: "일상|생활(에|하는 데|하시는 데)|지장|불편"
+  insight: "문제(라고|로|가 된다고) *(생각|보|느끼)|어떻게 (보세요|생각하세요)"
+  want: "달라지고 싶|바뀌고 싶|변화(를|하고)|바꾸고 싶"
+  goal: "목표|얻고 싶|어떻게 되(면|었으면)|바라는 (게|것|점)"
+  referral: "병원|의사|선생님이 (가|권)|담임|소견"
+  body: "건강|아픈 (데|곳)|질환|몸(은|이) 어떠"
+  smoke: "담배|흡연"
+  exercise: "운동"
+  strengths: "취미|좋아하(는|시는)|여가|쉬는 날|잘하(는|시는)"

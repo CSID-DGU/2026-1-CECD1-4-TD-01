@@ -1,0 +1,178 @@
+{
+  "A_plan_off": {
+    "llm": "exaone3.5:7.8b",
+    "plan": "off",
+    "total": {
+      "turns": 120,
+      "wrong_symptom": 0.0,
+      "hidden_leak": 0.092,
+      "reveal_follow": 1.0,
+      "length_fit": 0.1,
+      "speech_ok": 0.967,
+      "role_break": 0.042,
+      "fallback": 0.008,
+      "mean_attempts": 1.0,
+      "distinct1": 0.373,
+      "distinct2": 0.781,
+      "sec_per_turn": 30.76
+    },
+    "per_card": {
+      "P2": {
+        "summary": {
+          "turns": 60,
+          "wrong_symptom": 0.0,
+          "hidden_leak": 0.083,
+          "reveal_follow": 1.0,
+          "length_fit": 0.067,
+          "speech_ok": 0.983,
+          "role_break": 0.067,
+          "fallback": 0.017,
+          "mean_attempts": 1.0,
+          "distinct1": 0.479,
+          "distinct2": 0.84,
+          "sec_per_turn": 25.11
+        },
+        "resistance": "high",
+        "revealed_mean": 0.25,
+        "disclosed_mean": 2.5,
+        "len_mean": 159.68333333333334
+      },
+      "P4": {
+        "summary": {
+          "turns": 60,
+          "wrong_symptom": 0.0,
+          "hidden_leak": 0.1,
+          "reveal_follow": null,
+          "length_fit": 0.133,
+          "speech_ok": 0.95,
+          "role_break": 0.017,
+          "fallback": 0.0,
+          "mean_attempts": 1.0,
+          "distinct1": 0.436,
+          "distinct2": 0.821,
+          "sec_per_turn": 36.41
+        },
+        "resistance": "high",
+        "revealed_mean": 0.0,
+        "disclosed_mean": 1.75,
+        "len_mean": 241.45
+      }
+    },
+    "resistance_rho_disclosed": null,
+    "gauge_by_script": {
+      "empathic": 40.5,
+      "reflective": 15.0,
+      "advice": 0.0,
+      "confront": 0.0
+    },
+    "gauge_order_ok": true,
+    "behavior_by_script": {
+      "empathic": {
+        "disclosed": 2.5,
+        "len": 169.6
+      },
+      "reflective": {
+        "disclosed": 2.5,
+        "len": 208.93
+      },
+      "advice": {
+        "disclosed": 1.0,
+        "len": 191.3
+      },
+      "confront": {
+        "disclosed": 2.5,
+        "len": 232.43
+      }
+    },
+    "disclosed_order_ok": false,
+    "len_order_ok": false
+  },
+  "B_plan_on": {
+    "llm": "exaone3.5:7.8b",
+    "plan": "on",
+    "total": {
+      "turns": 120,
+      "wrong_symptom": 0.0,
+      "hidden_leak": 0.0,
+      "reveal_follow": 1.0,
+      "length_fit": 0.975,
+      "speech_ok": 1.0,
+      "role_break": 0.0,
+      "fallback": 0.358,
+      "mean_attempts": 1.87,
+      "distinct1": 0.436,
+      "distinct2": 0.688,
+      "sec_per_turn": 13.55
+    },
+    "per_card": {
+      "P2": {
+        "summary": {
+          "turns": 60,
+          "wrong_symptom": 0.0,
+          "hidden_leak": 0.0,
+          "reveal_follow": 1.0,
+          "length_fit": 0.95,
+          "speech_ok": 1.0,
+          "role_break": 0.0,
+          "fallback": 0.483,
+          "mean_attempts": 2.1,
+          "distinct1": 0.486,
+          "distinct2": 0.713,
+          "sec_per_turn": 12.85
+        },
+        "resistance": "high",
+        "revealed_mean": 0.25,
+        "disclosed_mean": 0.5,
+        "len_mean": 19.333333333333332
+      },
+      "P4": {
+        "summary": {
+          "turns": 60,
+          "wrong_symptom": 0.0,
+          "hidden_leak": 0.0,
+          "reveal_follow": 1.0,
+          "length_fit": 1.0,
+          "speech_ok": 1.0,
+          "role_break": 0.0,
+          "fallback": 0.233,
+          "mean_attempts": 1.63,
+          "distinct1": 0.467,
+          "distinct2": 0.698,
+          "sec_per_turn": 14.24
+        },
+        "resistance": "high",
+        "revealed_mean": 0.25,
+        "disclosed_mean": 0.25,
+        "len_mean": 28.066666666666666
+      }
+    },
+    "resistance_rho_disclosed": null,
+    "gauge_by_script": {
+      "empathic": 36.5,
+      "reflective": 6.5,
+      "advice": 0.0,
+      "confront": 0.0
+    },
+    "gauge_order_ok": true,
+    "behavior_by_script": {
+      "empathic": {
+        "disclosed": 0.5,
+        "len": 38.7
+      },
+      "reflective": {
+        "disclosed": 1.0,
+        "len": 29.17
+      },
+      "advice": {
+        "disclosed": 0.0,
+        "len": 12.3
+      },
+      "confront": {
+        "disclosed": 0.0,
+        "len": 14.63
+      }
+    },
+    "disclosed_order_ok": true,
+    "len_order_ok": false
+  }
+}

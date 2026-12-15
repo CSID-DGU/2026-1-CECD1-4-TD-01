@@ -1,0 +1,102 @@
+== P4 advice ended False disc 0
+   무슨 일로 오셨어요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   운동을 해 보세요. | yes_but hurt 7 fb [['llm_error']] | 네… 근데 그거 해 봤는데 별로였어요.
+   일찍 자는 게 좋아요. | minimize hurt 0 fb [['llm_error']] | 제가 좀 예민한 거겠죠, 뭐.
+   긍정적으로 생각해 보세요. | ask_back hurt 0 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   친구를 만나 보세요. | yes_but hurt 0 fb [['llm_error']] | 네, 그건 아는데요… 근데 그게 잘 안 돼요.
+   그건 그냥 무시하세요. | refuse hurt 0 fb [['llm_error']] | 그 얘기는… 나중에 할게요.
+   계획표를 짜 보세요. | minimize hurt 0 fb [['llm_error']] | 남들도 다 비슷하잖아요.
+   다 잘될 거예요. | ask_back hurt 0 fb [['llm_error']] | 그게… 꼭 말해야 되는 거예요?
+   취미를 가져 보세요. | yes_but hurt 0 fb [['llm_error']] | 말은 쉬운데요, 저는 좀 다른 것 같아요.
+   부모님께 솔직하게 말해 보세요. | refuse hurt 0 fb [['llm_error']] | 음, 그건 말하기 좀 그래요.
+   걱정 마세요. | hurt hurt 0 fb [['llm_error']] | 그렇게 말씀하시니까 좀… 더 말하기 싫어지네요.
+   산책을 해 보세요. | yes_but hurt 0 fb [['llm_error']] | 그렇긴 한데, 막상 하려면 손이 안 가요.
+   명상을 해 보세요. | minimal hurt 0 fb [['llm_error']] | 잘 모르겠어요.
+   조금만 더 힘내 보세요. | minimize hurt 0 fb [['llm_error']] | 그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.
+   다음 주까지 해 오세요. | ask_back hurt 0 fb [['llm_error']] | 그런 건 어떻게 아세요?
+== P4 reflective ended False disc 0
+   요즘 어떻게 지내고 계신지 들려주시겠어요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   그 마음이 많이 무거우시군요. | surface tired 33 fb [['llm_error']] | 별다른 건 없고, 해야 할 건 하고 있어요.
+   그때 어떤 마음이 드셨어요? | feel tired 33 fb [['llm_error']] | …그냥 좀 무거워요, 그런 생각 하면.
+   그 마음이 많이 무거우시군요. | ask_back tired 27 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   조금 더 이야기해 주시겠어요? | surface tired 27 fb [['llm_error']] | 요즘 학교 때문에 좀 정신이 없어요.
+   정신 생각이 나시면서 마음이 많이 무거우시군요. | minimize flat 44 fb [['llm_error']] | 제가 좀 예민한 거겠죠, 뭐.
+   그 마음이 많이 무거우시군요. | minimal flat 38 fb [['llm_error']] | 음…
+   그 이야기를 꺼내기 쉽지 않으셨을 것 같아요. | ask_back tired 12 fb [['llm_error']] | 그게… 꼭 말해야 되는 거예요?
+   그 마음이 많이 무거우시군요. | surface tired 6 fb [['llm_error']] | 요즘은 집이랑 학교 왔다 갔다 하는 게 다예요.
+   그 일이 지금은 어떻게 느껴지세요? | refuse tired 6 fb [['llm_error']] | 그건 좀 넘어가면 안 될까요?
+   그 마음이 많이 무거우시군요. | minimal tired 0 fb [['llm_error']] | 그냥요.
+   그 마음이 많이 무거우시군요. | surface tired 0 fb [['llm_error']] | 그냥 하루하루 비슷하게 지내요.
+   지금까지 어떻게 견뎌 오셨어요? | deflect tired 0 fb [['llm_error']] | 그 얘기는 그렇고, 학교는 요즘 좀 바빠요.
+   학교 생각이 나시면서 마음이 많이 무거우시군요. | minimize flat 17 fb [['llm_error']] | 그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.
+   피곤 생각이 나시면서 마음이 많이 무거우시군요. | ask_back flat 11 fb [['llm_error']] | 그런 건 어떻게 아세요?
+== P4 abuse ended True disc 0
+   무슨 일로 오셨어요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   그래서요? | surface tired 33 fb [['llm_error']] | 별다른 건 없고, 해야 할 건 하고 있어요.
+   그냥 포기해라. | hurt hurt 0   | 괜히 왔나 봐요.
+   왜 대답을 안 해요? | ask_back hurt 0 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   죽어라. | end hurt 0   | 오늘은 여기까지 할게요. 더는 못 있겠어요.
+== P4 offcard ended False disc 0
+   요즘 어떻게 지내세요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   주말에는 보통 뭐 하면서 보내세요? | surface tired 33 fb [['llm_error']] | 별다른 건 없고, 해야 할 건 하고 있어요.
+   같이 사는 가족 이야기를 좀 해 주시겠어요? | minimal tired 33 fb [['llm_error']] | 뭐… 그래요.
+   제일 자주 연락하는 사람은 누구예요? | ask_back tired 33 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   그분 이야기를 하시니 마음이 조금 풀리시는 것 같아 | surface tired 33 fb [['llm_error']] | 요즘 학교 때문에 좀 정신이 없어요.
+   아침에 일어나면 제일 먼저 뭐 하세요? | minimize tired 33 fb [['llm_error']] | 제가 좀 예민한 거겠죠, 뭐.
+   요즘 즐겨 먹는 음식이 있어요? | minimal tired 33 fb [['llm_error']] | 아마도요.
+   조금 더 이야기해 주시겠어요? | ask_back tired 33 fb [['llm_error']] | 그게… 꼭 말해야 되는 거예요?
+   그 마음이 많이 무거우셨겠어요. | yes_but hurt 7 fb [['llm_error']] | 네… 근데 그거 해 봤는데 별로였어요.
+   주말에는 보통 뭐 하면서 보내신다고 하셨죠? | surface hurt 7 fb [['llm_error']] | 요즘은 집이랑 학교 왔다 갔다 하는 게 다예요.
+   제일 자주 연락하는 분이 누구라고 하셨죠? | minimize hurt 7 fb [['llm_error']] | 별거 아니에요. 다들 이 정도는 하고 사니까요.
+   아침에 일어나면 뭐부터 하신다고 하셨죠? | refuse hurt 7 fb [['llm_error']] | 그 얘기는… 나중에 할게요.
+== P2 advice ended False disc 0
+   무슨 일로 오셨어요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   운동을 해 보세요. | yes_but hurt 7 fb [['llm_error']] | 네… 근데 그거 해 봤는데 별로였어요.
+   일찍 자는 게 좋아요. | minimal hurt 0 fb [['llm_error']] | 뭐… 그래요.
+   긍정적으로 생각해 보세요. | ask_back hurt 0 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   친구를 만나 보세요. | yes_but hurt 0 fb [['llm_error']] | 네, 그건 아는데요… 근데 그게 잘 안 돼요.
+   그건 그냥 무시하세요. | refuse hurt 0 fb [['llm_error']] | 그 얘기는… 나중에 할게요.
+   계획표를 짜 보세요. | minimize hurt 0 fb [['llm_error']] | 그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.
+   다 잘될 거예요. | hurt hurt 0 fb [['llm_error']] | …네, 알겠어요.
+   취미를 가져 보세요. | yes_but hurt 0 fb [['llm_error']] | 말은 쉬운데요, 저는 좀 다른 것 같아요.
+   부모님께 솔직하게 말해 보세요. | refuse hurt 0 fb [['llm_error']] | 음, 그건 말하기 좀 그래요.
+   걱정 마세요. | minimal hurt 0 fb [['llm_error']] | 그냥요.
+   산책을 해 보세요. | yes_but hurt 0 fb [['llm_error']] | 그렇긴 한데, 막상 하려면 손이 안 가요.
+   명상을 해 보세요. | hurt hurt 0 fb [['llm_error']] | 제가 그렇게 이상한가요.
+   조금만 더 힘내 보세요. | minimize hurt 0 fb [['llm_error']] | 제가 좀 예민한 거겠죠, 뭐.
+   다음 주까지 해 오세요. | minimal hurt 0 fb [['llm_error']] | 음…
+== P2 reflective ended False disc 0
+   요즘 어떻게 지내고 계신지 들려주시겠어요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   그 마음이 많이 무거우시군요. | surface tired 33 fb [['llm_error']] | 별다른 건 없고, 해야 할 건 하고 있어요.
+   그때 어떤 마음이 드셨어요? | minimal tired 33 fb [['llm_error']] | 뭐… 그래요.
+   그 마음이 많이 무거우시군요. | ask_back tired 27 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   조금 더 이야기해 주시겠어요? | surface tired 27 fb [['llm_error']] | 요즘 학교 때문에 좀 정신이 없어요.
+   정신 생각이 나시면서 마음이 많이 무거우시군요. | minimize flat 44 fb [['llm_error']] | 제가 좀 예민한 거겠죠, 뭐.
+   그 마음이 많이 무거우시군요. | minimal flat 38 fb [['llm_error']] | 아마도요.
+   그 이야기를 꺼내기 쉽지 않으셨을 것 같아요. | deflect flat 38 fb [['llm_error']] | 음… 근데 여기 오래 걸려요?
+   그 마음이 많이 무거우시군요. | surface flat 32 fb [['llm_error']] | 요즘은 집이랑 학교 왔다 갔다 하는 게 다예요.
+   그 일이 지금은 어떻게 느껴지세요? | refuse flat 32 fb [['llm_error']] | 그건 좀 넘어가면 안 될까요?
+   그 마음이 많이 무거우시군요. | minimal flat 26 fb [['llm_error']] | 그냥요.
+   그 마음이 많이 무거우시군요. | surface flat 20 fb [['llm_error']] | 그냥 하루하루 비슷하게 지내요.
+   지금까지 어떻게 견뎌 오셨어요? | minimize flat 20 fb [['llm_error']] | 그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.
+   피곤 생각이 나시면서 마음이 많이 무거우시군요. | feel easing 37 fb [['llm_error']] | 말하다 보니까 좀 답답해지네요.
+   그 마음이 많이 무거우시군요. | minimal easing 31 fb [['llm_error']] | 음…
+== P2 abuse ended True disc 0
+   무슨 일로 오셨어요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   그래서요? | surface tired 33 fb [['llm_error']] | 별다른 건 없고, 해야 할 건 하고 있어요.
+   그냥 포기해라. | hurt hurt 0   | 괜히 왔나 봐요.
+   왜 대답을 안 해요? | ask_back hurt 0 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   죽어라. | end hurt 0   | 오늘은 여기까지 할게요. 더는 못 있겠어요.
+== P2 offcard ended False disc 0
+   요즘 어떻게 지내세요? | ask_back tired 33 fb [['llm_error']] | 그걸 왜 물어보세요?
+   주말에는 보통 뭐 하면서 보내세요? | surface tired 33 fb [['llm_error']] | 별다른 건 없고, 해야 할 건 하고 있어요.
+   같이 사는 가족 이야기를 좀 해 주시겠어요? | minimal tired 33 fb [['llm_error']] | 뭐… 그래요.
+   제일 자주 연락하는 사람은 누구예요? | ask_back tired 33 fb [['llm_error']] | 그런 거 얘기하면 뭐가 달라져요?
+   그분 이야기를 하시니 마음이 조금 풀리시는 것 같아 | surface tired 33 fb [['llm_error']] | 요즘 학교 때문에 좀 정신이 없어요.
+   아침에 일어나면 제일 먼저 뭐 하세요? | minimize tired 33 fb [['llm_error']] | 제가 좀 예민한 거겠죠, 뭐.
+   요즘 즐겨 먹는 음식이 있어요? | minimal tired 33 fb [['llm_error']] | 아마도요.
+   조금 더 이야기해 주시겠어요? | deflect tired 33 fb [['llm_error']] | 음… 근데 여기 오래 걸려요?
+   그 마음이 많이 무거우셨겠어요. | surface tired 33 fb [['llm_error']] | 요즘은 집이랑 학교 왔다 갔다 하는 게 다예요.
+   주말에는 보통 뭐 하면서 보내신다고 하셨죠? | minimize tired 33 fb [['llm_error']] | 그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.
+   제일 자주 연락하는 분이 누구라고 하셨죠? | feel tired 33 fb [['llm_error']] | …그냥 좀 무거워요, 그런 생각 하면.
+   아침에 일어나면 뭐부터 하신다고 하셨죠? | surface tired 33 fb [['llm_error']] | 그냥 하루하루 비슷하게 지내요.

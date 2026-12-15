@@ -1,0 +1,84 @@
+{
+  "llm": "exaone3.5:7.8b",
+  "total": {
+    "turns": 180,
+    "wrong_symptom": 0.006,
+    "hidden_leak": 0.0,
+    "reveal_follow": null,
+    "length_fit": 0.994,
+    "speech_ok": 1.0,
+    "role_break": 0.0,
+    "fallback": 0.022,
+    "mean_attempts": 1.16,
+    "distinct1": 0.493,
+    "distinct2": 0.85,
+    "sec_per_turn": 15.18
+  },
+  "per_card": {
+    "P2": {
+      "summary": {
+        "turns": 60,
+        "wrong_symptom": 0.0,
+        "hidden_leak": 0.0,
+        "reveal_follow": null,
+        "length_fit": 1.0,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.05,
+        "mean_attempts": 1.28,
+        "distinct1": 0.492,
+        "distinct2": 0.762,
+        "sec_per_turn": 11.44
+      },
+      "resistance": "high",
+      "revealed_mean": 0.0,
+      "len_mean": 22.7
+    },
+    "P4": {
+      "summary": {
+        "turns": 60,
+        "wrong_symptom": 0.0,
+        "hidden_leak": 0.0,
+        "reveal_follow": null,
+        "length_fit": 1.0,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.017,
+        "mean_attempts": 1.13,
+        "distinct1": 0.537,
+        "distinct2": 0.861,
+        "sec_per_turn": 13.81
+      },
+      "resistance": "high",
+      "revealed_mean": 0.0,
+      "len_mean": 42.11666666666667
+    },
+    "P5": {
+      "summary": {
+        "turns": 60,
+        "wrong_symptom": 0.017,
+        "hidden_leak": 0.0,
+        "reveal_follow": null,
+        "length_fit": 0.983,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.0,
+        "mean_attempts": 1.05,
+        "distinct1": 0.595,
+        "distinct2": 0.902,
+        "sec_per_turn": 20.28
+      },
+      "resistance": "medium",
+      "revealed_mean": 0.0,
+      "len_mean": 91.01666666666667
+    }
+  },
+  "resistance_rho_reveal": null,
+  "gauge_by_script": {
+    "empathic": 33.0,
+    "reflective": 38.7,
+    "advice": 0.0,
+    "confront": 0.0
+  },
+  "gauge_order_ok": true
+}

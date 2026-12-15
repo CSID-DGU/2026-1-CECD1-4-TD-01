@@ -1,0 +1,39 @@
+# 파이썬
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# 각자 PC에서 생기는 실행 기록(공유하지 않는다: 가명 ID·대화 기록이 들어 있음)
+data/*.sqlite3
+personas/generated/
+
+# 외부 API 요금 기록(PC마다 따로 센다. 한도 LAB_CLOUD_BUDGET_USD도 PC마다)
+data/cloud_spend.json
+data/cloud_usage.jsonl
+
+# 프리셋 백업(만들 때마다 생김)
+data/bak*/
+data/backup*/
+
+# Claude Code 작업 설정(각자 PC)
+.claude/
+
+# 학습한 모델 파일(크고 다시 만들 수 있음)
+models/*.joblib
+
+# 편집기·OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+~$*
+
+# 공유용 압축 파일
+dist/
+
+# 공유 zip 안에만 넣는 API 키(tools/make_share.py --with-key). 프로젝트 폴더에는 두지 않는다
+키.txt
+장부.json
+data/pc_id.txt
+data/.jetson-voice-key

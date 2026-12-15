@@ -1,0 +1,26 @@
+# 나이대·상태별 주호소 풀. 생성기(lab/persona/generator.py)가 하나를 고르고 LLM이 서술을 채운다.
+# 고정관념을 피하려고 성별로 주호소를 나누지 않는다(ASPE SOBP 2017; docs/research/04 §3).
+# topic: 숨긴 정보의 topic_keywords 후보(내담자가 이 말을 했을 때 반영하면 공개 조건이 열린다)
+age_bands:
+  teen:        {label: 청소년, range: [15, 18], speech: haeyo}
+  young_adult: {label: 청년, range: [19, 29], speech: haeyo}
+  middle:      {label: 중년, range: [30, 49], speech: haeyo}
+  senior:      {label: 장년, range: [50, 64], speech: hapsyo}
+pool:
+  teen:
+    - {job: 고등학교 2학년, family: "부모, 여동생 1", complaint: "성적이 떨어진 뒤로 학교 가기가 싫다", event: "중간고사에서 반 등수가 크게 떨어짐", topic: [성적, 학교, 부모]}
+    - {job: 고등학교 1학년, family: "엄마와 둘이 삶", complaint: "친구 무리에서 갑자기 빠지게 됐다", event: "단톡방에서 혼자 빠진 것을 알게 됨", topic: [친구, 단톡방, 학교]}
+    - {job: 중학교 3학년, family: "부모, 오빠 1", complaint: "집에서 매일 싸움이 나서 집에 들어가기 싫다", event: "부모님이 이혼 얘기를 하는 걸 들음", topic: [부모, 집, 이혼]}
+  young_adult:
+    - {job: 취업 준비생, family: "부모와 동거, 남동생 1", complaint: "최종 면접에서 연속으로 떨어진 뒤 아무것도 하기 싫다", event: "지난주 다섯 번째 최종 탈락 통보", topic: [면접, 취업, 부모]}
+    - {job: 입사 2년 차 회사원, family: "혼자 자취", complaint: "팀장에게 계속 지적을 받아 출근이 두렵다", event: "회의에서 공개적으로 보고서를 지적받음", topic: [팀장, 회사, 보고서]}
+    - {job: 대학교 3학년, family: "기숙사, 부모는 지방", complaint: "전공이 맞지 않는 것 같아 휴학을 고민한다", event: "전공 시험을 포기하고 나옴", topic: [전공, 휴학, 시험]}
+    - {job: 대학원 1년 차, family: "자취, 오래 사귄 연인과 최근 이별", complaint: "이별 뒤 연구실에 집중이 안 된다", event: "3년 만난 연인과 헤어짐", topic: [이별, 연인, 연구실]}
+  middle:
+    - {job: 중견기업 과장, family: "배우자, 초등학생 자녀 2", complaint: "회사 구조조정 소문 뒤로 밤마다 걱정이 멈추지 않는다", event: "옆 부서 동료가 권고사직을 받음", topic: [회사, 구조조정, 자녀]}
+    - {job: 전업주부, family: "배우자, 중학생 자녀 1, 시어머니 동거", complaint: "시어머니 간병과 집안일로 지쳐서 나만 없어진 것 같다", event: "시어머니가 넘어져 입원함", topic: [시어머니, 간병, 남편]}
+    - {job: 자영업(카페 운영), family: "배우자, 자녀 1", complaint: "가게 매출이 줄어 빚 걱정에 잠을 못 잔다", event: "대출 상환일 통보를 받음", topic: [가게, 빚, 대출]}
+  senior:
+    - {job: 퇴직 공무원, family: "배우자, 독립한 자녀 2", complaint: "퇴직 뒤 하루가 길고 쓸모없는 사람이 된 것 같다", event: "퇴직 후 첫 명절에 자녀들이 오지 않음", topic: [퇴직, 자녀, 배우자]}
+    - {job: 중소기업 대표, family: "배우자, 자녀 1", complaint: "새로 벌인 사업이 잘될 것 같은데 가족이 반대한다", event: "가족 몰래 투자 계약을 함", topic: [사업, 투자, 가족]}
+    - {job: 요양보호사, family: "혼자 삶, 자녀 1(해외)", complaint: "혼자 지내는 저녁이 너무 길다", event: "가까운 친구가 갑자기 세상을 떠남", topic: [친구, 혼자, 자녀]}

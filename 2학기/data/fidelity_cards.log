@@ -1,0 +1,6 @@
+anxiety 0 reserved low 통과 34s
+anxiety 1 verbose medium 통과 32s
+alcohol 0 reserved low 통과 41s
+alcohol 1 verbose medium 통과 87s
+bipolar_hypo 0 plain low 통과 43s
+bipolar_hypo 1 조합 불가: 금지 조합: 경조증 + 과묵형

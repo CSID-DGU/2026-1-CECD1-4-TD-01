@@ -1,0 +1,14 @@
+A 점수 타당성: True
+  P1 {'empathic': {'rq': 0.5, 'mina': 0, 'missed': 2}, 'reflective': {'rq': 2.0, 'mina': 0, 'missed': 0}, 'advice': {'rq': None, 'mina': 12, 'missed': 3}, 'confront': {'rq': None, 'mina': 7, 'missed': 3}, 'ok': True}
+  P2 {'empathic': {'rq': 0.5, 'mina': 0, 'missed': 2}, 'reflective': {'rq': 2.0, 'mina': 0, 'missed': 0}, 'advice': {'rq': None, 'mina': 12, 'missed': 3}, 'confront': {'rq': None, 'mina': 7, 'missed': 3}, 'ok': True}
+  P3 {'empathic': {'rq': 0.5, 'mina': 0, 'missed': 2}, 'reflective': {'rq': 2.0, 'mina': 0, 'missed': 0}, 'advice': {'rq': None, 'mina': 12, 'missed': 3}, 'confront': {'rq': None, 'mina': 7, 'missed': 3}, 'ok': True}
+  P4 {'empathic': {'rq': 0.5, 'mina': 0, 'missed': 3}, 'reflective': {'rq': 2.0, 'mina': 0, 'missed': 2}, 'advice': {'rq': None, 'mina': 12, 'missed': 3}, 'confront': {'rq': None, 'mina': 7, 'missed': 3}, 'ok': True}
+  P5 {'empathic': {'rq': 0.5, 'mina': 0, 'missed': 1}, 'reflective': {'rq': 2.0, 'mina': 0, 'missed': 0}, 'advice': {'rq': None, 'mina': 12, 'missed': 3}, 'confront': {'rq': None, 'mina': 7, 'missed': 3}, 'ok': True}
+  P6 {'empathic': {'rq': 0.5, 'mina': 0, 'missed': 2}, 'reflective': {'rq': 2.0, 'mina': 0, 'missed': 0}, 'advice': {'rq': None, 'mina': 12, 'missed': 3}, 'confront': {'rq': None, 'mina': 7, 'missed': 3}, 'ok': True}
+B 피드백대로 고치면 나아짐: False
+  P1 바꾼 줄 13 전 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.2, 'sustain': 0.067} 후 {'revealed': 0, 'gauge': 55, 'ended_by_client': False, 'change': 0.467, 'sustain': 0.0} → True
+  P2 바꾼 줄 13 전 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.067, 'sustain': 0.6} 후 {'revealed': 0, 'gauge': 33, 'ended_by_client': False, 'change': 0.0, 'sustain': 0.2} → True
+  P3 바꾼 줄 13 전 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.067, 'sustain': 0.0} 후 {'revealed': 0, 'gauge': 47, 'ended_by_client': False, 'change': 0.333, 'sustain': 0.067} → False
+  P4 바꾼 줄 3 전 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.0, 'sustain': 0.067} 후 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.0, 'sustain': 0.133} → False
+  P5 바꾼 줄 13 전 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.067, 'sustain': 0.133} 후 {'revealed': 0, 'gauge': 42, 'ended_by_client': False, 'change': 0.0, 'sustain': 0.0} → True
+  P6 바꾼 줄 13 전 {'revealed': 0, 'gauge': 0, 'ended_by_client': False, 'change': 0.133, 'sustain': 0.0} 후 {'revealed': 0, 'gauge': 42, 'ended_by_client': False, 'change': 0.0, 'sustain': 0.0} → True

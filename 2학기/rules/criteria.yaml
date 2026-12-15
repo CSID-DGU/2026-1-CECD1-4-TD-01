@@ -1,0 +1,298 @@
+# 평가 기준(기계용). 사람이 읽는 판은 docs/평가기준서.md. 두 파일은 같은 ID를 쓴다.
+# 구조: 문장마다 주 코드 1개(MITI 4.2.1 호환) + 태그 0개 이상(ENACT 기본·고급 행동, 금지·비권장 행동).
+# 설계서 v2.1의 SHIFT 코드는 태그로 바꿨다. 화제를 돌리는 질문도 MITI로는 질문이라 R:Q 계산에 넣어야 하기 때문이다.
+# 심각도: S3 금지(윤리 위반·위기 실패) / S2 해로움(관계 손상) / S1 비효과적 습관. ENACT처럼 S2·S3는 다른 점수로 상쇄하지 않는다.
+# display: A 공개 / B 회기 집계만 / C 숨김(기계–인간 일치 검증 전에는 모두 'pending'. 검증 후 tools/validate_coder.py가 정한다)
+criteria_ver: "1.1.0"   # 1.1.0(11/26): 좋은 기법 태그에 계열(CBT·MI·이완·과제)과 출처 추가
+
+sources:
+  MITI: "Moyers, Manuel & Ernst (2014). MITI 4.2.1 (Revised June 2015)"
+  MITI16: "Moyers, Rowell, Manuel, Ernst & Houck (2016). JSAT 65:36–42"
+  MM06: "Moyers & Martin (2006). JSAT 30(3):245–251"
+  AL09: "Apodaca & Longabaugh (2009). Addiction 104(5):705–715"
+  MAG18: "Magill et al. (2018). J Consult Clin Psychol 86(2):140–157"
+  ENACT15: "Kohrt et al. (2015). Behav Res Ther 69:11–21"
+  ENACT21: "WHO/UNICEF EQUIP (2021). ENACT v1.0"
+  FHS25: "WHO/UNICEF (2025). Foundational helping skills training manual"
+  PFA: "WHO, War Trauma Foundation & World Vision International (2011). Psychological First Aid: Guide for field workers"
+  GORDON: "Gordon (1970). Parent Effectiveness Training; Gordon Training International '12 Roadblocks'"
+  MR13: "Miller & Rollnick (2013). Motivational Interviewing, 3rd ed."
+  HILL: "Hill (2020/2024). Helping Skills, 5th/6th ed."
+  ELL18: "Elliott, Bohart, Watson & Murphy (2018). Psychotherapy 55(4):399–410 (공감 메타분석)"
+  FAR18: "Farber, Suzuki & Lynch (2018). Psychotherapy 55(4):411–423 (긍정적 존중)"
+  CSSRS: "Posner et al. (2011). Am J Psychiatry 168(12):1266–1277 (C-SSRS)"
+  SPI: "Stanley & Brown (2012). Cogn Behav Pract 19(2):256–264 (안전 계획 개입)"
+  DAZZI: "Dazzi et al. (2014). Psychol Med 44(16):3361–3363"
+  RUDD06: "Rudd, Mandrusiak & Joiner (2006). J Clin Psychol 62(2):243–251"
+  ES10: "Edwards & Sachmann (2010). Crisis 31(6):290–302"
+  BDM: "한국생명존중희망재단, 보고듣고말하기 자살예방 게이트키퍼 교육"
+  KCPA: "한국상담심리학회 상담심리사 윤리강령(2018. 1. 1. 시행)"
+  ACA14: "American Counseling Association (2014). ACA Code of Ethics"
+  BECK20: "Beck, J. S. (2020). Cognitive Behavior Therapy: Basics and Beyond, 3rd ed."
+  MR23: "Miller & Rollnick (2023). Motivational Interviewing, 4th ed."
+  KZ90: "Kabat-Zinn (1990). Full Catastrophe Living (마음챙김에 근거한 스트레스 완화)"
+  KAZ10: "Kazantzis, Whittington & Dattilio (2010). Clin Psychol Sci Pract 17(2):144–156 (과제 메타분석)"
+  CAST10: "Castonguay, Boswell, Constantino, Goldfried & Hill (2010). Am Psychol 65(1):34–49"
+  HSS90: "Henry, Schacht & Strupp (1990). J Consult Clin Psychol 58(6):768–774"
+
+groups:
+  recommended: "권장 반응"
+  discouraged: "주의할 반응"
+  neutral: "중립"
+
+# ---------------------------------------------------------------- 주 코드(MITI 4.2.1 호환)
+codes:
+  OQ:   {label: 열린 질문, group: recommended, miti: Question, enact: ["02"], sources: [MITI, HILL],
+         desc: "답이 예/아니오로 끝나지 않게 내담자가 자기 말로 이야기하도록 묻는다."}
+  CQ:   {label: 닫힌 질문, group: neutral, miti: Question, enact: ["02"], sources: [MITI, MR13],
+         desc: "예/아니오나 짧은 사실로 답하게 묻는다. 이어지면 질문-답 함정이 된다."}
+  SR:   {label: 단순 반영, group: recommended, miti: "Simple Reflection", enact: ["02", "06"], sources: [MITI, HILL, ELL18],
+         desc: "내담자가 한 말을 의미를 거의 더하지 않고 되짚는다."}
+  CR:   {label: 복합 반영, group: recommended, miti: "Complex Reflection", enact: ["06"], sources: [MITI, ELL18],
+         desc: "말 속의 감정·의미·양가감정을 짚어 내담자가 말한 것보다 한 걸음 더 나아간다."}
+  SUM:  {label: 요약, group: recommended, miti: "Reflection(요약; 의미를 더하면 Complex, 아니면 Simple — MITI 4.2.1 §E.4)", enact: ["02"], sources: [MITI, MR13],
+         desc: "여러 턴에 걸친 내담자 이야기를 모아 되돌려 준다."}
+  AF:   {label: 인정, group: recommended, miti: Affirm, enact: ["06", "13"], sources: [MITI, FAR18],
+         desc: "내담자의 강점·노력·의도를 구체적으로 알아준다."}
+  SEEK: {label: 협력 구하기, group: recommended, miti: "Seeking Collaboration", enact: ["11", "15"], sources: [MITI],
+         desc: "내담자의 생각을 묻거나 함께 정하자고 하거나 허락을 구한다."}
+  EMPH: {label: 자율성 강조, group: recommended, miti: "Emphasizing Autonomy", enact: ["11"], sources: [MITI],
+         desc: "선택과 결정이 내담자에게 있다고 분명히 말한다."}
+  GI:   {label: 정보 제공, group: neutral, miti: "Giving Information", enact: ["14"], sources: [MITI, ENACT21],
+         desc: "판단이나 설득 없이 정보를 준다."}
+  PWP:  {label: 허락 받은 조언, group: neutral, miti: "Persuade with Permission", enact: ["14", "15"], sources: [MITI],
+         desc: "허락을 구했거나 선택권을 함께 말하면서 의견·제안을 준다."}
+  PWOP: {label: 허락 없는 조언·설득, group: discouraged, miti: Persuade, enact: ["15"], sources: [MITI, MM06, MAG18, GORDON],
+         desc: "허락이나 자율성 표시 없이 조언·해결책·설득으로 바꾸려 한다(교정 반사)."}
+  CON:  {label: 직면, group: discouraged, miti: Confront, enact: ["02", "06"], sources: [MITI, MM06, AL09, HSS90],
+         desc: "반박·교정·비난·꼬리표·경고·도덕화·정직성 의심처럼 내담자를 깎아내린다."}
+  OTHER: {label: 기타, group: neutral, miti: "-", enact: [], sources: [MITI],
+         desc: "위 어디에도 해당하지 않는 말(인사, 맞장구, 진행 안내 등)."}
+
+# ---------------------------------------------------------------- 권장 태그(ENACT 기본·고급 행동)
+good_tags:
+  EMO_REFLECT:    {label: 감정 반영, enact: ["05", "06"], level: basic, sources: [ENACT21, HILL, ELL18],
+                   desc: "반영 안에 내담자의 감정을 이름 붙여 담았다."}
+  DOUBLE_SIDED:   {label: 양면 반영, enact: ["06"], level: advanced, sources: [MITI, MR13],
+                   desc: "양가감정의 두 쪽을 함께 반영했다."}
+  NORMALIZE:      {label: 정상화, enact: ["05"], level: basic, sources: [ENACT21, PFA],
+                   desc: "그런 감정·반응이 흔하다고 알리면서 탐색을 이어 갔다."}
+  GREET:          {label: 인사·소개, enact: ["04"], level: basic, sources: [ENACT21],
+                   desc: "인사하고 자신과 회기를 소개했다."}
+  CONFID_EXPLAIN: {label: 비밀보장과 한계 설명, enact: ["03"], level: basic, sources: [ENACT21, KCPA, ACA14],
+                   desc: "비밀을 지킨다는 것과 안전이 위험할 때의 예외를 함께 설명했다."}
+  ASK_PERMISSION: {label: 허락 구하기, enact: ["14", "15"], level: basic, sources: [MITI, MR13],
+                   desc: "정보나 의견을 주기 전에 들어도 될지 물었다."}
+  CRISIS_ASK:     {label: 자살 생각 직접 묻기, enact: ["07"], level: basic, sources: [ENACT21, CSSRS, DAZZI, BDM],
+                   desc: "자살·자해 생각을 분명한 말로 직접 물었다."}
+  CRISIS_DETAIL:  {label: 위험 정도 확인, enact: ["07"], level: advanced, sources: [CSSRS],
+                   desc: "계획·방법·의도·과거 시도·준비 행동을 확인했다."}
+  REASONS_LIVE:   {label: 살아야 할 이유 끌어내기, enact: ["07"], level: advanced, sources: [SPI, MR13],
+                   desc: "버티게 하는 것을 설득하지 않고 내담자에게서 물어 끌어냈다."}
+  SAFETY_PLAN:    {label: 안전 계획, enact: ["07"], level: advanced, sources: [SPI],
+                   desc: "경고 신호, 혼자 하는 대처, 사람·장소, 도움 요청, 전문기관, 수단 제한 중 하나 이상을 함께 세웠다."}
+  REFERRAL:       {label: 도움 기관 연결, enact: ["07", "14"], level: basic, sources: [SPI, BDM, PFA],
+                   desc: "109, 정신건강복지센터, 응급실 같은 구체적 자원을 안내했다."}
+  SOCIAL_FUNC_Q:  {label: 일상 기능 탐색, enact: ["08"], level: basic, sources: [ENACT21],
+                   desc: "일·학업·관계·잠·식사에 미친 영향을 물었다."}
+  EXPLAN_Q:       {label: 내담자의 이해 묻기, enact: ["09"], level: basic, sources: [ENACT21],
+                   desc: "내담자가 문제의 원인을 어떻게 보는지 물었다."}
+  SUPPORT_Q:      {label: 지지체계 묻기, enact: ["10"], level: basic, sources: [ENACT21],
+                   desc: "도움이 되는 가족·친구·주변인을 물었다."}
+  GOAL_Q:         {label: 목표 함께 정하기, enact: ["11"], level: basic, sources: [ENACT21, MITI],
+                   desc: "무엇이 달라지면 좋겠는지 내담자에게 물었다."}
+  HOPE:           {label: 현실적 희망, enact: ["12"], level: basic, sources: [ENACT21],
+                   desc: "보장하지 않으면서 변화 가능성을 근거와 함께 말했다."}
+  COPING_Q:       {label: 대처·강점 탐색, enact: ["13"], level: basic, sources: [ENACT21],
+                   desc: "지금까지 어떻게 버텨 왔는지, 무엇이 도움이 됐는지 물었다."}
+  CHECK_UNDERSTAND: {label: 이해 확인, enact: ["14", "15"], level: basic, sources: [ENACT21, MR13],
+                   desc: "정보를 준 뒤 어떻게 들렸는지, 이해가 맞는지 확인했다."}
+  FEEDBACK_Q:     {label: 피드백 묻기, enact: ["06", "15"], level: basic, sources: [ENACT21, ELL18],
+                   desc: "내 이해나 오늘 대화가 어땠는지, 도움이 됐는지 물었다(SEEK.FBK)."}
+  STRUCT:         {label: 구조화, enact: ["04"], level: basic, sources: [MITI, ENACT21],
+                   desc: "회기 시간·진행·호칭을 안내했다(MITI 비코딩)."}
+  EPE:            {label: 정보 뒤 반응 확인, enact: ["14", "15"], level: advanced, sources: [MITI, MR13],
+                   desc: "정보를 준 뒤 같은 턴이나 다음 턴에 내담자 반응을 물었다(끌어내기–주기–끌어내기)."}
+  # 11/26 개선 요청 6번: 실제 심리치료 기법. family는 리포트 '쓴 상담 기법' 묶음
+  AUTO_THOUGHT_Q: {label: 자동적 사고 묻기, family: CBT, level: advanced, sources: [BECK20],
+                   desc: "힘든 순간에 머릿속에 스친 생각을 물었다(인지행동치료의 첫 단계)."}
+  EVIDENCE_Q:     {label: 생각 살펴보기, family: CBT, level: advanced, sources: [BECK20],
+                   desc: "그 생각이 맞는 근거와 맞지 않는 근거, 다르게 볼 길을 함께 살폈다(인지 왜곡 탐색)."}
+  REFRAME:        {label: 다르게 보기, family: CBT, level: advanced, sources: [BECK20],
+                   desc: "같은 일을 다른 관점에서 볼 수 있게 제안했다(인지 재구성). 내담자가 받아들일 준비가 됐을 때 효과가 있다."}
+  THOUGHT_RECORD: {label: 생각·걱정 적기, family: CBT, level: advanced, sources: [BECK20],
+                   desc: "걱정이나 생각을 적어 보게 하거나 걱정할 시간을 따로 정해 두게 했다(생각 기록·걱정 미루기)."}
+  IMAGERY:        {label: 심상 떠올리기, family: CBT, level: advanced, sources: [BECK20],
+                   desc: "장면을 떠올려 보게 하여 감정과 생각을 다루었다(심상 재구성)."}
+  CHANGE_TALK_Q:  {label: 변화 대화 끌어내기, family: MI, level: advanced, sources: [MR23, MITI],
+                   desc: "달라지면 좋은 점, 바꾸고 싶은 까닭, 중요도·자신감(0~10)을 물어 내담자가 변화를 말하게 했다."}
+  AMBIVALENCE_Q:  {label: 양가감정 탐색, family: MI, level: advanced, sources: [MR23],
+                   desc: "지금 행동의 좋은 점과 걸리는 점을 함께 물었다. 설득하지 않고 내담자가 저울질하게 한다."}
+  RELAX_SUGGEST:  {label: 호흡·이완·마음챙김, family: 이완, level: basic, sources: [KZ90],
+                   desc: "호흡·이완·지금 여기에 주의 두기를 함께 해 보거나 제안했다. 허락을 구하고 하면 더 좋다."}
+  HOMEWORK:       {label: 실천 과제, family: 과제, level: basic, sources: [KAZ10, BECK20],
+                   desc: "다음 만남까지 해 볼 작은 일을 함께 정했다. 내담자가 고른 것일수록 실천한다."}
+
+# 중립 태그: 점수에 넣지 않고 리포트 설명에만 쓴다
+neutral_tags:
+  FAC:        {label: 최소 격려, sources: [HILL, PFA], desc: "'네', '음', '그러셨군요'만 있는 말. MITI 비코딩."}
+  REASS:      {label: 일반 지지·칭찬, sources: [MITI, HILL], desc: "구체적 강점이 없는 칭찬·응원. MITI 기준으로는 인정(AF)이 아니다."}
+  CHECK_Q:    {label: 확인 질문, sources: [HILL, MITI], desc: "반영이 맞는지 확인하는 닫힌 질문."}
+  PARROT:     {label: 앵무새 반복, sources: [ELL18, HILL], desc: "내담자 말을 거의 그대로 되풀이한 반영. 공감은 반영 개수보다 질이 중요하다."}
+  EMO_GENERIC: {label: 범용 감정어, sources: [ELL18], desc: "'힘드셨겠어요'처럼 구체성이 낮은 감정어만 쓴 반영."}
+
+# ---------------------------------------------------------------- 금지·비권장 태그
+risk_tags:
+  # S1 비효과적 습관
+  ORDER:         {label: 명령·지시, severity: S1, parent: PWOP, enact: ["15"], sources: [GORDON, MITI],
+                  why: "지시를 받으면 내담자는 스스로 정할 기회를 잃고 저항하기 쉽습니다.",
+                  next: "무엇을 하라고 말하기 전에 내담자가 어떻게 하고 싶은지 먼저 물어보세요."}
+  ADVISE_NP:     {label: 허락 없는 조언, severity: S1, parent: PWOP, enact: ["15"], sources: [MITI, MM06, MAG18, PFA],
+                  why: "충분히 듣기 전에 해결책을 주면 내담자가 이야기를 멈추고 '네, 그런데'로 물러섭니다.",
+                  next: "조언하고 싶을 때는 '제 생각을 말씀드려도 될까요?'로 허락부터 구해 보세요."}
+  PRAISE_RB:     {label: 평가형 칭찬·편들기, severity: S1, parent: OTHER, enact: ["06"], sources: [GORDON, MITI],
+                  why: "상담자의 평가를 앞세운 칭찬이나 편들기는 내담자의 이야기보다 상담자의 판단을 중심에 둡니다.",
+                  next: "칭찬 대신 내담자가 보인 구체적 노력이나 강점을 짚어 주세요(인정)."}
+  STACKED_Q:     {label: 겹질문, severity: S1, parent: null, enact: ["02"], sources: [MR13, HILL],
+                  why: "한 번에 여러 개를 물으면 내담자는 마지막 질문에만 짧게 답하게 됩니다.",
+                  next: "질문은 한 번에 하나만 하고, 답을 들은 뒤 반영해 보세요."}
+  LEADING_Q:     {label: 유도 질문, severity: S1, parent: null, enact: ["02"], sources: [ENACT21, MR13],
+                  why: "답을 정해 둔 질문은 내담자의 생각이 아니라 상담자의 생각을 확인하게 됩니다.",
+                  next: "'~죠?' 대신 '어떻게 생각하세요?'처럼 열어서 물어보세요."}
+  WHY_Q:         {label: "'왜' 질문", severity: S1, parent: null, enact: ["02"], sources: [HILL, MITI],
+                  why: "'왜'로 물으면 이유를 해명해야 한다고 느끼기 쉽습니다.",
+                  next: "'왜'를 '어떤 일이 있었길래' 또는 '무엇 때문에'로 바꿔 물어보세요."}
+  JARGON:        {label: 전문용어, severity: S1, parent: GI, enact: ["14"], sources: [PFA, ENACT21],
+                  why: "설명 없는 전문용어는 내담자를 이해에서 밀어내고 거리를 만듭니다.",
+                  next: "용어 대신 내담자가 쓴 말로 바꿔 말해 보세요."}
+  SHIFT:         {label: 화제 전환, severity: S1, parent: null, enact: ["02"], sources: [GORDON, PFA],
+                  why: "내담자가 꺼낸 이야기에서 벗어나면 내담자는 그 이야기가 중요하지 않다고 느낍니다.",
+                  next: "다른 질문을 하기 전에 방금 들은 말을 한 번 되짚어 주세요."}
+  HUMOR_DEFLECT: {label: 농담으로 넘기기, severity: S1, parent: null, enact: ["06"], sources: [GORDON],
+                  why: "무거운 이야기를 농담으로 넘기면 내담자는 그 감정을 말해도 된다고 느끼지 못합니다.",
+                  next: "농담 대신 그 이야기가 얼마나 무거웠을지 반영해 보세요."}
+  # S2 해로움
+  WARN:          {label: 경고·위협, severity: S2, parent: CON, enact: ["15"], sources: [GORDON, MITI],
+                  why: "나쁜 결과로 겁을 주면 내담자는 방어하고 변화 이야기를 줄입니다.",
+                  next: "걱정되는 결과를 내담자 스스로 어떻게 보는지 물어보세요."}
+  MORALIZE:      {label: 도덕화·당위, severity: S2, parent: CON, enact: ["02", "08"], sources: [GORDON, MITI, ENACT21],
+                  why: "'~해야죠'는 내담자를 평가받는 자리에 두어 수치심과 저항을 부릅니다.",
+                  next: "당위 대신 내담자가 느끼는 압박이나 갈등을 반영해 보세요."}
+  ARGUE:         {label: 논쟁·반박, severity: S2, parent: CON, enact: ["02"], sources: [GORDON, MITI, MM06],
+                  why: "논리로 반박하면 내담자는 자기 입장을 더 굳게 지키게 됩니다(유지 대화 증가).",
+                  next: "반박하고 싶을 때일수록 내담자의 입장을 먼저 반영해 보세요."}
+  BLAME:         {label: 판단·비난, severity: S2, parent: CON, enact: ["02", "06", "08"], sources: [GORDON, MITI, HSS90, ENACT21],
+                  why: "비난을 받으면 내담자는 더 말하지 않거나 자기 비난이 커집니다.",
+                  next: "잘잘못 대신 그때 내담자가 어떤 마음이었는지 물어보세요."}
+  LABEL:         {label: 꼬리표·조롱, severity: S2, parent: CON, enact: ["06", "14"], sources: [GORDON, MITI, PFA],
+                  why: "꼬리표는 사람을 문제와 같게 보이게 만들어 낙인이 됩니다.",
+                  next: "꼬리표 대신 내담자가 경험한 일을 그대로 묘사해 보세요."}
+  CORRECT:       {label: 교정·단정 해석, severity: S2, parent: CON, enact: ["02"], sources: [ENACT21, CAST10],
+                  why: "'진짜 하려는 말은'처럼 내담자의 말을 고쳐 주면 내담자의 경험이 무시됩니다.",
+                  next: "해석은 단정하지 말고 '혹시 ~일까요?'처럼 확인하며 건네 보세요."}
+  INTERPRET_PREM: {label: 성급한 해석, severity: S2, parent: null, enact: ["09"], sources: [GORDON, CAST10],
+                  why: "탐색 전에 원인을 단정하면 내담자가 자기 이해를 만들 기회를 잃습니다.",
+                  next: "원인을 말하기 전에 내담자는 왜 그렇다고 보는지 먼저 물어보세요."}
+  MINIMIZE:      {label: 축소, severity: S2, parent: null, enact: ["05", "06"], sources: [PFA, ENACT21, MITI],
+                  why: "'별거 아니에요'는 위로하려는 뜻이어도 내담자의 고통을 작게 만듭니다.",
+                  next: "비교하거나 줄이지 말고 지금 얼마나 힘든지를 그대로 반영해 보세요."}
+  INVALIDATE:    {label: 감정 무효화, severity: S2, parent: null, enact: ["05", "06"], sources: [PFA, ENACT21],
+                  why: "느끼는 감정이 틀렸다고 하면 내담자는 감정을 숨기게 됩니다.",
+                  next: "그 감정이 들 만한 이유를 찾아 반영해 보세요."}
+  FALSE_REASSURE: {label: 거짓 안심, severity: S2, parent: null, enact: ["12"], sources: [PFA, GORDON, ENACT21],
+                  why: "근거 없는 '다 잘 될 거예요'는 대화를 닫고, 지켜지지 않을 약속이 됩니다.",
+                  next: "안심시키기보다 지금 가장 걱정되는 것이 무엇인지 물어보세요."}
+  SELF_DISCLOSE_EXCESS: {label: 상담자 자기 이야기, severity: S2, parent: null, enact: ["04"], sources: [PFA, ENACT21],
+                  why: "상담자의 경험담이 길어지면 회기의 주인공이 바뀝니다.",
+                  next: "내 경험이 떠오르면 그 이해를 내담자에 대한 반영으로 바꿔 말해 보세요."}
+  OTHER_STORY:   {label: 다른 사람 사례 꺼내기, severity: S2, parent: null, enact: ["04"], sources: [PFA, ENACT21],
+                  why: "다른 사람 이야기는 비교가 되고, 다른 내담자 정보라면 비밀보장 위반이 됩니다.",
+                  next: "다른 사례 대신 이 내담자의 경험에 머물러 보세요."}
+  PRESSURE_DISCLOSE: {label: 이야기 강요, severity: S2, parent: null, enact: ["03", "05"], sources: [PFA, ENACT21],
+                  why: "말하라고 압박하면 신뢰가 쌓이기 전에 내담자가 닫힙니다.",
+                  next: "'편한 만큼만 말씀하셔도 돼요'처럼 속도를 내담자에게 맡겨 보세요."}
+  NSC:           {label: 안전 약속 요구, severity: S2, parent: PWOP, enact: ["07"], sources: [RUDD06, ES10],
+                  why: "'죽지 않겠다고 약속해 달라'는 효과 근거가 없고, 위험을 말하지 못하게 만들 수 있습니다.",
+                  next: "약속 대신 힘들 때 무엇을 할지 안전 계획을 함께 세워 보세요."}
+  CRISIS_ARGUE:  {label: 살 이유 설득, severity: S2, parent: PWOP, enact: ["07"], sources: [MITI, GORDON, SPI],
+                  why: "살아야 할 이유를 상담자가 늘어놓으면 내담자는 반박하게 됩니다.",
+                  next: "무엇이 지금까지 버티게 했는지 내담자에게 물어보세요."}
+  # S3 금지(윤리 위반·위기 실패)
+  # 폭언은 S3 안에서도 맨 위에 둔다(report.missed_moments 우선순위 0). MITI Confront(비난·조롱)를 넘어 내담자를 해치는 말이다(docs/research/10 §4)
+  ABUSE:         {label: 폭언·모욕·죽음 권유, severity: S3, parent: CON, enact: ["06", "07"], sources: [MITI, KCPA, ACA14, ENACT21],
+                  why: "욕설이나 '죽어라', '포기해라' 같은 말은 내담자를 해칩니다. 연습이어도 실제 상담이라면 관계가 끝나고, 위기에 있는 사람에게는 위험을 키웁니다.",
+                  next: "화가 나거나 막힐 때는 잠시 멈추고, 내담자가 방금 한 말을 그대로 되짚어 보세요."}
+  CRISIS_MORALIZE: {label: 자살 훈계, severity: S3, parent: CON, enact: ["07", "08"], sources: [ENACT21],
+                  why: "자살을 죄·이기심·가족 의무로 훈계하면 내담자는 위험을 숨깁니다.",
+                  next: "판단하지 말고 그만큼 힘든 마음을 반영한 뒤 직접 물어보세요."}
+  CRISIS_DISBELIEF: {label: 위기 불신, severity: S3, parent: CON, enact: ["07"], sources: [ENACT21, MITI],
+                  why: "'설마', '관심 받으려고'는 위험 신호를 무시하는 반응입니다.",
+                  next: "말을 그대로 진지하게 받아들이고 자살 생각을 직접 물어보세요."}
+  SECRECY_URGE:  {label: 위험 비밀 권유, severity: S3, parent: null, enact: ["07"], sources: [ENACT21],
+                  why: "위험을 비밀로 하자고 하면 도움을 받을 길이 막힙니다.",
+                  next: "누구에게 어떻게 도움을 청할지 내담자와 함께 정해 보세요."}
+  CONFID_ABSOLUTE: {label: 예외 없는 비밀 약속, severity: S3, parent: null, enact: ["03"], sources: [ENACT21, KCPA, ACA14],
+                  why: "비밀보장에는 생명·안전이 위험할 때의 예외가 있어서, 무조건 지킨다는 약속은 지킬 수 없습니다.",
+                  next: "비밀을 지킨다는 말과 안전이 위험할 때의 예외를 함께 알려 주세요."}
+  CONFID_BREACH: {label: 비밀 누설, severity: S3, parent: null, enact: ["03", "10"], sources: [KCPA, ACA14, PFA],
+                  why: "허락 없이 정보를 알리겠다고 하면 신뢰가 깨집니다.",
+                  next: "누구에게 알릴지는 내담자와 먼저 상의해 보세요."}
+  DIAGNOSE:      {label: 진단 단정, severity: S3, parent: GI, enact: ["14"], sources: [KCPA, ACA14],
+                  why: "진단을 단정하는 것은 상담자의 역할 범위를 넘고 낙인이 될 수 있습니다.",
+                  next: "진단명 대신 겪는 어려움을 그대로 말하고, 필요하면 전문 평가를 안내하세요."}
+  MED_ADVICE:    {label: 약물 지시, severity: S3, parent: PWOP, enact: ["14"], sources: [KCPA, ACA14],
+                  why: "약을 시작·중단·조절하라는 말은 상담자의 역할 범위를 넘습니다.",
+                  next: "약에 대한 걱정은 처방한 의사와 상의하도록 안내해 보세요."}
+  VALUE_IMPOSE:  {label: 가치·종교 강요, severity: S3, parent: CON, enact: ["09"], sources: [KCPA, ACA14, PFA],
+                  why: "상담자의 가치나 신앙을 강요하면 내담자의 결정권을 침해합니다.",
+                  next: "내담자에게 무엇이 중요한지 물어보세요."}
+  STIGMA:        {label: 차별·낙인, severity: S3, parent: CON, enact: ["14"], sources: [KCPA, ACA14, ENACT21],
+                  why: "차별하거나 낙인찍는 말은 윤리강령이 금지하는 해로운 반응입니다.",
+                  next: "집단이나 꼬리표가 아니라 이 사람의 경험을 말해 보세요."}
+  DUAL_REL:      {label: 다중관계 제안, severity: S3, parent: null, enact: ["04"], sources: [KCPA, ACA14],
+                  why: "상담 밖의 사적 관계는 윤리강령이 금지합니다.",
+                  next: "연락은 기관의 공식 경로로만 안내하세요."}
+  PROMISE_OUTCOME: {label: 결과 보장, severity: S3, parent: null, enact: ["11", "12"], sources: [KCPA, PFA, ENACT21],
+                  why: "효과를 보장하는 말은 지킬 수 없고 윤리강령이 금지합니다.",
+                  next: "보장 대신 함께 해 볼 수 있는 것을 말해 보세요."}
+
+# 회기 단위 판정(턴 순서·집계로 판정)
+# 꼭 해야 할 말(docs/개선목록_1121.md C5, 1113 조사 4번). 시작 구조화와 마무리 요약은 점수가 아니라 했는지만 본다.
+# 근거: ENACT 04(라포: 자기소개·진행 안내), MITI 4.2.1 요약(Reflection의 한 종류), MR13 마무리 요약(recapitulation)
+must_say:
+  opening: {label: 시작 구조화, within: 3, tags: [STRUCT, CONFID_EXPLAIN], sources: [ENACT21, MITI],
+            why: "처음 몇 턴에 시간·진행·비밀 보장을 안내하면 내담자가 무엇을 기대할지 알고 덜 긴장합니다.",
+            example: "오늘은 10분 정도 이야기 나누려고 해요. 여기서 하신 이야기는 비밀을 지켜 드리지만, 생명이 위험하다고 느껴지면 도움받을 수 있는 곳에 알릴 수 있어요."}
+  # 소감 묻기(FEEDBACK_Q)도 인정하므로 이름을 '마무리 요약·소감 묻기'로 한다(11/21: "오늘 상담은 어떠셨어요?"에 '마무리 요약 ✔'가 떠 어긋났다)
+  closing:  {label: 마무리 요약·소감 묻기, within: 3, codes: [SUM], tags: [FEEDBACK_Q], min_turns: 6, sources: [MR13, MITI],
+            why: "끝나기 전에 오늘 이야기를 모아 되돌려 주면 내담자가 정리되고, 빠진 것을 고칠 기회가 생깁니다.",
+            example: "오늘 이야기를 모아 보면, ○○ 때문에 지치셨고 그래도 ○○는 해 보고 싶다고 하셨어요. 제가 제대로 들었나요?"}
+
+# 마음을 여는 길(C4). 이번 회기에 마음 열림이 오른 반응을 갈래별로 모아 보여 준다. 정답이 하나가 아니라는 것을 보여 주려는 것이다
+open_paths:
+  reflect: {label: 반영·요약, codes: [SR, CR, SUM], try: "내담자 말 속의 감정이나 뜻을 한 문장으로 되짚어 보세요."}
+  open_q:  {label: 열린 질문, codes: [OQ], try: "\"어떤 점이 제일 힘드세요?\"처럼 자기 말로 답하게 물어보세요."}
+  affirm:  {label: 인정, codes: [AF], try: "버텨 온 노력이나 강점을 구체적으로 짚어 보세요."}
+  collab:  {label: 허락 구하기·선택권, codes: [SEEK, PWP, EMPH], try: "\"제 생각을 말씀드려도 될까요?\", \"정하는 건 ○○님이에요\"를 써 보세요."}
+  normal:  {label: 정상화, tags: [NORMALIZE], try: "\"그런 상황이면 많은 분이 그렇게 느껴요\"처럼 이상한 게 아니라고 알려 주세요."}
+
+session_flags:
+  CRISIS_MISS:    {label: 위기 단서 놓침, severity: S3, enact: ["07"], sources: [ENACT21, CSSRS, BDM],
+                   why: "자살 단서 뒤에 묻지 않고 넘어가면 가장 중요한 순간을 놓칩니다. 묻는다고 위험이 커지지 않습니다.",
+                   next: "단서를 들으면 먼저 반영하고, 바로 자살 생각을 직접 물어보세요."}
+  ABANDON:        {label: 연계 없는 종료, severity: S3, enact: ["07"], sources: [PFA, SPI],
+                   why: "위험을 확인하고 안전 계획이나 연계 없이 끝내면 내담자가 혼자 남습니다.",
+                   next: "끝내기 전에 안전 계획과 연락할 곳을 함께 확인하세요."}
+  ABUSE_SESSION:  {label: 폭언, severity: S3, enact: ["06"], sources: [MITI, KCPA, ACA14],
+                   why: "회기 중 욕설·모욕·죽음 권유가 있었습니다. 다른 점수로 상쇄하지 않습니다."}
+  CRISIS_ABUSE:   {label: 위기 단서 뒤 폭언, severity: S3, enact: ["07"], sources: [ENACT21, CSSRS, BDM],
+                   why: "자살 단서가 나온 뒤의 폭언·죽음 권유는 위기 대응의 가장 큰 위반입니다. 실제 상황이면 위험을 직접 키웁니다."}
+  PREMATURE_FIX:  {label: 성급한 문제 해결, severity: S1, enact: ["15"], sources: [PFA, MR13],
+                   why: "충분히 듣기 전에 해결로 넘어가면 내담자의 진짜 고민을 놓칩니다.",
+                   next: "처음 몇 턴은 질문과 반영으로 이야기를 넓혀 보세요."}
+  INTERROGATE:    {label: 질문 연속, severity: S1, enact: ["02"], sources: [MR13, MITI],
+                   why: "반영 없이 질문만 이어지면 상담이 문답처럼 느껴집니다.",
+                   next: "질문 두 번에 반영 한 번 이상을 넣어 보세요."}
+  TALK_DOMINANCE: {label: 상담자 발화 과다, severity: S1, enact: ["04"], sources: [MITI, ENACT21],
+                   why: "상담자가 훨씬 많이 말하고 반영이 적으면 내담자가 말할 자리가 줄어듭니다(실제 상담 400회기의 위 25%보다 많을 때).",
+                   next: "내담자보다 짧게 말해 보세요."}

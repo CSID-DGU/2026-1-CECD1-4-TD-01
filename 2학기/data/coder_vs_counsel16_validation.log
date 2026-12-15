@@ -1,0 +1,54 @@
+20/176 파일, 문단 2533, 43s
+40/176 파일, 문단 4928, 85s
+60/176 파일, 문단 7437, 124s
+80/176 파일, 문단 10628, 151s
+100/176 파일, 문단 13809, 178s
+120/176 파일, 문단 16910, 209s
+140/176 파일, 문단 19987, 237s
+160/176 파일, 문단 22883, 266s
+{
+ "clarification_reflection": {
+  "n": 25232,
+  "label_rate": 0.099,
+  "pred_rate": 0.112,
+  "tp": 490,
+  "fp": 2331,
+  "fn": 2009,
+  "tn": 20402,
+  "agree": 0.828,
+  "kappa": 0.088,
+  "precision": 0.174,
+  "recall": 0.196,
+  "f1": 0.184
+ },
+ "sympathy_support": {
+  "n": 25232,
+  "label_rate": 0.095,
+  "pred_rate": 0.028,
+  "tp": 155,
+  "fp": 563,
+  "fn": 2250,
+  "tn": 22264,
+  "agree": 0.889,
+  "kappa": 0.058,
+  "precision": 0.216,
+  "recall": 0.064,
+  "f1": 0.099
+ },
+ "information_provision": {
+  "n": 25232,
+  "label_rate": 0.014,
+  "pred_rate": 0.014,
+  "tp": 21,
+  "fp": 339,
+  "fn": 341,
+  "tn": 24531,
+  "agree": 0.973,
+  "kappa": 0.045,
+  "precision": 0.058,
+  "recall": 0.058,
+  "f1": 0.058
+ }
+}
+저장: B:\종설\data\coder_vs_counsel16_validation.json
+exit 0

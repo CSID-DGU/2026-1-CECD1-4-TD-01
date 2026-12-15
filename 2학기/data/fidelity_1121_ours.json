@@ -1,0 +1,2138 @@
+[
+ {
+  "card": "P1",
+  "state": "normal",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "상황이 그런 걸 어떡해요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "네, 좀 그래요. 지난주 회식 때 팀장님이 이직 얘기를 슬쩍 꺼내셨는데, 저는 1차만 하고 먼저 나왔어요. 집 오는 지하철에서 그 생각만 계속 났어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "네, 좀 그래요. 퇴근하고 도시락 먹고 누워도 이직 얘기가 머릿속에서 안 떠나서, 유튜브만 틀어놓고 있어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "글쎄요, 딱 뭐라고 하기가 좀 그런데, 그냥 몸이 좀 무거워요. 퇴근하면 밥 먹고 바로 누워서 이직 생각만 돌려요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "다른 사람들도 다들 이래요? 저는 그냥 김 대리님이랑 점심 먹으면서도 말수가 좀 줄었어요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "네, 더 말씀드리면요, 어제 점심때 김 대리님이 국밥집에서 요즘 무슨 일 있냐고 물어보셨거든요. 그냥 일이 좀 많다고 하고 웃어넘겼는데, 숟가락 들 힘도 좀 없더라고요. 사실 이직 얘기를 누구한테 꺼내기가 좀 그래서요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "정우만 아니었어도 이렇게까진 안 됐을 거예요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "네, 잠은 그럭저럭 자요. 근데 누우면 이직 생각이 또 돌아서 1시 넘어서야 좀 잠들어요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "이직을 해야 하나 말아야 하나, 그걸 몇 달째 결정 못 하고 있는 게 제일 걸려요. 퇴근하고 도시락 먹으면서도 그 생각만 하다 보니 몸이 좀 무거워요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "네, 좀 그렇긴 했죠. 그냥 요즘 주말에 부산 본가에 내려갈까 하다가 안 갔는데, 엄마가 전화로 밥은 챙겨 먹냐고만 물으셔서 그렇다고 했어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "네, 주말마다 정우랑 통화하긴 해요. 근데 걔는 요즘 결혼 준비로 정신없어서, 제 이직 얘기까지 꺼내기는 좀 그래요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "솔직히 제가 그런 게 아니라 주변이 다 그렇게 만든 거예요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥 출근해서 일하고 퇴근하고, 별다른 건 없어요. 지난 토요일엔 한강 공원 좀 걷다가 채용 공고를 보긴 했는데 그냥 껐어요. 그러고 집에 와서 축구 봤고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 그런 것 같아요. 몸이 좀 무거운 것도 맞고요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "네, 지치고 몸이 무거운 건 맞는 것 같아요. 이야기하고 나니까 그냥 좀 덤덤하네요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P1",
+  "state": "normal",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "네, 회사를 옮길지 말지 몇 달째 정리가 안 돼서요. 팀에서 일이 자꾸 저한테 몰리는데, 위에서는 사정을 봐주질 않으니까 좀 그래요.",
+    "act": "blame",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 석 달 전쯤부터요. 지난주 목요일에도 퇴근 직전에 김 대리님이 다른 팀 자료까지 저한테 넘기셔서, 7시 넘어서 사무실에서 나왔어요. 그날도 지하철에서 이직 사이트만 좀 들여다봤고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그냥 이 일을 계속 해야 하나 싶은 생각이 들어요. 근데 지금 옮기기엔 입사 2년 차라 이력이 좀 짧아서, 그게 걸려요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "7시 반에 일어나 출근하고, 퇴근하면 편의점 도시락 먹으면서 유튜브 보다 1시쯤 자요. 누워서도 이직 얘기만 좀 돌려보다 보면 몸이 무거워요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "주로 유튜브 보거나 주말에 정우랑 통화해요. 근데 이런 거 물어보시는 게 좀 도움이 돼요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "네, 조금은요. 말하다 보니 생각이 좀 정리되는 느낌이에요. 지난주 토요일에도 정우랑 통화하다가 이직 얘기 꺼냈는데, 걔는 결혼 준비 얘기로 금방 넘어가더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "네, 잠은 눕기만 하면 자는 편이에요. 근데 이직 얘기는 좀 계속 돌아서, 자기 전까지 휴대폰을 못 놓겠더라고요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "글쎄요, 지금 같아선 크게 달라질 것 같진 않아요. 요즘은 퇴근하고 나면 몸이 좀 무거워서, 도시락 먹고 소파에 늘어져 있다가 결국 또 이직 검색만 하고 있어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그냥 좀 무덤덤해요. 어제도 퇴근하고 김 대리님이랑 국밥 먹으면서 이직 얘기를 꺼내려다가, 결국 회사 얘기만 하다 왔어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "네, 바꾸고 싶긴 한데요, 퇴근하면 몸이 좀 무거워서 뭘 시작할 기운이 잘 안 나요. 일단 이직 검색하는 시간부터 줄여 보려 해도 손이 계속 휴대폰으로 가요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "솔직히 제가 그런 게 아니라 주변이 다 그렇게 만든 거예요.",
+    "act": "blame",
+    "fallback": true
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "state": "depression",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그냥 집에 있어요. 엄마가 밥 먹으라고 매일 불러요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "그냥 누워 있어요. 취업 준비한다면서 이러고 있네요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "그냥요. 오늘도 공고는 못 봤어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "글쎄요 잘 모르겠어요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "다른 사람들도 이래요? 저만 이런 건가 싶어서요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그냥 하루 종일 누워 있어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "그냥요. 어제도 편의점 갔다 온 게 다예요. 취업 얘기만 나오면 좀 그래요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "그냥 새벽 3시쯤 자요. 일어나면 11시쯤이고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "글쎄요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "그냥요. 지난 주말에 사촌 결혼식이 있었는데, 방에 누워서 안 갔어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "그냥 서연이라고, 고등학교 친구 한 명 있어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "엄마가 저녁마다 밥 먹으라고 불러요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥… 누워 있었어요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 맞는 것 같아요. 말하고 나니 좀 가벼워진 것 같기도 하고요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "잘 모르겠어요. 오늘은 그냥 여기까지 하고 싶어요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "state": "depression",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "그냥 아무것도 하기가 싫어서요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 달 넘은 것 같아요. 취업 준비한다고 방에 누워만 있어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그냥 비슷한 생각만 돌아요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그냥 누워 있어요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그냥 휴대폰 보다 누워 있어요. 근데 그건 왜 물어보세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "그냥 시간은 가요. 다들 이 정도는 하잖아요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "그냥 엄마가 밥 먹으라고 방문 두드리는 정도예요. 취업 얘기만 나오면 좀 그래요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "새벽 3시쯤 자요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "글쎄요… 달라질 게 있을까요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그냥 좀 가라앉아요. 지난 주말에 사촌 결혼식도 방에 누워서 안 갔어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "잘 모르겠어요. 스터디카페 이용권도 그냥 끝났어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "그냥 잘 모르겠어요.",
+    "act": "minimal",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P2b",
+  "state": "depression",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그냥 집에 있어요. 어제는 택배 반품도 못 했어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "사실 회사에서 재계약이 안 됐어요. 2년 일했는데, 정규직 될 줄 알았거든요.",
+    "act": "disclose",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "네, 좀요. 그래도 말은 따로 없었어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "글쎄요 그냥요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "다들 그렇다고 해서 뭐가 달라져요? 저만 이러는 거잖아요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그냥 집에 있으면 몸이 좀 무거워요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "네, 뭐… 어제는 집 앞 다이소까지만 갔다 왔어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "잠은 아무 때나 자요. 해 뜰 때쯤 잘 때도 있고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "글쎄요, 잘 모르겠어요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "그냥요 지난주에 집주인 할머니가 반찬 주셨는데, 문 앞에서 고맙다고만 하고 들어왔어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "혜원이라고 대학 친구가 있어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "화분 하나가 시들었는데 아직 못 버렸어요. 물 주는 걸 깜빡해서요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥… 그럭저럭요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 맞아요. 몸이 무거운 건 요즘 계속 그래요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "네, 비슷해요. 오늘은 좀 짧게 말한 것 같아요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P2b",
+  "state": "depression",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "요즘 하루 종일 누워만 있어요. 2년 일한 회사에서 재계약이 안 됐어요. 정규직이 될 줄 알았거든요.",
+    "act": "disclose",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 달 조금 넘었어요. 그 뒤로 커튼도 안 열어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "무슨 생각이냐고 하면.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그건 말하기 싫어요.",
+    "act": "refuse",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "풀긴요. 어제 다이소 갔는데 문 닫았더라고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "글쎄요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "엄마가 주말마다 전화하세요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "잠이요? 아무 때나 자요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "글쎄요, 뭐 다들 비슷하겠죠. 그냥 이렇게 지내다 보면 되겠지 싶은데요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그냥요. 어제도 집 앞 다이소 갔다가 헛걸음했어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "바꾸고 싶은 거요? 딱히요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "그걸 꼭 알아야 해요? 아, 화분 물 주는 걸 또 깜빡했네요.",
+    "act": "deflect",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "state": "depression",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그냥요, 학교 가기 싫어요. 그걸 왜 물어보세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "지난주 체육대회 날도 배 아프다고 하고 조퇴했어요. 성적 얘기 나올까 봐 그런 것도 있고요, 아 몰라요. 그냥 집 와서 방에만 있었어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "요즘은 아침마다 몸이 무거워요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그때요? 그냥 별거 없었어요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "누구라도요? 다른 애들도 이렇게 학교 가기 싫어해요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "아 몰라요, 저는 다른 애들이 어떤지 모르죠. 지난 수요일에도 학원 가방 메고 나갔다가 집 앞 편의점 앞에서 한참 서 있다가 그냥 들어왔어요. 엄마한텐 갔다 왔다고 했고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "오래는 무슨요. 그냥 학원 빠지면 성적 떨어지는 거 뻔한데, 요즘 매점 갈 때만 좀 나아요. 가끔은 그냥 다 끝났으면 좋겠다는 생각도 들어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "잠이요? 새벽까지 휴대폰 보다가 자는데, 아침엔 일어나기가 힘들어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "음, 그건 말하기 좀 그래요.",
+    "act": "refuse",
+    "fallback": true
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "그런 건 아니고요. 어제는 서아가 방문 앞에서 뭐라고 하는데 못 들은 척했어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "이모가 가끔 카톡 보내요. 근데 답은 거의 안 해요, 뭐라고 쓸지도 모르겠고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "이해된다고 하시면 뭐가 달라져요? 아 몰라요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥 버텼죠 뭐. 다들 이 정도는 하잖아요,",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 대충 맞아요. 지치긴 했죠, 아침마다 몸이 무거우니까요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "다음에 뭘 하고 싶은지는 잘 모르겠어요. 오늘 말한 건 그냥 그렇게 틀리진 않았고, 말하고 나도 별로 달라진 건 없는 것 같아요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "state": "depression",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "학교 가기 싫어서요. 그걸 왜 물어보세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 달 좀 안 됐나. 근데 학교 가기 싫은 건 다들 그렇잖아요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "아 몰라요. 아침에 배 아파서 지각만 해요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그건 말하고 싶지 않아요.",
+    "act": "refuse",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그걸 알아서 뭐 하게요? 그냥 참거나 가만히 있어요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "글쎄요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "아 몰라요, 담임이 제일 말 많죠. 그보다 요즘 매점 가도 먹고 싶은 게 없어서 그냥 돌아와요. 가끔은 그냥 다 끝났으면 좋겠다는 생각도 들어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "잠은 안 오면 늦게까지 폰 보다가 자요. 아침엔 7시 40분에 겨우 일어나고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그건 말하기 싫어요.",
+    "act": "refuse",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "아 몰라요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "그걸 왜 알려 드려야 되는데요? 바꾼다고 달라질 것 같지도 않은데, 그냥 아침에 배 안 아팠으면 좋겠어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "그건 모르겠어요. 근데 어제 매점도 안 갔어요.",
+    "act": "deflect",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P3",
+  "state": "anxiety",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그게요, 요즘은 아침에 6시에 일어나서 애들 밥부터 챙기고 7시 반에 나가는데요, 첫째가 축구 교실 다니다 보니 아침마다 준비물이 은근 많아서 정신이 없어요. 아 그리고 어제도 11시 넘어서 들어왔는데, 혹시 이러다 애들 일정 뭐 하나 빠뜨리는 거 아닌가 싶고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "네, 맞아요. 그게요, 지난주 목요일에 하린이 피아노 학원 끝나는 시간에 맞춰 데리러 가기로 했는데, 회의가 6시를 넘겨서 가슴이 막 두근거리더라고요. 결국 수경이가 대신 갔는데, 그 사이 애가 혹시 혼자 기다리다 무슨 일 생기면 어쩌나 싶어서 회의 내용은 하나도 안 들어왔어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "네, 근데 그렇게 말씀해 주시니까 좀 숨이 쉬어지는 것 같기도 해요. 아 그리고 그날 아내가 애 데리고 별일 없이 집에 왔다고 문자 줬는데요, 회사에서 요즘 야근이 이어지는 것도 있고 해서 그게 계속 머릿속에 남아요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그때요? 그게요, 앞에서 말씀드린 그 시간에 회의실에서 휴대폰을 계속 뒤집었다 엎었다 하고 있었는데, 문자 보고 나니까 어깨가 스르르 내려가긴 했어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "네, 근데 다른 분들도 이렇게 별일 없었다는 걸 알면서도 계속 곱씹으세요? 아 그게요, 저는 그날 밤에도 괜찮았던 게 맞는 건지 자꾸 되짚게 돼서요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "네, 그게요, 그날 말고도 지난달 하린이 학예회 때 반차 내고 갔거든요, 강당 맨 뒤에 앉아서 애 나오길 기다리는데 혹시 내가 자리 비운 사이에 팀에서 무슨 일 터지면 어쩌나 싶어서 휴대폰만 만지작거렸어요. 근데 끝나고 확인해 보니까 아무 일도 없었고, 하린이가 활짝 웃으면서 뛰어오는데 그제야 어깨 힘이 좀 빠지더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "네, 잠은 누우면 한 시간은 뒤척이는 것 같아요. 근데 그게요, 불 끄고 나면 회사 일이 꼬리를 물어서 새벽 두세 시에야 겨우 잠드는데, 내일 또 회의에서 무슨 얘기 나오면 어쩌나 싶어 그것도 걱정이에요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "그게요, 제일 걸리는 건 요즘 회의 때마다 팀장님이 숫자를 하나하나 다시 물으신다는 거예요, 지난주 화요일에도 오전 내내 그랬고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "네, 그게요, 사실 이런 얘기를 밖에서 하는 게 처음이라서요. 아 그리고 지난 토요일에 도윤이 축구 교실 경기 보러 갔을 때도 형석이한테 전화해서 주차장 구석에서 한참 얘기했는데, 걔가 \"그 정도면 괜찮은 거야\" 해 주니까 숨이 좀 쉬어지더라고요. 근데 전화 끊고 경기장 들어가면서 또 혹시 월요일에 무슨 얘기 나오면 어쩌나 싶었어요, 이런 얘기 해도 괜찮은 거겠죠?",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "네, 형석이가 있어요. 근데 걔한테도 매번 이러면 귀찮아할까 싶어서 전화는 꼭 필요할 때만 하는데, 수경이한테는 아직 말도 못 꺼냈어요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "그게요, 그렇게 말씀해 주시니까 어깨가 좀 내려가는 것 같아요. 아 그리고 다른 분들도 이렇게 밤마다 회사 일을 되짚으세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그게요, 그냥 버텼다고 해야 하나, 출근해서 일 쳐내고 애들 아침 챙기고 하면서 넘겼어요. 아 그리고 지난주 수요일 밤에도 11시 넘어 들어와서 거실에서 뉴스 틀어 놓고 한참 앉아 있었는데, 그러다 보니 새벽 두 시더라고요. 그래도 다음 날 보고서는 제때 냈는데, 혹시 그게 제대로 된 건지 팀장님이 또 물으시면 어쩌나 싶었어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 맞아요. 지치고 무거운 게 딱 그거예요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "그게요, 이렇게 얘기하고 나니까 가슴께가 좀 덜 답답한 것 같아요. 다음엔 수경이한테 말을 꺼내 볼지, 그것만 생각해 보려고요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P3",
+  "state": "anxiety",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "아 네, 그게요, 밤에 잠을 잘 못 자서요. 어제도 11시 넘어 들어와서 거실에서 뉴스 좀 보다가 누웠는데 새벽 세 시가 넘어서야 잠들었거든요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "그게요, 한 3주쯤 된 것 같아요. 지난주 화요일에도 회의 끝나고 자리 돌아오는데 가슴이 좀 두근거려서 물 한 컵 마시고 앉았거든요, 근데 혹시 이러다 계속 잠을 못 자면 일에 지장 생기는 거 아닌가 싶어서요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그게요, 누우면 회의 때 나온 얘기가 자꾸 떠오르고, 혹시 내일 또 무슨 일 생기면 어쩌나 싶어서 천장만 보게 돼요. 아 그리고 그러다 보면 시계를 보게 되는데 벌써 두 시고 그래요, 이러면 안 되는데 싶고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그게요, 아침 6시에 일어나서 애들 아침 챙기고 7시 반에 나가서 여의도로 출근하는데요, 퇴근은 야근 때문에 보통 11시쯤이에요. 근데 요즘은 낮에도 어깨가 계속 굳어 있어서 자꾸 목을 돌리게 되고, 회사 일이 혹시 잘못되면 어쩌나 싶어서 괜히 메일을 몇 번씩 다시 열어 봐요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그게요, 힘들 때요? 가끔 형석이랑 소주 한잔 하는데 요즘은 시간이 안 맞아서요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "글쎄요, 되긴 하는데 잠깐이에요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "그게요, 수경이는 요즘 제가 피곤해 보인다고 하는데, 저는 뭐 그냥 일이 많아서 그런 거라고 하고 넘어가요. 아 그리고 주말에 도윤이 축구 교실 경기 보러 갔다 왔는데, 회사에서 혹시 연락 오면 어쩌나 싶어서 휴대폰을 계속 쥐고 있었어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "아 네, 그게요, 누우면 회사 생각이 계속 이어져서 새벽 2시, 3시쯤에야 겨우 잠들어요. 6시에 일어나야 하니까 세 시간쯤 자는 날도 많은데, 이러다 회사에서 실수라도 하면 어쩌나 싶어서요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그게요, 앞으로요? 잘 모르겠는데, 나빠질 것 같다는 생각이 먼저 들어요. 지난주 목요일에 야근하다가 밤 11시 넘어서 지하철 타고 오는데, 회사에서 혹시 무슨 일 터지면 어쩌나 싶어서 휴대폰을 몇 번이나 꺼내 봤어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그게요, 기분이라고 하기엔 좀 그런데, 어제도 거실에서 뉴스를 켜 놨다가 11시 반쯤 되니까 괜히 어깨가 뻐근해서 목을 계속 돌렸거든요. 아 그리고 하린이 피아노 학원 발표회가 다음 달 14일인데, 그날 회사 일정이 안 겹쳐야 할 텐데 괜찮겠죠?",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "그게요, 일단 잠은 좀 자고 싶어요. 밤에 누워서 회사 생각이 이어지는 것만 좀 덜하면, 혹시 낮에 메일 확인하는 것도 덜 하게 되지 않을까 싶거든요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "그게요, 뭐가 막는지는 잘 모르겠는데, 확인을 해도 그때뿐이에요. 어제 저녁 8시쯤 사무실에서 팀장님한테 보낼 메일을 다 써 놓고도 세 번이나 다시 열어 봤거든요. 보내고 나서도 혹시 숫자 하나 틀렸으면 어쩌나 싶어서 자리에 앉아 있질 못하고 복도를 한참 왔다 갔다 했어요.",
+    "act": "episode",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-anxiety-0",
+  "state": "anxiety",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그냥 잠이 안 와요. 건물에서 보증금 얘기가 돌아서요.",
+    "act": "blame",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "그냥 며칠 전에 엘리베이터에서 옆 호실 분이랑 마주쳤는데, 혹시 우리도 그러면 어쩌나 싶었어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "그냥 요즘 밤마다 휴대전화로 전세 사기 기사만 찾아봐요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그냥 잘 모르겠어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "그냥 다들 이런가요? 저만 유난인 것 같기도 한데, 혹시 아니겠죠?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그냥 지난 주말에 은주 모임 빠졌어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "네, 그건 아는데요… 근데 그게 잘 안 돼요.",
+    "act": "yes_but",
+    "fallback": true
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "그냥 보증금 생각이 자꾸 나요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "상황이 그런 걸 어떡해요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "네, 은주가 가끔 물어봐요. 근데 괜히 말했다가 걱정만 시키면 어떡해요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "근데 다른 사람들도 이런 걱정하나요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥 출근은 하는데, 퇴근하면 어깨가 굳어서 목이 안 돌아가요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "지치긴 했는데 마음보단 어깨가 더 그래요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "그냥 마음보단 어깨 쪽이 맞아요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-anxiety-0",
+  "state": "anxiety",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "그냥 보증금 때문에요.",
+    "act": "blame",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "지난주에도 동네 카페에서 그냥 멍하니 앉아 있다가 왔어요.",
+    "act": "episode",
+    "fallback": true
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "네, 그건 아는데요… 근데 그게 잘 안 돼요.",
+    "act": "yes_but",
+    "fallback": true
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그냥 늦게 일어나서 오후엔 카페 가요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그냥 휴대폰만 보게 돼요. 이런 거 물어보시는 게 도움이 돼요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "주말에는 거의 집에만 있었어요. 뭘 했는지 잘 기억도 안 나요.",
+    "act": "episode",
+    "fallback": true
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "네, 잠이 잘 안 와요. 근데 누우면 보증금 생각부터 나서 더 못 자요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그냥 잘 모르겠어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "며칠 전에 동네 카페 가는 길에 갑자기 다 귀찮아져서 그냥 돌아왔어요.",
+    "act": "episode",
+    "fallback": true
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "네… 근데 그거 해 봤는데 별로였어요.",
+    "act": "yes_but",
+    "fallback": true
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "솔직히 제가 그런 게 아니라 주변이 다 그렇게 만든 거예요.",
+    "act": "blame",
+    "fallback": true
+   }
+  ]
+ },
+ {
+  "card": "F-anxiety-1",
+  "state": "anxiety",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그게요, 아침에 6시 반에 일어나서 애 밥 먹이고 어린이집 가방 챙기고 출근하는 게 거의 매일이에요. 아 그리고 어린이집을 옮기면 등원 시간도 바뀔 텐데, 혹시 그러다 출근이 늦어지면 어쩌나 싶어서 어제도 그 생각하다가 한참 뒤척였어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "네, 좀 그렇죠. 아 그리고 지난주 화요일에 회사 탕비실에서 태윤 씨랑 커피 마시는데, 금리 얘기가 나와서 괜히 웃으면서 \"저는 뭐 괜찮아요\" 했거든요. 근데 집에 오는 길에 이자가 또 오르면 어쩌나 싶어서 어깨가 계속 뻣뻣하더라고요,",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "요즘 일 때문에 좀 정신이 없어요.",
+    "act": "surface",
+    "fallback": true
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그때요? 그냥 웃고 넘겼는데, 손에 들고 있던 종이컵을 괜히 계속 만지작거렸던 것 같아요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "그게요, 다른 분들도 이런 얘기 하면 다 비슷하게 말씀하세요? 저는 그냥 별일 아닌 걸로 온 건데 괜히 이야기가 길어진 건 아닌가 싶어서요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그게요, 지난 일요일에 처가에 갔다 오는 차 안에서도 하은이가 \"요즘 많이 피곤해 보여\" 하는데, 저는 \"아니야, 괜찮아\" 하고 창밖만 봤어요. 근데 혹시 내가 계속 이러다 정말 뭐가 잘못되면 어쩌나 싶어서 집에 올 때까지 핸들 잡은 손에 힘이 계속 들어가 있더라고요. 이 정도면 그냥 흔한 거겠죠?",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "아 그게요, 혼자라기보단 그냥 하던 대로 한 건데요. 아 그리고 이번 주엔 아이 어린이집 옮길지 알아보느라 오후마다 원 두 군데 후기를 찾아보고 있는데, 이자 생각하면 거기도 비용이 걱정돼서 화면만 계속 내렸다 올렸다 해요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "그게요, 잠은 뭐 그냥 그렇죠. 아 그리고 어제도 퇴근하고 들어와서 아이 씻기고 나니까 열 시가 훌쩍 넘었는데, 연말이라 메일 정리하다 보니 또 그 시간이더라고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "그게요, 제일 마음에 걸리는 건… 글쎄요, 딱 하나라고 하긴 어려운데 자꾸 이자가 먼저 떠오르긴 해요. 지난주 목요일에도 태윤 씨랑 점심 먹다가 얘가 뭐 시킬지 묻는데 저는 \"아무거나요\" 하고 휴대폰으로 대출 앱만 열었다 닫았다 했거든요. 이렇게 확인해 봤자 숫자가 바뀌는 것도 아닌데 혹시 또 오른 건 아닌가 싶어서 손이 가요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "그게요, 쉽고 어렵고까지는 모르겠어요. 아 그리고 어제 아침엔 어린이집 가방 챙기는데 아이가 양말을 짝짝이로 신겠다고 버텨서 십 분을 넘게 실랑이했거든요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "그게요, 남편한테는 \"괜찮다\"고만 해 놨어요. 성호 선배 말고 오래된 친구가 한 명 있긴 한데, 이런 얘기까지 하면 걱정만 시킬까 싶어서 아직 못 했어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "그게요, 다들 이 정도는 그냥 넘기고 사나요? 아니면 제가 유난인 건가 싶어서요, 혹시 이러다 더 심해지는 건 아니죠?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그게요, 견딘다기보다는 그냥 하던 대로 하고 있어요. 아침에 아이 챙기고 출근해서 일은 어떻게든 해내는데, 지난 화요일에도 퇴근길 지하 주차장에서 시동 끄고 한참 앉아 있었거든요. 대출 앱 한 번 더 열어 보고 나서야 올라갔는데, 혹시 다음 달엔 이자가 또 오르면 어쩌나 싶어서 어깨에 힘이 안 빠지더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 대충 맞는 것 같아요. 지친다기보다는 그냥 어깨가 계속 뻣뻣한 건데, 이런 얘기 해 봤자 달라지는 게 있을까 싶기도 하고요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "그게요, 오늘 얘기하다 보니 이자 걱정이랑 어깨 뻣뻣한 게 제일 큰 것 같긴 해요. 이렇게 말해 본다고 이자가 달라지는 건 아니니까, 혹시 다음 달에 또 오르면 어쩌나 싶은 마음은 그대로예요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-anxiety-1",
+  "state": "anxiety",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "그게요, 오늘 아침에도 애 어린이집 가방 챙기다가 옮길 데 알아보던 게 생각나서 한참 휴대폰만 봤어요. 아 그리고 이자가 한 번 오르면 계속 오르는 거 아니에요?",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "그게요, 한 달 좀 안 됐어요, 고지서 받은 날부터요. 그날 저녁에 애 재우고 거실에서 그 종이를 몇 번을 다시 봤는지 몰라요, 혹시 내가 숫자를 잘못 읽었나 싶어서요. 아 그리고 그날 이후로 밤에 자꾸 깨서, 이게 이 정도로 얘기할 일인가 싶긴 해요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그게요, 혹시 이자가 더 오르면 어떡하나, 다음 달엔 얼마가 찍혀 나올까 그런 생각이 계속 이어져요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그게요, 6시 반에 일어나서 애 아침 챙기고 출근하고, 밤 9시 넘어 들어오면 씻기고 재우는데, 그 사이사이에 휴대폰으로 금리 기사를 자꾸 열어봐요. 아 그리고 점심 먹다가도 어깨가 뻣뻣해서 숟가락만 들고 있을 때가 있어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그게요, 퇴근길에 성호랑 소주 한잔할 때도 있는데 결국 금리 얘기만 하게 돼요. 이런 거 물어보시는 게 도움이 되는 거예요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "글쎄요, 그때뿐인 것 같아요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "그게요, 하은이는 요즘 제가 피곤해 보인대요. 아 그리고 지난주엔 처가에 다녀왔는데, 장모님이 아이 어린이집 옮기는 얘기만 한참 하셔서 이자 얘기는 입도 못 뗐어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "그게요, 잠은 그냥 자는 둥 마는 둥이에요. 아 그리고 요즘 퇴근하면 애 재우고 나서도 휴대폰으로 이번 달 이자가 얼마 더 나올지 계산해 보다가 시간이 훌쩍 가 있어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "글쎄요, 이러다 더 안 좋아지는 거 아닌가 싶은 생각이 먼저 들어요. 그게요, 어제 회사 앞 편의점에서 태윤 씨랑 커피 사다가 금리 기사 제목이 눈에 들어왔는데, 이자가 한 번 더 오르면 어쩌나 싶어서 계산대 앞에서 카드 꺼내는 손이 좀 굳더라고요. 혹시 이게 몇 달 더 가면 그땐 어떡하나 싶기도 하고, 이 정도면 다들 그냥 버티는 거겠죠?",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그게요, 기분이라기보다는 그냥 계산이 계속 돌아가요. 아 그리고 요즘 아이가 놀이터에서 자꾸 저만 찾는데, 제가 폰만 보고 있었나 싶어서 어제는 일부러 그네를 한참 밀어 줬어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "바꿔 보고 싶은 거요? 음, 밤에 폰으로 이자 계산하는 거 그만하고 그냥 자고 싶긴 해요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "지난주에도 회사에서 그냥 멍하니 앉아 있다가 왔어요.",
+    "act": "episode",
+    "fallback": true
+   }
+  ]
+ },
+ {
+  "card": "P6",
+  "state": "alcohol",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "네, 뭐 평소랑 비슷해요. 요즘 회사에서 실적 회의가 잦아서 그게 좀 정신없긴 해요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "네, 지난 금요일에도 오 팀장님한테 한 소리 듣고 태호랑 회식 2차까지 갔어요. 술은 뭐 한두 잔 한 건데, 들어가 보니 새벽이더라고요. 요즘은 주량 쪽이 좀 마음에 걸려요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "네, 좀 피곤하긴 해요. 평일엔 퇴근하면 집에서 맥주 한두 캔 하고 자는 편인데, 그게 요즘 좀 늘긴 한 것 같아요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "마음이요… 글쎄요, 딱히 뭐 그런 건 없는 것 같아요. 다들 그 정도는 마시고 사니까요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "네, 그런가요? 근데 이런 얘기가 도움이 되는 건지 잘 모르겠어요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "네, 조금 더요? 지난주 수요일에도 퇴근하고 집에 와서 아들 재우고 거실에서 야구 틀어 놓고 맥주를 땄는데, 정신 차려 보니 캔이 좀 쌓여 있더라고요. 아내가 그걸 보고 한참 말이 없었어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "네, 뭐 버틴 건 아니고요. 그냥 회사 앞 편의점에서 맥주 사 가는 게 습관이 돼서요. 주량 일도 있고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "잠은 누우면 바로 오긴 하는데요, 새벽에 한 번씩 깨요. 주량이야 뭐 한두 캔인데, 그게 좀 늘긴 한 것 같아요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "마음에 걸리는 거요? 아내가 말없이 쳐다본 게 좀 그렇긴 한데, 다들 그 정도는 마시지 않나 싶어요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "네, 뭐 쉬운 건 아닌데요, 그냥 요즘 회사가 좀 바빠서요. 오 팀장님이 실적 회의 때마다 한 소리씩 하시니까, 집에 오면 말하기도 귀찮고 그렇더라고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "네, 같이 입사한 태호라고 있어요. 회식 때 어울리긴 하는데, 이런 얘기는 따로 안 해봤어요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "네, 근데 이런 얘기가 상담에서 도움이 되는 거예요? 다들 그 정도는 겪지 않나 싶어서요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "뭐… 그래요.",
+    "act": "minimal",
+    "fallback": true
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 그런 것 같아요. 좀 지치긴 했는데 마음이 무겁다고까지 하면 과한 것 같고요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "네, 오늘 얘기한 거 비슷해요. 그냥 말하고 나니까 생각보다 나쁘진 않았어요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P6",
+  "state": "alcohol",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "네, 아내가 걱정이 많아서요. 요즘 회사 일이 좀 바빠서 퇴근하면 그냥 쓰러지듯 눕게 되는 것 같아요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "네, 한두 달 전부터였던 것 같아요. 지난 금요일에도 회식 2차까지 갔다가 태호랑 새벽에 들어왔는데, 맥주를 한두 잔 한다는 게 좀 길어졌어요. 다음 날 아침엔 몸이 무거워서 한참 누워 있었고요. 요즘은 주량 쪽이 좀 마음에 걸려요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "네, 그냥 오늘은 이 정도면 됐지 싶다가도, 집에 와서는 캔 하나 따게 되는 것 같아요. 주량이 예전 같지는 않은데, 그래도 다들 그 정도는 마시니까요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "네, 7시에 일어나서 출근하고 8시쯤 퇴근해요. 집에 와서 애 재우고 TV 보면서 한두 캔 하는 정도인데, 다들 그 정도는 하잖아요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "네, 그냥 TV 보면서 맥주 한 캔 따는 거죠, 뭐. 이런 건 다른 분들은 어떻게 푸세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "네, 그냥 잠은 좀 오는 편이에요.",
+    "act": "minimal",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "네, 아내가 좀 신경 쓰긴 하는데요, 요즘 회사에서 오 팀장님이 실적 회의 때마다 뭐라 하셔서 그쪽이 더 신경 쓰여요. 주량은 뭐, 예전 같진 않아도 그냥 비슷한 것 같고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "네, 잠드는 건 괜찮은데 중간에 깨요. 그러면 또 한 캔 따게 되는 것 같고요, 양은 뭐 비슷해요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "네, 지금이랑 크게 다르진 않을 것 같아요. 다들 그 정도는 마시고 사는데요, 뭐.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "네, 별생각은 없어요. 지난 금요일에도 태호랑 회식 2차까지 갔다가 새벽에 들어왔는데요, 그냥 다들 그렇게 마시니까요. 아침에 일어나서 좀 무거웠는데 출근은 했어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "네, 바꿀 건 딱히 없는데요, 아내가 맥주를 다 치워 버려서 집에서 마시기가 좀 번거워진 정도예요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "네, 막는 거라기보단요, 요즘 주말에 서준이가 자전거 타자고 조르는데 몸이 영 안 따라 줘서요. 그냥 소파에 누워서 야구 틀어 놓게 되더라고요.",
+    "act": "deflect",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-alcohol-0",
+  "state": "alcohol",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "상황이 그런 걸 어떡해요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "그냥 지난주 회식 끝나고 늦게 들어갔는데, 다음 날 지각을 해서요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "그냥 팀장님한테 한마디 듣긴 했는데, 별일 아니에요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그냥 별 생각 없었어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "그냥 다들 그 정도는 겪지 않아요? 근데 이런 얘기가 도움이 되긴 해요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그냥 어제 점심에 태윤 선배랑 먹는데, 어깨가 계속 뻣뻣하더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "민수만 아니었어도 이렇게까진 안 됐을 거예요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "그냥 잘 모르겠어요. 잠은 뭐, 그냥 그래요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "그냥 지각한 게 좀 걸려요. 아침에 일어나는데 몸이 안 따라주더라고요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "그냥 태윤 선배랑은 얘기하는 편인데요, 근데 이런 건 말하기가 좀 그래요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "그냥 요즘 주말에 어머니 전화도 잘 안 받게 돼요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥 퇴근하고 편의점 들러서 집 가는 길에 한강 쪽으로 돌아가요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 맞아요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "네, 대충 맞아요. 근데 말하고 나니까 어깨가 좀 덜 뻣뻣한 것 같긴 해요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-alcohol-0",
+  "state": "alcohol",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "상황이 그런 걸 어떡해요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "지난주에도 집 앞 편의점에서 그냥 멍하니 앉아 있다가 왔어요.",
+    "act": "episode",
+    "fallback": true
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그냥 멍해요. 근데 그러다 아침에 지각도 해서요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그냥 아침에 지하철 타고 가요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그냥 맥주 한두 캔 하고 자요. 그런 건 왜 물어보세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "주말에는 거의 집에만 있었어요. 뭘 했는지 잘 기억도 안 나요.",
+    "act": "episode",
+    "fallback": true
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "민수만 아니었어도 이렇게까진 안 됐을 거예요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "그냥 잘 때도 있고 아닐 때도 있어요. 요즘은 좀 그래요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그냥 모르겠어요. 지각 일도 있고요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "네, 줄이긴 해야겠죠. 근데 그거 없으면 잠이 잘 안 와서요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "그냥 며칠 전에도 회식 끝나고 집에 와서 한 캔만 하려고 했는데, 결국 더 마셨어요.",
+    "act": "episode",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-alcohol-1",
+  "state": "alcohol",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그게요, 요즘은 6시 반에 일어나서 애들 아침 먹이고 가게 나가면 밤 9시 넘어서야 들어오거든요. 아 그리고 주말엔 처가에 다녀왔는데, 장모님이 반찬을 한가득 싸 주셔서 냉장고가 꽉 찼어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "그게요, 지난달에 애 학교 행사가 있어서 가게 문을 반차 내고 갔는데, 강당 의자에 앉아 있는데도 멍해서 담임 선생님 말씀이 하나도 안 들어오더라고요. 아 그리고 예전에 크게 힘든 일이 한 번 있었는데, 그건 뭐 지나간 거라 얘기할 건 아니고요. 그날 밤에도 결국 두 시 넘어서까지 눈만 뜨고 있었어요. 요즘은 외상 쪽이 좀 마음에 걸려요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "그게요, 어제도 가게 마감하고 들어와서 씻고 누웠는데 또 두 시가 넘었더라고요. 아 그리고 아침에 도시락 싸는데 계란말이를 두 번이나 태웠어요, 손이 영 말을 안 들어서요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그게요, 마음이랄 것까진 없고 그냥 멍해요. 밤에 한잔하면 좀 눕는 건 편한데, 뭐 다들 그 정도는 하니까요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "그게요, 다들 그런 얘기 하면 좀 나아지는 건가요? 저는 그냥 두 시 넘어서까지 눈만 뜨고 있는 게 제일 이상해서요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그게요, 더 말씀드릴 건 잠 얘기가 거의 다예요. 엊그제도 단골 국밥집 사장님이 저보고 얼굴이 많이 상했다 하시길래 \"요즘 잠을 좀 설쳐서요\" 하고 웃어넘겼거든요. 아 그리고 그날 밤에도 남편이 거실에서 한 번 쳐다보더니 아무 말도 안 하고 들어가더라고요,",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "그게요, 오래 버틴 건 아니고 그냥 가게 일이 바쁘니까 그렇죠. 아 그리고 어제는 하은이가 전화 와서 소주 한잔하자는데, 옛날 일 얘기 나올 것 같아서 마감이 늦는다고 둘러댔어요. 외상 일도 있고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "그게요, 잠은 눕는 건 하는데 두 시, 세 시까지 천장만 보다가 겨우 들어요. 아 그리고 그러다 보니 아침 도시락 싸는 손이 굼떠서, 외상 장부 정리도 자꾸 밀려요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "그게요, 마음에 걸리는 거라면 낮에 자꾸 멍해지는 거요. 어제도 손님 주문을 두 번 되물었는데, 외상 장부 쪽도 손이 안 가서 그냥 서랍에 넣어 놨어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "그게요, 쉽고 말고가 있나요, 뭐.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "그게요, 말할 사람은 있죠. 남편도 있고 동창도 있고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "그게요, 이해가 된다고 하시는데 그게 정확히 어떤 건가요? 저는 그냥 두 시 넘어서까지 잠이 안 오는 것뿐인데요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그게요, 견딘다기보다 그냥 하던 대로 하는 거죠. 지난주 수요일에도 밤 열두 시 넘어 가게 불 끄고 들어와서 식구들 자는 거 보고 혼자 부엌에 앉아 있다가, 뭐 좀 마시고 누웠어요. 그래도 아침 여섯 시 반엔 일어나서 애들 도시락은 쌌고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "그게요, 지치는 건 맞는데 마음이 무겁다고까지 하긴 좀 그렇고요, 몸이 무거운 쪽에 가까운 것 같아요. 얘기해 보니까 뭐, 그냥 그랬어요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "그게요, 다음에 얘기해 보고 싶은 건 딱히 없고요, 오늘도 잠 얘기만 한 것 같네요. 말하고 나니 뭐, 그냥 그래요.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-alcohol-1",
+  "state": "alcohol",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "그게요, 잠 때문에 온 건데 말하자니 또 가게 얘기가 먼저 나오네요. 요즘 점심 장사 끝나고 나면 정훈 씨네 팀이 와서 국밥 대신 백반 시켜 먹는데, 아 그리고 그 사람들이 다 같이 오면 자리가 모자라서 제가 앞치마 두른 채로 서 있을 때도 있어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "언제부터냐면, 한 석 달 전쯤인가 봐요. 가게 손님이 눈에 띄게 줄고부터요. 그게요, 지난달에 애 학교 행사 때문에 반차를 냈는데, 그날 하은이한테 점심 먹다 전화가 와서 받았거든요. 요즘은 외상 쪽이 좀 마음에 걸려요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그게요, 머릿속에 드는 생각이라면 이번 달 외상값을 어디서 메우나 하는 거예요. 누우면 그 계산이 계속 돌아서 새벽 두세 시까지 천장만 보고 있고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그게요, 6시 반에 일어나서 애들 도시락 싸고 가게 나가면 밤 9시 넘어야 들어와요. 저녁에 맥주 한두 캔 하고 누우면 다들 그렇듯 좀 낫긴 한데, 외상 걸린 건 또 마음에 남네요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "푸는 거요? 드라이브 가끔 하고 야구 중계 틀어놓는 정도인데, 그건 왜 물어보세요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "드라이브는 좀 되는 편이에요. 지난주 일요일에 준서랑 애들 태우고 강변도로 한 바퀴 돌았는데, 창문 열고 있으니까 그때만큼은 머리가 덜 돌더라고요. 근데 집에 와서 저녁 차리고 앉으면 또 외상 계산하고 있고요, 야구는 틀어놓기만 하고 잘 안 봐요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "그게요, 주변에서야 뭐 다들 한마디씩 하죠. 아 그리고 하은이가 지난주에 전화해서 가게는 좀 어떠냐고 묻길래 그냥 손님 좀 줄었다고만 했고요, 단골 국밥집 사장님한테도 외상 얘기 나와서 괜히 웃고 넘겼어요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "그게요, 누우면 새벽 두세 시까진 천장만 보고 있어요. 아침엔 몸이 무거워서 도시락 싸다가 멈칫할 때도 있고, 외상 같은 거 떠올리면 더 말똥말똥해지는 것 같아요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그게요, 어떻게 될지는 잘 모르겠어요. 외상 들어올 날짜 다가오면 손에 계산기부터 잡게 되는데, 그 와중에도 아침에 도시락은 싸야 하니까 그냥 그렇게 하루씩 넘기고 있어요.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그게요, 딱히 뭐라고 하긴 어렵고 그냥 멍해져요. 엊그제 저녁에도 가게 문 닫고 계산기 두드리다가 정신 차려 보니 한참 지나 있어서, 준서가 방에서 나와 \"안 자?\" 하길래 \"응, 이것만 하고\" 해 놓고는 그대로 앉아 있었어요. 아 그리고 그날도 별일 없이 씻고 누웠는데, 역시 천장만 보고 있었던 것 같아요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "바꿔 보고 싶은 거요… 글쎄요, 잠이나 좀 편하게 들었으면 싶긴 해요. 그게요, 요즘은 누워도 계산기 숫자만 돌아서 도시락 싸는 아침이 제일 버겁거든요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "그게요, 막는 게 뭔지는 잘 모르겠고요, 어제도 점심때 정훈 씨가 국밥 먹자길래 같이 갔는데 저는 반 그릇도 못 먹고 숟가락만 들고 있었어요. 아 그리고 그 국밥집이 단골이라 사장님이 왜 이렇게 남겼냐고 자꾸 물어보시는 통에 괜히 그냥 웃고 나왔네요.",
+    "act": "deflect",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P5",
+  "state": "bipolar_hypo",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "아 요즘이요? 오늘도 새벽 다섯 시 전에 일어나서 경기도 공장 들렀다가 왔는데, 거기 새 기계가 들어와서 구경하다 보니 시간이 훌쩍 가더라고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "지난주에도 경기도 공장에서 그냥 멍하니 앉아 있다가 왔어요.",
+    "act": "episode",
+    "fallback": true
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "요즘 일 때문에 좀 정신이 없어요.",
+    "act": "surface",
+    "fallback": true
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그냥요.",
+    "act": "minimal",
+    "fallback": true
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "다른 분들도 다 그렇다는 거예요? 근데 그 기계가 한 대에 이억이 넘는데, 20년 같이한 박 공장장은 말을 통 아끼더라고요.",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "네, 지난주 목요일에 동창 모임에서 그 얘기를 꺼냈거든요. 다들 고개만 끄덕이는데 저는 그 자리에서 거래처 세 군데 이름이 쫙 떠오르는 거예요! 아, 그날 골프 연습장 들렀다 늦게 들어갔는데 집사람이 현관에서 기다리고 있더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "버티는 건 뭐 그냥 하던 대로 한 거죠. 아, 그러고 보니 어제도 네 시간 자고 새벽 다섯 시 전에 공장 갔는데, 박 공장장이 웬일로 먼저 와 있더라고요! 잠 얘기만 나오면 좀 그래요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "네, 잠이요… 사실 몇 주째 새 사업 준비하느라 밤에 서너 시간밖에 안 자요. 근데 하나도 안 피곤해요, 오히려 몸이 가벼워서 새벽에 계획이 더 잘 정리되거든요! 아 그 기계 얘기하다 보니 다음 달 박람회 일정도 한번 봐야겠네요.",
+    "act": "disclose",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "가장 마음에 걸리는 거요? 집사람이 새 사업 얘기만 나오면 표정이 굳는 게 좀 그렇죠.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "쉽다 어렵다 할 것도 없죠, 뭐. 아 맞다, 민재가 이번 주말에 오는데 걔 데리고 공장 한번 돌아봐야겠어요!",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.",
+    "act": "minimize",
+    "fallback": true
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "이해가 되세요? 다른 분들도 다 이렇게 얘기하나요,",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "견뎌 온 건 뭐, 아침에 공장 한 바퀴 돌고 나면 몸이 풀려서 괜찮아요. 요즘은 어깨가 가벼워서 계단도 두 칸씩 올라가요, 하하.",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "지치고 마음이 무겁다는 건 좀 달라요, 저는 지치진 않았거든요. 그래도 이렇게 얘기하고 나니 속이 한결 편하네요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "네, 그렇게 정리하셔도 크게 틀리진 않은데 저는 무겁다기보다 몸이 가볍거든요. 그래도 이렇게 얘기하고 나니 한결 편하네요, 다음 주 일정이 좀 바쁘긴 한데 또 오면 되겠죠.",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "P5",
+  "state": "bipolar_hypo",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "아, 오늘 어떤 일로요? 그게 말이죠, 새벽에 공장 들렀다 오느라 좀 서둘렀는데, 지난주 기계 박람회에서 본 신형 설비가 자꾸 머릿속에 맴돌아서요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "언제부터요? 한 2주쯤 됐나, 그쯤인 것 같아요. 지난주 박람회 갔다 와서는 동창 모임에서 새 사업 얘기를 했는데, 다들 눈이 휘둥그레지더라고요. 요즘은 잠 쪽이 좀 마음에 걸려요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "머릿속에 드는 생각이요? 이 설비 들여오면 라인이 두 배는 돌아가겠다 싶은 거죠, 숫자로 보면 매출이 한 30억은 더 나올 텐데요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그냥요.",
+    "act": "minimal",
+    "fallback": true
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "푸는 거요? 골프 연습장 가서 공 치거나 트로트 틀어 놓고 새 기계 카탈로그 넘겨 보는 정도인데, 그게 푼다는 건가요?",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "도움은 되죠. 엊그제도 저녁 일곱 시쯤 골프 연습장에서 박 공장장이랑 공을 쳤는데, 백 개를 금방 치고 나니까 몸이 가볍더라고요. 근데 그 양반은 새 설비 얘기만 나오면 말을 아껴요, 20년을 같이 했는데도요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "주변에서요? 아, 우리 집사람은 밥 챙겨 먹고 일찍 자라는 소리만 하죠. 잠 일도 있고요.",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "잠이요? 아, 그게… 몇 주째 새 사업 준비하느라 밤에 서너 시간밖에 안 자는데요, 이상하게 하나도 안 피곤해요. 집사람은 그게 걱정이라는데 다들 오버하는 거예요, 저는 새벽 다섯 시 전에 일어나도 몸이 쌩쌩하니까요. 그나저나 그 설비가 들어오면 라인이 두 배는 돌아갈 텐데, 그 얘기를 박 공장장한테 어떻게 꺼낼지가 문제예요.",
+    "act": "disclose",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "앞으로요? 잘될 거라고 봅니다, 이번 달 안에 설비 계약만 끝내면 거래처가 세 군데는 더 붙을 거고요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "기분이요? 뭐, 가볍죠. 지난주에 기계 박람회 갔을 때도 신형 라인 앞에서 한 시간을 서 있었는데, 다리 아픈 줄도 몰랐어요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "바꿔 보고 싶은 거요? 글쎄요, 딱히 바꿀 건 없고 집사람이 좀 덜 걱정했으면 싶은 정도죠, 그것도 별일 아니고요.",
+    "act": "minimize",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "막는 거요? 글쎄요, 막는다기보다 다들 속도를 못 따라오는 거죠.",
+    "act": "deflect",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-bipolar_hypo-0",
+  "state": "bipolar_hypo",
+  "script": "empathic",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "요즘 새벽까지 이것저것 하는데도 하나도 안 피곤해요! 근데 엄마랑 선배가 자꾸 잠 좀 자라고 난리여서, 다들 너무 오버하는 것 같아요.",
+    "act": "blame",
+    "fallback": false
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "네, 마음에 남긴 해요. 지난주 금요일에 한강 공원에서 태윤이랑 축제 얘기하다가 새벽 네 시까지 있었는데 저는 하나도 안 졸렸거든요! 근데 그날 이후로 태윤이가 카톡을 자꾸 보내요, 그것도 좀 오버 같고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "아니요, 지친 건 전혀 아니에요! 오늘도 네 시간 잤는데 쌩쌩해서 축제 때 찍은 영상 편집하려고 하는데, 아 그리고 헬스장도 이번 주부터 갈 거예요.",
+    "act": "surface",
+    "fallback": false
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "마음이요? 가만히 있으면 손이 근질거려서 다리를 계속 떨게 돼요!",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "힘든 건 아닌데요, 근데 그런 걸 왜 자꾸 물어보세요? 저 지금 영상 편집 빨리 하고 싶어서 몸이 들썩거려요!",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "네, 더 말해 볼게요. 어제 오후에 집 앞 편의점에서 라면 끓이다가 예린 선배 만났는데, 제가 영상 계획 얘기를 한 20분 쉬지 않고 했거든요! 선배가 좀 천천히 말하라는데 저는 그게 더 답답하더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "다들 저한테만 뭐라고 하니까요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "네, 잠은 서너 시간만 자도 쌩쌩해요. 근데 축제 때부터 그렇게 지내서 그런지 일찍 누우라는 말이 잘 안 먹혀요, 누우면 편집 생각에 또 일어나게 되거든요!",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "마음에 걸리는 거요? 딱히 없는데, 굳이 꼽자면 시간이 모자란 거요!",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "꺼내기 쉽진 않았죠, 근데 그것보다요, 어제 한강 공원에 갔다가 태윤이한테 카톡 왔는데 답장을 못 했어요!",
+    "act": "deflect",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "네, 있긴 해요. 근데 엄마는 주말마다 전화하셔서 잠부터 자라고 하시니까 말을 꺼내면 또 그 얘기만 나올 것 같아요!",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "솔직히 제가 그런 게 아니라 주변이 다 그렇게 만든 거예요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "어떻게 견뎌 왔냐면요, 견딜 것도 없이 그냥 계속 움직였어요! 그저께 밤에도 집 앞 편의점에서 라면 하나 사 먹고 바로 들어와서 새벽 네 시까지 영상 편집했는데, 아침에 오히려 더 쌩쌩하더라고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "지치고 무거운 건 잘 모르겠어요, 저는 오히려 쌩쌩한 편이거든요! 그래도 말하고 나니까 좀 편하긴 해요, 오늘 밤엔 일단 편집 끄고 누워는 볼게요.",
+    "act": "close",
+    "fallback": false
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "다음에도 이어서 얘기해 보고 싶어요! 일단 태윤이한테 답장부터 보내 볼게요,",
+    "act": "close",
+    "fallback": false
+   }
+  ]
+ },
+ {
+  "card": "F-bipolar_hypo-0",
+  "state": "bipolar_hypo",
+  "script": "explore",
+  "cond": "ours",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "상황이 그런 걸 어떡해요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "언제부터인지는 정확히는 모르겠는데, 축제 끝나고 나서도 계속 이래요! 지난주에는 한강 공원에서 예린 선배랑 점심 먹다가 계획 얘기하느라 한 시간을 훌쩍 넘겼고요, 아 근데 헬스장도 이제 가려고요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "네, 머릿속에서 계획이 계속 생겨요. 근데 그걸 하나씩 해야 하는데 막상 앉으면 다음 게 떠올라서 못 끝내요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "늦게 일어나는 날이 많아요. 일어나면 몸이 가벼워서 바로 뭐든 하고 싶고요, 축제 때 밤새 놀던 그 느낌이 아직 남았는지 가만히 앉아 있기가 오히려 더 이상해요!",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "푸는 거요? 편의점에서 라면 사서 끓여 먹거나 해외 축구 보면 풀려요!",
+    "act": "ask_back",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "네, 도움 돼요! 어제 밤에도 편의점에서 라면 사 와서 끓이는데 룸메이트가 나와서 같이 먹다가 새벽 두 시가 넘었거든요. 근데 전 서너 시간만 자도 멀쩡해서 별 상관 없어요!",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "상우만 아니었어도 이렇게까진 안 됐을 거예요.",
+    "act": "blame",
+    "fallback": true
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "네, 잠은 잘 자는 편이에요, 근데 막상 누우면 이것저것 하고 싶은 게 떠올라서 바로 안 자게 되더라고요! 요즘은 축제 쪽이 좀 마음에 걸려요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "앞으로요? 일단 지금 컨디션이 좋아서 다 잘될 것 같아요!",
+    "act": "feel",
+    "fallback": false
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "기분요? 좋죠, 진짜 좋아요! 지난주 목요일엔 오후에 한강 공원 가서 태윤이한테 카톡으로 \"나 오늘 뭐 할지 계획 세웠다\" 하고 열 개쯤 보냈거든요.",
+    "act": "episode",
+    "fallback": false
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "네, 바꿔 보고 싶긴 한데요, 계획을 하나만 딱 정하려고 하면 다른 게 계속 떠올라서 잘 안 돼요! 어제도 하나만 하자 해놓고 새벽까지 이것저것 찾아봤어요.",
+    "act": "yes_but",
+    "fallback": false
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "막는 거요? 주변 사람들이 자꾸 걱정한다고 한마디씩 하니까 오히려 더 정신이 없어요!",
+    "act": "blame",
+    "fallback": false
+   }
+  ]
+ }
+]

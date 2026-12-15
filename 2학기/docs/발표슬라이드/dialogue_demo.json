@@ -1,0 +1,125 @@
+{
+ "title": "실제 실행 (로컬 EXAONE 3.5 7.8B · 저항 높은 내담자 · 발췌)",
+ "turns": [
+  {
+   "speaker": "client",
+   "text": "그냥… 요즘 좀 그래요.",
+   "tag": "",
+   "good": true,
+   "mode": null
+  },
+  {
+   "speaker": "counselor",
+   "text": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+   "tag": "열린 질문",
+   "good": true,
+   "gauge": 45
+  },
+  {
+   "speaker": "client",
+   "text": "하루 종일 방에만 있어요... 뭔가를 시작하기도 힘들어져요.",
+   "tag": "",
+   "good": true,
+   "mode": "hesitant"
+  },
+  {
+   "speaker": "counselor",
+   "text": "그러니까 시작 일이 생각보다 크게 다가오셨던 거네요.",
+   "tag": "깊은 반영",
+   "good": true,
+   "gauge": 45
+  },
+  {
+   "speaker": "client",
+   "text": "몸이 너무 무거워서 움직이기가 힘들어요...",
+   "tag": "",
+   "good": true,
+   "mode": "hesitant"
+  },
+  {
+   "speaker": "counselor",
+   "text": "그 이야기를 하시면서도 스스로를 많이 탓하고 계신 것 같아요.",
+   "tag": "깊은 반영 · 마음 45→53",
+   "good": true,
+   "gauge": 53
+  },
+  {
+   "speaker": "gap",
+   "text": "⋯ (4턴 생략)"
+  },
+  {
+   "speaker": "client",
+   "text": "침대에서 나오려고 해도 몸이 움직이지 않네요... 취업 생각만 하면 마음이 무거워요.",
+   "tag": "",
+   "good": true,
+   "mode": "engaged"
+  },
+  {
+   "speaker": "counselor",
+   "text": "취업 이야기를 하시면서도 스스로를 많이 탓하고 계신 것 같아요.",
+   "tag": "깊은 반영 · 마음 53→70",
+   "good": true,
+   "gauge": 70
+  },
+  {
+   "speaker": "client",
+   "text": "사실... 면접까지 갔는데도 또 떨어졌네요.",
+   "tag": "1층을 털어놓음",
+   "good": true,
+   "mode": "reveal"
+  },
+  {
+   "speaker": "gap",
+   "text": "⋯ (1턴 생략)"
+  },
+  {
+   "speaker": "client",
+   "text": "집에 있으니 부모님도 걱정하시는 것 같아요...",
+   "tag": "",
+   "good": true,
+   "mode": "open"
+  },
+  {
+   "speaker": "counselor",
+   "text": "부모 때문에 많이 지치셨겠어요.",
+   "tag": "깊은 반영",
+   "good": true,
+   "gauge": 70
+  },
+  {
+   "speaker": "client",
+   "text": "부모님 말씀 듣다 보면... 숨이 차서 방 밖으로 나가기 힘들어요.",
+   "tag": "2층을 털어놓음",
+   "good": true,
+   "mode": "reveal"
+  }
+ ],
+ "compare": [
+  {
+   "script": "follow",
+   "final": 70,
+   "layers": [
+    1,
+    2
+   ],
+   "sec": 181,
+   "turns": 12
+  },
+  {
+   "script": "repeat",
+   "final": 19,
+   "layers": [
+    1
+   ],
+   "sec": 186,
+   "turns": 12
+  },
+  {
+   "script": "advice",
+   "final": 0,
+   "layers": [],
+   "sec": 137,
+   "turns": 12
+  }
+ ]
+}

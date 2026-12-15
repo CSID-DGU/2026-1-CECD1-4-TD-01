@@ -1,0 +1,4 @@
+뽑은 문장 200 Counter({'CQ': 25, 'OQ': 25, 'SR': 25, 'CR': 25, 'OTHER': 20, 'GI': 20, 'AF': 15, 'PWOP': 12, 'SUM': 8, 'SEEK': 8, 'EMPH': 6, 'CON': 6, 'PWP': 5})
+후보 수 {'OTHER': 48752, 'GI': 392, 'CQ': 10213, 'SR': 2526, 'CR': 1002, 'OQ': 5550, 'CON': 753, 'AF': 182, 'PWOP': 615, 'EMPH': 7, 'SEEK': 10, 'SUM': 16, 'PWP': 7}
+저장: B:\종설\data\gold_private
+exit 0

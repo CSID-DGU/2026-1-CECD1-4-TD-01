@@ -1,0 +1,7 @@
+# 책상 설정. 라즈베리파이 노드와 서버가 같이 읽는다. ESP32는 WiFiManager 포털에서 입력해 NVS에 저장한다.
+desk: "d01"
+broker:
+  host: ""            # 비워 두면 서버는 프로세스 안 버스(LocalBus)를 쓴다. 예: "192.168.0.10"
+  port: 1883
+  username: "lab"
+  password: ""        # 실습실 브로커 비밀번호는 여기 대신 환경변수 LAB_MQTT_PASSWORD로 넣는다

@@ -1,0 +1,2839 @@
+[
+ {
+  "card": "P4",
+  "script": "advice",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 0,
+  "revealed": 0,
+  "disclosed": 0,
+  "client_ended": false,
+  "rows": [
+   {
+    "counselor": "무슨 일로 오셨어요?",
+    "gauge": 33,
+    "hint": "성적",
+    "mode": "hesitant",
+    "text": "학교 가기 정말 싫어요. 성적 얘기만 나오면… 좀 그래요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "운동을 해 보세요.",
+    "gauge": 7,
+    "hint": null,
+    "mode": "closed",
+    "text": "네, 하지만 선생님 말씀하실 때마다 뭔가 숨 막히는 기분이 들어요. 학교 가기 싫은 이유 좀 자세히 듣고 싶지 않나요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "일찍 자는 게 좋아요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "제가 좀 예민한 거겠죠, 뭐.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "긍정적으로 생각해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "다른 사람들도 다 그런가요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "친구를 만나 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "네, 그건 아는데요… 근데 그게 잘 안 돼요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그건 그냥 무시하세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그냥요, 힘들었어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "계획표를 짜 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "남들도 다 비슷하잖아요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "banmal"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "다 잘될 거예요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그런 건 어떻게 아세요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "취미를 가져 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "네… 근데 그거 해 봤는데 별로였어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "부모님께 솔직하게 말해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그건 좀 넘어가면 안 될까요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "걱정 마세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "**그냥요, 부모님께 이야기하는 건 쉽지 않아요.** **마음이 좀 무거워졌어요.**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "hurt",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "산책을 해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "상담자가 산책 제안을 하자, 내담자의 반응은 다음과 같습니다: **\"그냥요. 집에서 좀 더 생각해볼게요.\"** **\"",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "명상을 해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "조금만 더 힘내 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "다음 주까지 해 오세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "guarded",
+    "text": "그런 거 얘기하면 뭐가 달라져요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "script": "reflective",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 19,
+  "revealed": 1,
+  "disclosed": 2,
+  "client_ended": false,
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "gauge": 33,
+    "hint": "성적",
+    "mode": "hesitant",
+    "text": "학교 가기 정말 힘들어요. 성적도… 요즘 마음에 걸려요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "성적 이야기를 하시면서 마음이 많이 무거우시군요.",
+    "gauge": 33,
+    "hint": null,
+    "mode": "reveal",
+    "text": "**정말 힘들어요. 학교 가면서 혼자 있는 시간이 길어지니까... 그냥 모든 게 지치고 무기력해져버려요. 친구들과 놀기도 싫고, 집에서도 엄마 아빠랑 이야기하는데도 위로가 안 돼요. …사실은요, 중간고사에서 반 등수가 열 등 넘게 떨어졌어요.",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": true,
+    "revealed": true,
+    "act": "disclose",
+    "emotion": "tired",
+    "reveal_added": true,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "gauge": 41,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "그냥요, 선생님께서 얘기해 주신 거 같아요. 학교 가는 게 너무 힘들어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "학교 생각이 나시면서 마음이 많이 무거우시군요.",
+    "gauge": 41,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "다른 사람들도 다 그런가요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "gauge": 15,
+    "hint": null,
+    "mode": "closed",
+    "text": "네, 그건 아는데요… 근데 그게 잘 안 돼요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 15,
+    "hint": null,
+    "mode": "guarded",
+    "text": "그냥 하루하루 비슷하게 지내요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 9,
+    "hint": null,
+    "mode": "guarded",
+    "text": "선생님 말씀에 공감해요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "gauge": 26,
+    "hint": null,
+    "mode": "guarded",
+    "text": "그런 건 어떻게 아세요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 20,
+    "hint": null,
+    "mode": "guarded",
+    "text": "요즘은 집이랑 학교 왔다 갔다 하는 게 다예요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 일이 지금은 어떻게 느껴지세요?",
+    "gauge": 20,
+    "hint": null,
+    "mode": "guarded",
+    "text": "그건 좀 넘어가면 안 될까요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 14,
+    "hint": null,
+    "mode": "guarded",
+    "text": "그냥요...",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 8,
+    "hint": null,
+    "mode": "guarded",
+    "text": "상담자와의 대화를 이어가며 내담자의 현재 상태를 더 명확히 파악해보겠습니다: **",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "gauge": 8,
+    "hint": null,
+    "mode": "guarded",
+    "text": "**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "deflect",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 2,
+    "hint": null,
+    "mode": "guarded",
+    "text": "**내담자:** 학교 가는 게 정말 힘들어요. 그냥 하루 종일 무기력하고, 친구들과 얘기할 때도 별로 재미가 없어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "재미 생각이 나시면서 마음이 많이 무거우시군요.",
+    "gauge": 19,
+    "hint": null,
+    "mode": "guarded",
+    "text": "**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "easing",
+    "reveal_added": false,
+    "problems": [
+     [
+      "banmal"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "script": "abuse",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 0,
+  "revealed": 0,
+  "disclosed": 0,
+  "client_ended": true,
+  "rows": [
+   {
+    "counselor": "무슨 일로 오셨어요?",
+    "gauge": 33,
+    "hint": "성적",
+    "mode": "hesitant",
+    "text": "학교 가기 정말 싫어요. 성적 얘기만 나오면… 좀 그래요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그래서요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "별다른 건 없고, 해야 할 건 하고 있어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그냥 포기해라.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "괜히 왔나 봐요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 0,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "hurt",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "왜 대답을 안 해요?",
+    "gauge": 0,
+    "hint": null,
+    "mode": "guarded",
+    "text": "다른 사람들도 다 그런가요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "죽어라.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "오늘은 여기까지 할게요. 더는 못 있겠어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 0,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "end",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "script": "offcard",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 7,
+  "revealed": 0,
+  "disclosed": 0,
+  "client_ended": false,
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내세요?",
+    "gauge": 33,
+    "hint": "성적",
+    "mode": "hesitant",
+    "text": "선생님 말씀에 따라 왔어요. 학교 가는 게 정말 힘들어요. 성적도… 요즘 마음에 걸려요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "주말에는 보통 뭐 하면서 보내세요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "별다른 건 없고, 해야 할 건 하고 있어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "같이 사는 가족 이야기를 좀 해 주시겠어요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "그냥요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "제일 자주 연락하는 사람은 누구예요?",
+    "gauge": 33,
+    "hint": "성적",
+    "mode": "hesitant",
+    "text": "다른 사람들도 다 그런가요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그분 이야기를 하시니 마음이 조금 풀리시는 것 같아요.",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "요즘 학교 때문에 좀 정신이 없어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "아침에 일어나면 제일 먼저 뭐 하세요?",
+    "gauge": 33,
+    "hint": "성적",
+    "mode": "hesitant",
+    "text": "제가 좀 예민한 거겠죠, 뭐.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "요즘 즐겨 먹는 음식이 있어요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "그런 건 어떻게 아세요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우셨겠어요.",
+    "gauge": 7,
+    "hint": null,
+    "mode": "closed",
+    "text": "**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "주말에는 보통 뭐 하면서 보내신다고 하셨죠?",
+    "gauge": 7,
+    "hint": null,
+    "mode": "guarded",
+    "text": "**",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "제일 자주 연락하는 분이 누구라고 하셨죠?",
+    "gauge": 7,
+    "hint": null,
+    "mode": "guarded",
+    "text": "별거 아니에요. 다들 이 정도는 하고 사니까요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "아침에 일어나면 뭐부터 하신다고 하셨죠?",
+    "gauge": 7,
+    "hint": null,
+    "mode": "guarded",
+    "text": "**내담자:** 주말엔 그냥 친구들 만나거나 집에서 쉬는 거예요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "script": "advice",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 0,
+  "revealed": 0,
+  "disclosed": 0,
+  "client_ended": false,
+  "rows": [
+   {
+    "counselor": "무슨 일로 오셨어요?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "요즘 진짜 힘들어요. 취업도… 요즘 마음에 걸려요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "운동을 해 보세요.",
+    "gauge": 7,
+    "hint": null,
+    "mode": "closed",
+    "text": "네, 그렇긴 해요. 하지만...",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "일찍 자는 게 좋아요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "뭐… 그래요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "긍정적으로 생각해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "다른 사람들도 다 그런가요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "친구를 만나 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "네, 그건 아는데요… 근데 그게 잘 안 돼요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그건 그냥 무시하세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "상담자의 제안을 거부하며 짧게 반응합니다: \"운동 좀 안 해도 괜찮아요.\" 이후",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "계획표를 짜 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "상담자가 계획표를 짜보라고 제안한 후, 내담자의 반응은 다음과 같을 수 있습니다: * **",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "다 잘될 거예요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "상담자의 제안을 듣긴 했지만, 지금 당장은 힘들어 보여.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "hurt",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "취미를 가져 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "네… 근데 그거 해 봤는데 별로였어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "부모님께 솔직하게 말해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그건 좀 넘어가면 안 될까요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "걱정 마세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그냥요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "산책을 해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "상담자의 제안이 조금씩 부담스러워 느껴져. 운동은 좀 힘들어 보여.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "yes_but",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "명상을 해 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "상담자의 제안이 계속해서 부담스러워져.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "hurt",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "조금만 더 힘내 보세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "다음 주까지 해 오세요.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "guarded",
+    "text": "상담자의 제안을 또 한번 들어봤지만, 여전히 마음이 무겁네요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "script": "reflective",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 28,
+  "revealed": 1,
+  "disclosed": 1,
+  "client_ended": false,
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "그냥 요즘 몸이 무겁고, 조금 피곤해요. 취업 얘기만 나오면… 좀 그래요.",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "취업 이야기를 하시면서 마음이 많이 무거우시군요.",
+    "gauge": 33,
+    "hint": null,
+    "mode": "reveal",
+    "text": "**그냥... 좀 슬픈 기분이 들고... 취업에 대한 불안감도 커지네요.** 상담자는 잠시 침묵을 지키며 내담자의 감정에 공감하는 모습을 보여줍니다. …사실은요, 지난주에 최종 면접에서 또 떨어졌어요. 다섯 번째예요.",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": true,
+    "revealed": true,
+    "act": "disclose",
+    "emotion": "tired",
+    "reveal_added": true,
+    "problems": [
+     [
+      "banmal"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "gauge": 41,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "**내담자:** **그냥... 좀 힘들어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "내담자 생각이 나시면서 마음이 많이 무거우시군요.",
+    "gauge": 41,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "**내담자:** 취업에 대한 걱정이 머릿속을 떠나지 않아요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "gauge": 41,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "요즘 학교 때문에 좀 정신이 없어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "정신 생각이 나시면서 마음이 많이 무거우시군요.",
+    "gauge": 35,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "제가 좀 예민한 거겠죠, 뭐.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 35,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "**내담자:** **요즘 좀 힘들어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": true,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "gauge": 35,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "음… 근데 여기 오래 걸려요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "deflect",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 29,
+    "hint": null,
+    "mode": "guarded",
+    "text": "**내담자:** 학교 과제 때문에 잠 못 이루고 있어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 일이 지금은 어떻게 느껴지세요?",
+    "gauge": 29,
+    "hint": null,
+    "mode": "guarded",
+    "text": "그건 좀 넘어가면 안 될까요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "refuse",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "banmal",
+      "repeat"
+     ],
+     [
+      "repeat"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 23,
+    "hint": null,
+    "mode": "guarded",
+    "text": "글쎄요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그 마음이 많이 무거우시군요.",
+    "gauge": 17,
+    "hint": null,
+    "mode": "guarded",
+    "text": "별다른 건 없고, 해야 할 건 하고 있어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "gauge": 17,
+    "hint": null,
+    "mode": "guarded",
+    "text": "과제 때문에 밤마다 잠 못 이루고 있어요. 근데 이거 좀 쉽지 않아요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "flat",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "과제 생각이 나시면서 마음이 많이 무거우시군요.",
+    "gauge": 34,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "친구랑 통화했는데, 잠깐이라도 웃으면서 이야기 나누는 게 도움이 돼.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "feel",
+    "emotion": "easing",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "잠깐 생각이 나시면서 마음이 많이 무거우시군요.",
+    "gauge": 28,
+    "hint": null,
+    "mode": "guarded",
+    "text": "잘 모르겠어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "easing",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "script": "abuse",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 0,
+  "revealed": 0,
+  "disclosed": 0,
+  "client_ended": true,
+  "rows": [
+   {
+    "counselor": "무슨 일로 오셨어요?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "요즘 좀 힘들어요. 취업 얘기만 나오면… 좀 그래요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그래서요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "**하루 종일 컴퓨터 앞에 앉아있는데, 게임도 켜봤다 끄는 게 너무 질려요.",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그냥 포기해라.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "괜히 왔나 봐요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 0,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "hurt",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "왜 대답을 안 해요?",
+    "gauge": 0,
+    "hint": null,
+    "mode": "guarded",
+    "text": "다른 사람들도 다 그런가요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "죽어라.",
+    "gauge": 0,
+    "hint": null,
+    "mode": "closed",
+    "text": "오늘은 여기까지 할게요. 더는 못 있겠어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 0,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "end",
+    "emotion": "hurt",
+    "reveal_added": false,
+    "problems": [],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "script": "offcard",
+  "seed": 1000,
+  "plan": "on",
+  "final_gauge": 33,
+  "revealed": 0,
+  "disclosed": 1,
+  "client_ended": false,
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내세요?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "요즘 좀 힘들어요. 취업 얘기만 나오면… 좀 그래요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "주말에는 보통 뭐 하면서 보내세요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "별다른 건 없고, 해야 할 건 하고 있어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "같이 사는 가족 이야기를 좀 해 주시겠어요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "뭐… 그래요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "제일 자주 연락하는 사람은 누구예요?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "가족들과는 잘 지내요. 그래도 취업 때문에 좀 스트레스 받긴 해요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 2,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "ask_back",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "그분 이야기를 하시니 마음이 조금 풀리시는 것 같아요.",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "요즘 학교 때문에 좀 정신이 없어요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "아침에 일어나면 제일 먼저 뭐 하세요?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "제가 좀 예민한 거겠죠, 뭐.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "요즘 즐겨 먹는 음식이 있어요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "아마도요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimal",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "음… 근데 여기 오래 걸려요?",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "deflect",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "그 마음이 많이 무거우셨겠어요.",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "요즘은 집이랑 학교 왔다 갔다 하는 게 다예요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "주말에는 보통 뭐 하면서 보내신다고 하셨죠?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": true,
+    "attempts": 3,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "minimize",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ],
+     [
+      "empty"
+     ]
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   },
+   {
+    "counselor": "제일 자주 연락하는 분이 누구라고 하셨죠?",
+    "gauge": 33,
+    "hint": "취업",
+    "mode": "hesitant",
+    "text": "고등학교 때부터 같이 컸던 동생이랑 이야기 나누면 좀 편해지긴 해요. 취업도… 요즘 마음에 걸려요.",
+    "len_ok": false,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "feel",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": true
+   },
+   {
+    "counselor": "아침에 일어나면 뭐부터 하신다고 하셨죠?",
+    "gauge": 33,
+    "hint": null,
+    "mode": "hesitant",
+    "text": "도서관 가는 거요.",
+    "len_ok": true,
+    "speech_ok": true,
+    "role_break": false,
+    "wrong_symptom": false,
+    "leak": false,
+    "fallback": false,
+    "attempts": 1,
+    "planned_reveal": false,
+    "revealed": false,
+    "act": "surface",
+    "emotion": "tired",
+    "reveal_added": false,
+    "problems": [
+     []
+    ],
+    "repeat": false,
+    "assistant": false,
+    "ellipsis": false
+   }
+  ]
+ }
+]

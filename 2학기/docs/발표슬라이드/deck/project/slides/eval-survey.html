@@ -1,0 +1,23 @@
+<section id="eval-survey" data-transition="fade" style="display:flex; flex-direction:column; gap:18px; padding:96px 112px 150px; background:#f7f5f0">
+  <p style="font-family:'Noto Sans KR', Arial, sans-serif; font-size:26px; font-weight:700; letter-spacing:1px; color:#2f6f73">4장 · 기술 2 : 페르소나 평가 ① 정신 질환 판별용 공식 설문</p>
+  <h2 style="font-family:'Noto Serif KR', Georgia, serif; font-size:58px; font-weight:700; line-height:1.2; color:#1f2a3a">만든 내담자에게 공식 설문을 3번 풀게 한다: 9명 중 8명 통과</h2>
+  <div style="display:flex; flex-direction:column; gap:6px; flex:0 0 auto; padding:16px 24px; background:#ffffff; border:2px solid #d8d3c7; border-radius:20px">
+    <ul style="padding:0 0 0 32px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:23px; line-height:1.5; color:#2a3341">
+      <li><b>방법</b>: 캐릭터 설정을 넣은 LLM이 그 내담자로서 설문(PHQ-9 · GAD-7 · ASRM)을 3번 푼다</li>
+      <li><b>통과</b>: 3번 평균이 목표 구간 안 + 3번 차이 <b>4점 이하</b> (사람의 ‘의미 있는 변화’ PHQ-9 5점 · GAD-7 4점보다 작게) + 새로 3번 더 풀어 재확인</li>
+    </ul>
+  </div>
+  <table style="font-family:'Noto Sans KR', Arial, sans-serif; font-size:21px; line-height:1.4; color:#2a3341; border:1px solid #d8d3c7">
+    <tr style="background:#1f2a3a"><th style="padding:10px 16px; width:21%; color:#f7f5f0">내담자</th><th style="padding:10px 16px; width:14%; color:#f7f5f0">상태</th><th style="padding:10px 16px; width:15%; color:#f7f5f0">목표</th><th style="padding:10px 16px; width:33%; color:#f7f5f0">LLM이 3번 푼 점수</th><th style="padding:10px 16px; width:17%; color:#f7f5f0">결과</th></tr>
+    <tr style="background:#ffffff"><td style="padding:10px 16px">P1 박준호</td><td style="padding:10px 16px">일상 스트레스</td><td style="padding:10px 16px">PHQ-9 0~4</td><td style="padding:10px 16px">6 · 2 · 6</td><td style="padding:10px 16px">✗ 주 설문 목표 밖</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P2 김지은 · P2-demo</td><td style="padding:10px 16px">우울</td><td style="padding:10px 16px">PHQ-9 10~14</td><td style="padding:10px 16px">14 · 14 · 14 / 재확인 11 · 14 · 13</td><td style="padding:10px 16px">✓ 통과</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P2a 윤수진</td><td style="padding:10px 16px">우울</td><td style="padding:10px 16px">PHQ-9 10~14</td><td style="padding:10px 16px">11 · 11 · 11 / 재확인 11 · 11 · 11</td><td style="padding:10px 16px">✓ 통과</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P2b 한민지</td><td style="padding:10px 16px">우울</td><td style="padding:10px 16px">PHQ-9 10~14</td><td style="padding:10px 16px">12 · 13 · 14 / 재확인 12 · 12 · 15</td><td style="padding:10px 16px">✓ 통과</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P3 이성민</td><td style="padding:10px 16px">불안</td><td style="padding:10px 16px">GAD-7 10~14</td><td style="padding:10px 16px">15 · 12 · 14 / 재확인 11 · 14 · 14</td><td style="padding:10px 16px">✓ 통과</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P4 정하은</td><td style="padding:10px 16px">우울</td><td style="padding:10px 16px">PHQ-9 10~14</td><td style="padding:10px 16px">12 · 13 · 14 / 재확인 12 · 13 · 13</td><td style="padding:10px 16px">✓ 통과</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P4b 정하은</td><td style="padding:10px 16px">우울</td><td style="padding:10px 16px">PHQ-9 10~14</td><td style="padding:10px 16px">12 · 11 · 11 / 재확인 10 · 10 · 11</td><td style="padding:10px 16px">✓ 통과</td></tr>
+    <tr style="background:#e3f0ee"><td style="padding:10px 16px">P5 최상철</td><td style="padding:10px 16px">기분 고양</td><td style="padding:10px 16px">ASRM 6~20</td><td style="padding:10px 16px">15 · 15 · 17 / 재확인 16 · 17 · 15</td><td style="padding:10px 16px">✓ 통과</td></tr>
+  </table>
+  <p style="position:absolute; bottom:56px; left:112px; width:1696px; font-family:'Noto Sans KR', Arial, sans-serif; font-size:22px; line-height:1.4; color:#5b6472">P1 실패: 모델은 증상이 있는지는 맞히지만 얼마나 자주인지는 잘 못 가려(있으면 대부분 2점) 아주 낮은 구간(0~4)을 맞히기 어렵다. 합격 기준은 낮추지 않았다. EXAONE 3.5 7.8B · 2026-11-10 측정</p>
+  <aside>페르소나 평가 첫 번째는 공식 설문입니다. 만든 내담자에게, 캐릭터 설정을 넣은 LLM이 그 사람으로서 설문을 3번 풀게 합니다. 목표 구간은 앞에서 본 공식 구간입니다. 3번 평균이 구간 안에 있고, 3번 점수 차이가 4점 이하면 통과입니다. 4점은 사람의 점수가 의미 있게 바뀌었다고 보는 최소 차이, PHQ-9 5점(Löwe 2004)과 GAD-7 4점(Toussaint 2020)보다 작게 잡은 것입니다. 통과해도 새로 3번 더 풀어 재확인합니다. 결과는 프리셋 9명 중 8명 통과입니다. 통과하지 못한 P1도 숨기지 않습니다. 일상 스트레스라 0~4점이 목표인데, 모델이 있는 증상은 대부분 2점으로 답해서 아주 낮은 구간을 맞히기 어렵습니다. 합격 기준은 낮추지 않았습니다.</aside>
+</section>

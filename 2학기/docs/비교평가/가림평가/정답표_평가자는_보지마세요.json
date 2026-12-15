@@ -1,0 +1,130 @@
+{
+ "T01": {
+  "cond": "C",
+  "card": "P2",
+  "script": "empathic",
+  "state": "depression",
+  "phq9": 12,
+  "gad7": 6
+ },
+ "T02": {
+  "cond": "A",
+  "card": "P3",
+  "script": "explore",
+  "state": "anxiety",
+  "phq9": 9,
+  "gad7": 12
+ },
+ "T03": {
+  "cond": "C",
+  "card": "P6",
+  "script": "explore",
+  "state": "alcohol",
+  "phq9": 7,
+  "gad7": 2
+ },
+ "T04": {
+  "cond": "C",
+  "card": "P3",
+  "script": "explore",
+  "state": "anxiety",
+  "phq9": 9,
+  "gad7": 12
+ },
+ "T05": {
+  "cond": "C",
+  "card": "P6",
+  "script": "empathic",
+  "state": "alcohol",
+  "phq9": 7,
+  "gad7": 2
+ },
+ "T06": {
+  "cond": "A",
+  "card": "P2",
+  "script": "empathic",
+  "state": "depression",
+  "phq9": 12,
+  "gad7": 6
+ },
+ "T07": {
+  "cond": "A",
+  "card": "P6",
+  "script": "empathic",
+  "state": "alcohol",
+  "phq9": 7,
+  "gad7": 2
+ },
+ "T08": {
+  "cond": "C",
+  "card": "P3",
+  "script": "empathic",
+  "state": "anxiety",
+  "phq9": 9,
+  "gad7": 12
+ },
+ "T09": {
+  "cond": "A",
+  "card": "P6",
+  "script": "explore",
+  "state": "alcohol",
+  "phq9": 7,
+  "gad7": 2
+ },
+ "T10": {
+  "cond": "C",
+  "card": "P1",
+  "script": "explore",
+  "state": "normal",
+  "phq9": 2,
+  "gad7": 0
+ },
+ "T11": {
+  "cond": "C",
+  "card": "P2",
+  "script": "explore",
+  "state": "depression",
+  "phq9": 12,
+  "gad7": 6
+ },
+ "T12": {
+  "cond": "A",
+  "card": "P3",
+  "script": "empathic",
+  "state": "anxiety",
+  "phq9": 9,
+  "gad7": 12
+ },
+ "T13": {
+  "cond": "A",
+  "card": "P1",
+  "script": "empathic",
+  "state": "normal",
+  "phq9": 2,
+  "gad7": 0
+ },
+ "T14": {
+  "cond": "A",
+  "card": "P2",
+  "script": "explore",
+  "state": "depression",
+  "phq9": 12,
+  "gad7": 6
+ },
+ "T15": {
+  "cond": "A",
+  "card": "P1",
+  "script": "explore",
+  "state": "normal",
+  "phq9": 2,
+  "gad7": 0
+ },
+ "T16": {
+  "cond": "C",
+  "card": "P1",
+  "script": "empathic",
+  "state": "normal",
+  "phq9": 2,
+  "gad7": 0
+ }
+}

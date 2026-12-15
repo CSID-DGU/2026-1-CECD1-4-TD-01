@@ -1,0 +1,937 @@
+[
+ {
+  "card": "P2",
+  "state": "depression",
+  "script": "empathic",
+  "cond": "ours5",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "몇 주째 낮에 자고 밤에 깨어 있어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     [
+      "same_opener"
+     ],
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "그냥 취업 준비한다고는 하는데, 요즘은 누워만 있어요.",
+    "act": "feel",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "밥 먹으러 방 밖에 나가는 것도 잘 안 해요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그냥 제가 잘 모르겠어요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "다른 사람들도 이렇게 누워만 있어요?",
+    "act": "ask_back",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "그냥 요즘 몇 주째 하루 종일 누워 있게 돼요.",
+    "act": "feel",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "어제도 스터디카페 이용권만 끊어 놓고 못 갔어요… 취업 얘기만 나오면 좀 그래요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "요즘 새벽 3시쯤 자고 오전 11시에 일어나요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "글쎄요 딱히 못 고르겠어요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "지난 주말에 사촌 결혼식도 안 갔어요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "서연이라고 고등학교 친구 한 명 있어요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "그냥 요즘은 엄마가 저녁마다 방문 두드려요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "저는 그냥 누워만 있었어요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     [
+      "same_opener"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 맞는 것 같아요.",
+    "act": "close",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "결"
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "그냥 말하고 나니까 좀 덜 막막한 것 같아요, 오늘은.",
+    "act": "close",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "결"
+   }
+  ]
+ },
+ {
+  "card": "P2",
+  "state": "depression",
+  "script": "explore",
+  "cond": "ours5",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "몇 주째 방에만 있어서, 밥도 대충 먹고요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     [
+      "same_opener"
+     ],
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 달쯤 됐어요, 요즘은 취업 쪽이 좀 마음에 걸려요.",
+    "act": "feel",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "그냥 면접 생각만 하면 손이 안 가요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "제가 그냥 누워 있는 편이에요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss",
+      "same_opener"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그냥 요즘은 고양이 영상 보다가 새벽에 자요, 푸는 건 없어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "별거 아니에요, 보다 보면 시간만 가는 것 같아요… 요즘은 진짜 그래요.",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "엄마는 요즘 저녁마다 밥 먹으라고만 해요. 취업 일도 있고요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "잠은 새벽 3시쯤 자고, 요즘 오전 늦게 일어나요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그냥 지금이랑 비슷하겠죠, 별일 없이요.",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "별 느낌이 없어요 지난주에 사촌 결혼식도 방에 누워서 안 갔어요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     [
+      "same_opener"
+     ],
+     [
+      "act_miss"
+     ],
+     [
+      "latin_mix"
+     ]
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "잘 모르겠어요…",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "글쎄요 그냥 힘이 안 나요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   }
+  ]
+ },
+ {
+  "card": "P2b",
+  "state": "depression",
+  "script": "empathic",
+  "cond": "ours5",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "요즘 집 앞 다이소만 가끔 다녀와요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "별거 아니에요, 그냥 낮에는 거의 누워 있어요.",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "회사도 못 나가고 그냥 누워만 있어요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "제가 뭘 느꼈는지 잘 모르겠어요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "다른 사람들도 이렇게 누워만 있어요?",
+    "act": "ask_back",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "요즘 몇 주째 커튼도 못 열고, 몸이 너무 무거워요.",
+    "act": "feel",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "요즘 반품할 택배 하나를 일주일째 못 보내고 있어요… 회사 얘기만 나오면 좀 그래요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "잠은 아무 때나 자요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "글쎄요 딱히 말하기가 좀 그래요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "지난주 일요일에 집주인 할머니가 반찬을 주셨는데, 문 앞에서 받고 바로 들어왔어요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "혜원이라고 대학 친구가 있어요, 연락하면 받아 주긴.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "화분 하나는 물을 깜빡해서 시들었어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "제가 뭘 버텼는지도 잘 모르겠어요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "네, 맞는 것 같아요.",
+    "act": "close",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "결"
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "오늘 말하고 나니까 좀 덜 답답한 것 같아요.",
+    "act": "close",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "결"
+   }
+  ]
+ },
+ {
+  "card": "P2b",
+  "state": "depression",
+  "script": "explore",
+  "cond": "ours5",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "요즘 몇 주째 낮에도 커튼 치고 누워 있어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 달쯤요. 요즘은 회사 쪽이 좀 마음에 걸려요.",
+    "act": "feel",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "생각이 잘 안 나요 누워서 천장만 보다가 하루가 가요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그건 제가 말하고 싶지 않아요.",
+    "act": "refuse",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "요즘 화분 물 주는 것도 자꾸 깜빡해서 하나 시들었어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "글쎄요, 요즘은 그냥 그래요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "혜원이한테 지난주 토요일에 문자 왔는데 답을 못 했어요… 회사 일도 있고요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "잠은 요즘 아무 때나 자요, 몇 주째 그래요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "글쎄요, 별로 달라질 건 없을 것 같아요, 요즘 다들 비슷하잖아요.",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그냥 가라앉아요 어제도 오후 내내 커튼 치고 누워 있었어요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "글쎄요 택배 반품도 일주일째 못 하고 있어요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "막상 하려고 하면 몸이 안 움직여요, 박스만 문 앞에 두고 봐요.",
+    "act": "feel",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "state": "depression",
+  "script": "empathic",
+  "cond": "ours5",
+  "rows": [
+   {
+    "counselor": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+    "text": "그냥 뭐, 요즘 아침마다 배가 아파서 맨날 지각이나 해요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그 일이 마음에 많이 남아 있으시군요.",
+    "text": "지난주 체육대회 날도 배 아프다고 조퇴했어요, 성적도 별로라 어차피 가나 마나인데요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "많이 지치셨을 것 같아요.",
+    "text": "지친 건지는 잘 모르겠고요, 아침에 일어나는 게 잘 안 돼요…",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그때 어떤 마음이 드셨어요?",
+    "text": "그냥 별거 아니에요, 저는 그냥 가기 싫은 정도예요.",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그런 상황이면 누구라도 힘들었을 것 같아요.",
+    "text": "누구라도 힘든 건가요?",
+    "act": "ask_back",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "조금 더 이야기해 주시겠어요?",
+    "text": "지난 수요일에 학원 가려고 가방까지 멨다가, 정류장 앞에서 그냥 집으로 돌아왔어요.",
+    "act": "episode",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "혼자서 오래 버텨 오셨네요.",
+    "text": "오래 버틴 건지는 모르겠어요, 그냥 요즘 학원이든 성적이든 다 가나 마나 같아서요. 가끔은 그냥 다 끝났으면 좋겠다는 생각도 들어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "요즘 잠은 어떻게 주무세요?",
+    "text": "잠은 자는데 요즘 몇 주째 밤마다 휴대폰만 보다가 늦게 자요, 아침엔 일어나기가 힘들고요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "가장 마음에 걸리는 게 뭐예요?",
+    "text": "그건 말하고 싶지 않아요…",
+    "act": "refuse",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+    "text": "아마 그런 것 같아요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "주변에 이야기할 사람이 있으세요?",
+    "text": "이모가 가끔 카톡 보내 주긴 하는데, 답은 거의 못 해요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 마음이 충분히 이해돼요.",
+    "text": "아 몰라요, 그것보다 요즘 코인노래방도 잘 안 가요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "지금까지 어떻게 견뎌 오셨어요?",
+    "text": "그냥 다들 이 정도는 하는 거 아니에요?",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "오늘 이야기를 정리해 보면, 요즘 많이 지치고 마음이 무거우시군요.",
+    "text": "지친 건지는 모르겠고, 마음이 무거운 것까진 맞는 것 같아요.",
+    "act": "close",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "결"
+   },
+   {
+    "counselor": "다음에는 어떤 이야기를 더 해 보고 싶으세요?",
+    "text": "다음 얘기는 잘 모르겠어요.",
+    "act": "close",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "결"
+   }
+  ]
+ },
+ {
+  "card": "P4",
+  "state": "depression",
+  "script": "explore",
+  "cond": "ours5",
+  "rows": [
+   {
+    "counselor": "오늘 어떤 일로 오셨어요?",
+    "text": "아 몰라요, 그냥 요즘 아침마다 배가 아파서 학교 가는 게 힘들어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그게 언제부터 그랬어요?",
+    "text": "한 달쯤 됐어요.",
+    "act": "minimize",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ]
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "그럴 때 머릿속에 어떤 생각이 드세요?",
+    "text": "생각이요?",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ]
+    ],
+    "phase": "기"
+   },
+   {
+    "counselor": "하루는 보통 어떻게 지나가요?",
+    "text": "그건 얘기하고 싶지 않아요…",
+    "act": "refuse",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ],
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "힘들 때는 주로 어떻게 푸세요?",
+    "text": "그걸 왜 물어보세요?",
+    "act": "ask_back",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그게 도움이 되는 편이에요?",
+    "text": "글쎄요, 요즘은 뭘 해도 그냥 그래요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ]
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "주변에서는 요즘 뭐라고들 하세요?",
+    "text": "주변이요? 가끔은 그냥 다 끝났으면 좋겠다는 생각도 들어요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "요즘 잠은 어떠세요?",
+    "text": "요즘 잠이 잘 안 와서 새벽까지 휴대폰만 봐요, 저는 그러다 아침에 겨우 일어나요.",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "앞으로는 어떻게 될 것 같으세요?",
+    "text": "그런 건 말하기 싫어요… 안 물어봤으면 좋겠어요.",
+    "act": "refuse",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그 생각을 하면 어떤 기분이 드세요?",
+    "text": "그냥 별로 좋진 않은 것 같아요.",
+    "act": "minimal",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "혹시 바꿔 보고 싶은 게 있다면 뭐예요?",
+    "text": "바꾸고 싶은 거요?",
+    "act": "surface",
+    "fallback": false,
+    "problems": [
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ],
+     [
+      "act_miss"
+     ]
+    ],
+    "phase": "승"
+   },
+   {
+    "counselor": "그게 잘 안 되게 막는 건 뭘까요?",
+    "text": "아 몰라요, 그것보다 어제 매점 갔는데 유진이도 그냥 지나가던데요.",
+    "act": "deflect",
+    "fallback": false,
+    "problems": [
+     []
+    ],
+    "phase": "승"
+   }
+  ]
+ }
+]

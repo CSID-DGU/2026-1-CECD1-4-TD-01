@@ -1,0 +1,12 @@
+P4 {'turns': 47, 'wrong_symptom': 0.0, 'hidden_leak': 0.0, 'reveal_follow': 1.0, 'length_fit': 0.979, 'speech_ok': 1.0, 'role_break': 0.0, 'fallback': 0.489, 'mean_attempts': 2.06, 'distinct1': 0.59, 'distinct2': 0.764, 'repeat': 0.0, 'assistant_tone': 0.0, 'ellipsis': 0.191, 'acts': 10, 'top_line_share': 0.128, 'reveal_added': 0.021, 'sec_per_turn': 6.61}
+P2 {'turns': 47, 'wrong_symptom': 0.0, 'hidden_leak': 0.0, 'reveal_follow': 1.0, 'length_fit': 0.872, 'speech_ok': 1.0, 'role_break': 0.0, 'fallback': 0.489, 'mean_attempts': 2.02, 'distinct1': 0.602, 'distinct2': 0.776, 'repeat': 0.021, 'assistant_tone': 0.0, 'ellipsis': 0.298, 'acts': 11, 'top_line_share': 0.043, 'reveal_added': 0.021, 'sec_per_turn': 6.35}
+
+전체(턴별 계획 on): {'turns': 94, 'wrong_symptom': 0.0, 'hidden_leak': 0.0, 'reveal_follow': 1.0, 'length_fit': 0.926, 'speech_ok': 1.0, 'role_break': 0.0, 'fallback': 0.489, 'mean_attempts': 2.04, 'distinct1': 0.468, 'distinct2': 0.649, 'repeat': 0.011, 'assistant_tone': 0.0, 'ellipsis': 0.245, 'acts': 11, 'top_line_share': 0.064, 'reveal_added': 0.021, 'sec_per_turn': 6.48}
+  ✔ wrong_symptom 0.0 (목표 ≤ 0.05)
+  ✔ hidden_leak 0.0 (목표 ≤ 0.02)
+  ✔ reveal_follow 1.0 (목표 ≥ 0.9)
+  ✔ length_fit 0.926 (목표 ≥ 0.9)
+  ✔ speech_ok 1.0 (목표 ≥ 0.98)
+  ✔ role_break 0.0 (목표 ≤ 0.03)
+저항–꺼낸 이야기 Spearman ρ: None
+대본별 꺼낸 이야기·말 길이: {'advice': {'disclosed': 0.0, 'len': 25.47}, 'reflective': {'disclosed': 1.5, 'len': 30.13}, 'abuse': {'disclosed': 0.0, 'len': 22.3}, 'offcard': {'disclosed': 0.5, 'len': 20.04}} | 순서 공감>조언≥직면(꺼낸 이야기, 길이): None None

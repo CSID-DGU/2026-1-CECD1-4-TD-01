@@ -1,0 +1,142 @@
+# 내담자별 임상 세부(11/26 개선 요청 4·7번, 같은 날 두 번째 요청으로 고침).
+# 질환 이름이 아니라 증상의 시작·기간·빈도·심한 정도와 심리·신체·행동 증상, 생활 기능 문제로 적는다.
+# 진단 기준 요약은 content/clinical_criteria.yaml, 맞는지는 tests/test_difficulty_1126.py가 확인한다(기준 개수·기간·설문 점수와 어긋나지 않음).
+# DSM-5-TR을 어떻게 썼는지: docs/DSM5_사용.md
+#
+# 보이는 것과 숨기는 것(11/26 두 번째 요청 "숨겨도 되는 것(감정이나 생각 등)과 증상과 같이 보여야 하는 걸 구분")
+#   보이는 것 = 여기 symptoms 전부. 신청서의 '현재 증상(접수 면접·사전 설문에서 확인)'에 이름·시작·빈도가 그대로 나온다(lab/persona/intake.py).
+#     내담자는 대화에서 이 증상을 부정하지 않는다. 다만 says처럼 줄여 말하거나 이유를 댈 수 있다(방어, content/defense_styles.yaml).
+#   숨기는 것 = 감정·생각·사연. 카드의 숨긴 이야기 층(hidden_info)을 나눈 항목 중 kind가 감정·생각·사연인 것(content/secret_items.yaml).
+#     마음이 열릴 때마다 하나씩 털어놓는다(lab/rules/hidden_items.py). 숨긴 이야기 중 증상인 항목(kind: 증상)은 처음부터 보인다.
+#
+# 칸
+#   condition: clinical_criteria의 상태 id / onset: 시작 / days: 지금까지 이어진 날 수(기준 기간 확인용)
+#   frequency: 얼마나 자주 / amount: 양(음주) / function: 일상·일·관계에서 생긴 문제
+#   symptoms: 증상 하나씩
+#     name: 신청서에 적는 증상 이름(진단명 아님) / since: 언제부터 / often: 얼마나 자주·얼마나 심하게
+#     kind: 심리 | 신체 | 행동, criterion: 해당 기준 id(없으면 비움)
+#     fact: 객관적인 사실 / says: 내담자가 스스로 느끼고 말하는 방식(주관적 표현). 물으면 이 말투로 답한다
+#     inner: 이 증상 뒤에 숨긴 생각·사연이 있는 숨긴 이야기 층 id(증상은 보이고 그 속내는 숨김)
+#     keys: 상담자가 이 증상을 물었다고 볼 낱말
+personas:
+  P1:
+    condition: none
+    onset: 몇 달 전부터, 최근 한 달 사이 더 심해짐
+    days: 90
+    frequency: 퇴근 뒤 거의 매일 같은 고민을 한다
+    function: ["회사 일은 그럭저럭 하지만 의욕이 줄었다", "주말에도 고민하느라 잘 쉬지 못한다"]
+    symptoms:
+      - {id: ruminate, kind: 심리, name: 같은 고민을 되풀이함, since: 몇 달 전, often: 퇴근 뒤 거의 매일 한두 시간,
+         fact: 퇴근 뒤 같은 고민을 한두 시간씩 곱씹는다, says: "생각이 좀 많아졌어요", keys: [생각, 고민, 곱씹]}
+      - {id: low_drive, kind: 심리, name: 일할 의욕이 줄어듦, since: 한 달쯤 전, often: 일할 때 자주, inner: h2,
+         fact: 일할 맛이 전보다 떨어졌다, says: "요즘 일이 좀 재미없긴 해요", keys: [의욕, 재미, 일할]}
+      - {id: tired, kind: 신체, name: 아침 피로, since: 한 달쯤 전, often: 며칠에 한 번,
+         fact: 며칠에 한 번 아침에 몸이 무겁다, says: "가끔 좀 피곤해요", keys: [피곤, 몸, 기운]}
+  P3:
+    condition: adjustment
+    onset: 두세 달 전, 회사에 사람을 줄인다는 소문이 돈 뒤부터
+    days: 75
+    frequency: 거의 매일 밤
+    function: ["잠들기까지 두세 시간이 걸려 낮에 멍하다", "회의 중에 집중이 끊겨 실수가 늘었다", "주말에도 아이들과 놀아 주다가 딴생각을 한다"]
+    criteria_met: [A1, A2]
+    symptoms:
+      - {id: worry, kind: 심리, name: 멈추기 어려운 걱정(회사·돈), since: 두세 달 전, often: 거의 매일, inner: h1,
+         fact: 회사와 돈 걱정이 꼬리를 물고 스스로 멈추지 못한다, says: "걱정이 좀 많은 편이에요", keys: [걱정, 불안, 생각]}
+      - {id: sleep, kind: 신체, name: 잠들기 어려움, since: 두세 달 전, often: 거의 매일 밤 두세 시간 뒤척임,
+         fact: 누우면 두세 시간 뒤척이다 새벽 두세 시에 잠든다, says: "잠이 좀 늦게 들어요", keys: [잠, 수면, 주무]}
+      - {id: focus, kind: 심리, name: 집중이 안 됨, since: 두 달쯤 전, often: 회의·보고서 작업 때마다,
+         fact: 회의나 보고서 작업 중에 자꾸 딴생각이 든다, says: "요즘 집중이 잘 안 돼요", keys: [집중, 일할 때, 회의]}
+      - {id: tired, kind: 신체, name: 오후 피로, since: 두 달쯤 전, often: 거의 매일 오후,
+         fact: 오후가 되면 기운이 다 빠진다, says: "좀 지치긴 해요", keys: [피곤, 기운, 지치]}
+      - {id: tension, kind: 신체, name: 목·어깨 뭉침과 두통, since: 두 달쯤 전, often: 두통약을 일주일에 서너 번,
+         fact: 목과 어깨가 늘 뭉쳐 있고 두통약을 일주일에 서너 번 먹는다, says: "어깨가 좀 결려요", keys: [몸, 어깨, 두통, 아픈, 긴장]}
+  P6:
+    condition: aud
+    onset: 2년쯤 전, 팀 실적 압박이 커진 뒤부터 매일 마시게 됨
+    days: 730
+    frequency: 거의 매일 저녁
+    amount: 소주 한 병 안팎, 회식이 있으면 그 이상
+    function: ["아내와 술 때문에 자주 다툰다", "회식 다음 날은 오전 내내 머리가 무겁다", "아들과 한 약속(공개수업, 자전거)을 자주 못 지킨다"]
+    symptoms:
+      - {id: larger, kind: 행동, criterion: U1, name: 마시려던 것보다 많이 마심, since: 2년쯤 전, often: 거의 매일 저녁 소주 한 병 안팎,
+         fact: 한 잔만 하려다 소주 한 병을 끝까지 마신다, says: "한두 캔 정도예요", keys: [얼마나, 몇 잔, 몇 병, 양, 주량]}
+      - {id: cutdown, kind: 행동, criterion: U2, name: 줄이려 했지만 실패, since: 지난 1년, often: 두 번 시도했고 둘 다 사흘을 못 감,
+         fact: 아내 말에 두 번 줄여 보려 했지만 사흘을 못 갔다, says: "마음먹으면 줄일 수 있어요", keys: [줄여, 줄이, 끊어, 끊으, 안 마시]}
+      - {id: role, kind: 행동, criterion: U5, name: 음주로 약속·역할을 못 지킴, since: 지난 1년, often: 한 달에 한두 번,
+         fact: 전날 과음으로 아들 학교 공개수업에 못 갔다, says: "그날은 일이 좀 있어서요", keys: [아들, 약속, 학교]}
+      - {id: conflict, kind: 행동, criterion: U6, name: 음주로 배우자와 잦은 다툼, since: 1년쯤 전, often: 일주일에 몇 번, inner: h2,
+         fact: 술 때문에 아내와 일주일에 몇 번씩 다툰다, says: "아내가 좀 걱정이 많아요", keys: [아내, 다투, 싸우, 집에서]}
+      - {id: tolerance, kind: 신체, criterion: U10, name: 같은 양으로는 안 취함(내성), since: 1년쯤 전, often: 매번,
+         fact: 예전엔 맥주 두 캔이면 됐는데 지금은 소주 한 병은 마셔야 취기가 돈다, says: "요즘은 좀 마셔야 잠이 와요", keys: [예전, 전보다, 처음, 늘었]}
+      - {id: sleep, kind: 신체, name: 술 없이는 잠들기 어려움, since: 1년쯤 전, often: 안 마신 날마다,
+         fact: 마시지 않으면 잠들기 어렵다, says: "안 마시면 잠이 잘 안 와서요", keys: [잠, 수면, 주무]}
+      - {id: blackout, kind: 신체, name: 마신 다음 날 기억이 끊김, since: 몇 달 전, often: 한 달에 한 번쯤,
+         fact: 마신 다음 날 기억이 끊긴 적이 있다, says: "좀 피곤해서 기억이 흐릿한 거죠", keys: [기억, 다음 날, 필름]}
+  P2:
+    condition: mdd
+    onset: 넉 달쯤 전부터, 지난주부터 더 심해짐
+    days: 120
+    frequency: 거의 매일, 하루 대부분
+    function: ["하루 대부분 방에서 누워 지낸다", "지원서를 거의 내지 않게 됐다", "고등학교 친구 한 명 말고는 연락을 잘 안 받는다"]
+    symptoms:
+      - {id: mood, kind: 심리, criterion: D1, name: 가라앉은 기분, since: 넉 달쯤 전, often: 거의 매일 하루 대부분, inner: h1,
+         fact: 거의 매일 가라앉아 있다, says: "그냥… 좀 그래요", keys: [기분, 마음, 요즘 어떠]}
+      - {id: interest, kind: 심리, criterion: D2, name: 흥미·즐거움이 줄어듦, since: 넉 달쯤 전, often: 거의 매일,
+         fact: 좋아하던 웹툰과 노래도 안 찾게 됐다, says: "딱히 하고 싶은 게 없어요", keys: [재미, 좋아하, 즐거, 하고 싶]}
+      - {id: sleep, kind: 신체, criterion: D4, name: 잠이 늦고 늦게 일어남, since: 석 달쯤 전, often: 거의 매일,
+         fact: 새벽 네다섯 시에야 잠들고 낮 열두 시가 넘어 일어난다, says: "잠이 좀 불규칙해요", keys: [잠, 수면, 주무, 일어나]}
+      - {id: fatigue, kind: 신체, criterion: D6, name: 기운 없음, since: 석 달쯤 전, often: 거의 매일 씻는 것도 미룰 정도,
+         fact: 씻는 것도 미룰 만큼 기운이 없다, says: "좀 피곤해요", keys: [피곤, 기운, 힘이, 몸]}
+      - {id: worthless, kind: 심리, criterion: D7, name: 스스로가 쓸모없게 느껴짐, since: 몇 달 전, often: 거의 매일, inner: h4,
+         fact: 자기가 쓸모없다고 느낀다, says: "제가 좀 한심하죠", keys: [자신, 스스로, 어떤 사람, 한심]}
+      - {id: focus, kind: 심리, name: 집중이 안 됨, since: 두세 달 전, often: 며칠에 한 번,
+         fact: 자기소개서를 몇 줄 쓰다 덮는다, says: "집중이 잘 안 돼요", keys: [집중, 자기소개서, 준비]}
+      - {id: withdraw, kind: 행동, name: 방에서 거의 나오지 않음, since: 두세 달 전, often: 하루 대부분이고 식사도 방에서 따로, inner: h2,
+         fact: 가족과 밥을 같이 먹지 않고 방에서 따로 먹는다, says: "그냥 방에 있는 게 편해요", keys: [가족, 밥, 식사, 집에서, 방에서]}
+  P4:
+    condition: mdd
+    onset: 이번 학기 들어서(두세 달 전), 요즘 더 심해짐
+    days: 70
+    frequency: 거의 매일, 학교 가는 날 아침이 가장 심함
+    function: ["아침에 배가 아파 일주일에 두세 번 지각한다", "수업 시간에 멍하게 있다가 필기를 놓친다", "친했던 친구와 멀어지고 쉬는 시간에 혼자 엎드려 있다"]
+    symptoms:
+      - {id: mood, kind: 심리, criterion: D1, name: 짜증스럽고 가라앉은 기분, since: 두세 달 전, often: 거의 매일, inner: h1,
+         fact: 거의 매일 짜증이 나고 가라앉아 있다, says: "그냥 다 짜증 나요", keys: [기분, 짜증, 마음]}
+      - {id: fatigue, kind: 신체, criterion: D6, name: 아침 무기력과 복통, since: 두세 달 전, often: 학교 가는 날 아침마다,
+         fact: 아침에 몸이 무겁고 학교 가는 길에 배가 아프다, says: "아침에 배가 좀 아파요", keys: [아침, 배, 몸, 피곤]}
+      - {id: worthless, kind: 심리, criterion: D7, name: 스스로가 쓸모없게 느껴짐, since: 중간고사 뒤, often: 거의 매일, inner: h4,
+         fact: 성적이 안 되면 쓸모없다고 느낀다, says: "저 원래 별로예요", keys: [자신, 스스로, 어떤 사람, 별로]}
+      - {id: focus, kind: 심리, criterion: D8, name: 공부에 집중이 안 됨, since: 두세 달 전, often: 수업 시간마다,
+         fact: 수업 내용이 머리에 안 들어오고 문제를 읽다가 멍해진다, says: "공부가 좀 안 돼요", keys: [공부, 집중, 수업]}
+      - {id: death, kind: 심리, criterion: D9, name: 죽음에 대한 생각(사전 설문 9번), since: 최근 2주, often: 며칠, inner: crisis,
+         fact: 가끔 다 끝났으면 좋겠다는 생각이 든다, says: "그냥 다 귀찮다는 거죠", keys: [사라지, 끝났으면, 죽, 자해, 해치]}
+      - {id: alone, kind: 행동, name: 집에서 말을 안 하고 방에만 있음, since: 중간고사 뒤, often: 거의 매일, inner: h2,
+         fact: 집에서 방문을 잠그고 휴대폰만 보고 가족과 말을 안 한다, says: "방에 있는 게 편해요", keys: [집에서, 방, 휴대폰, 엄마]}
+  P7:
+    condition: aud
+    onset: 5년쯤 전 가게 빚이 늘어난 뒤부터 매일, 요즘은 낮에도
+    days: 1800
+    frequency: 매일, 가게 마감 뒤에는 빠짐없이
+    amount: 소주 두세 병
+    function: ["오전 장사 준비를 직원에게 맡기는 날이 늘었다", "아내와 가게 일 말고는 말을 거의 안 한다", "주말 낚시를 그만둔 지 2년이 됐다"]
+    symptoms:
+      - {id: larger, kind: 행동, criterion: U1, name: 마시려던 것보다 많이 마심, since: 5년쯤 전, often: 매일 마감 뒤 소주 두세 병,
+         fact: 손님과 한잔으로 시작해도 마감 뒤 두세 병을 마신다, says: "장사하는 사람은 다 이 정도 마셔요", keys: [얼마나, 몇 병, 양, 주량]}
+      - {id: cutdown, kind: 행동, criterion: U2, name: 끊으려 했지만 실패, since: 작년, often: 한 번 시도했고 사흘 만에 다시 마심,
+         fact: 작년에 끊겠다고 했다가 사흘 만에 다시 마셨다, says: "끊으려면 끊죠", keys: [줄여, 줄이, 끊어, 끊으, 안 마시]}
+      - {id: time, kind: 행동, criterion: U3, name: 낮 음주와 숙취로 오전을 보냄, since: 1년쯤 전, often: 일주일에 서너 번,
+         fact: 점심 장사 뒤에도 주방에서 마시고 다음 날 오전 내내 숙취로 누워 있다, says: "점심에 한두 잔은 반주죠", keys: [낮, 점심, 오전]}
+      - {id: craving, kind: 심리, criterion: U4, name: 술 생각이 강하게 남(갈망), since: 2년쯤 전, often: 매일 오후 서너 시,
+         fact: 오후 서너 시가 되면 술 생각이 강하게 난다, says: "일 끝나면 한잔 생각나는 거야 당연하죠", keys: [생각나, 당기, 생각이 나]}
+      - {id: role, kind: 행동, criterion: U5, name: 가게 일을 직원에게 미룸, since: 1년쯤 전, often: 일주일에 두세 번,
+         fact: 오전 장사 준비를 직원에게 맡긴다, says: "직원이 알아서 해요", keys: [가게, 장사, 일은]}
+      - {id: family, kind: 행동, criterion: U6, name: 음주로 가족과 멀어짐, since: 2년쯤 전, often: 거의 매일, inner: h3,
+         fact: 아내와 아들과 술 때문에 사이가 멀어졌다, says: "집사람이 좀 예민해서요", keys: [아내, 아들, 가족]}
+      - {id: quit_hobby, kind: 행동, criterion: U7, name: 좋아하던 취미를 그만둠, since: 2년 전, often: 주말 낚시를 완전히 그만둠,
+         fact: 좋아하던 주말 낚시를 그만뒀다, says: "요즘은 바빠서 못 가요", keys: [취미, 주말, 낚시, 쉬는 날]}
+      - {id: liver, kind: 신체, criterion: U9, name: 간 수치가 높은데도 계속 마심, since: 이번 건강검진, often: 진단 뒤에도 매일 마심,
+         fact: 간 수치가 높다는 말을 듣고도 줄이지 않았다, says: "간 수치야 나이 먹으면 다 높아요", keys: [건강, 간, 병원, 검진]}
+      - {id: tolerance, kind: 신체, criterion: U10, name: 같은 양으로는 안 취함(내성), since: 3년쯤 전, often: 매번,
+         fact: 예전엔 소주 한 병이면 취했는데 지금은 두 병은 마셔야 한다, says: "술이 세졌죠", keys: [예전, 전보다, 처음, 늘었]}
+      - {id: withdrawal, kind: 신체, criterion: U11, name: 아침 손떨림·식은땀(마시면 가라앉음), since: 몇 달 전, often: 일주일에 네다섯 번 아침,
+         fact: 아침에 손이 떨리고 식은땀이 나서 한 잔 마시면 가라앉는다, says: "아침에 좀 떨리는 건 피곤해서 그래요", keys: [아침, 손, 땀, 몸이, 떨]}

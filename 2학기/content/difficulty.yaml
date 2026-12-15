@@ -1,0 +1,117 @@
+# 내담자 난이도 변수 7개(11/26 개선 요청 "AI 상담 시스템 개선사항" 2번). 1 쉬움 ~ 5 어려움.
+# 핵심 변수는 저항도·정보 공개·변화 의지. 규칙(lab/rules/difficulty.py)이 이 값을 저항값 계산, 내담자 행동 고르기,
+# 숨긴 이야기 문턱, 이번 대사 지시([이 사람의 태도])에 넣는다. 카드 본 설정(system_prompt)에는 넣지 않는다(프리셋 설문 점검 잠금).
+# 2 이하는 지금 규칙 그대로다. 3부터 한 칸마다 세진다(1~2단계 내담자는 11/24 완화 그대로 두자는 결정, 11/26).
+# 값은 [설계값]이다. 근거 방향: 저항이 높을수록 지시적 개입에 더 크게 반발(Beutler 2011), 변화 단계(Prochaska & DiClemente),
+# MI의 불화 신호(방어·공격·변명·의심, Miller & Rollnick 2023 4판의 discord), PatientAct(2026)의 저항 유형.
+axes:
+  resistance: {label: 저항도, low: 상담에 협조적, high: 방어적·공격적}
+  disclosure: {label: 정보 공개, low: 사연을 분명히 말함, high: 사연을 숨김}
+  change:     {label: 변화 의지, low: 스스로 달라지고 싶어 함, high: 달라질 마음이 없음}
+  trust:      {label: 신뢰, low: 상담자를 믿음, high: 상담자를 의심함}
+  advice:     {label: 조언 수용, low: 조언을 받아들임, high: 거부하고 반박함}
+  insight:    {label: 자기 인식, low: 문제를 알고 있음, high: 문제를 부정함}
+  symptom:    {label: 증상 공개, low: 증상을 구체적으로 말함, high: 숨기거나 줄여 말함}
+core: [resistance, disclosure, change]
+
+# 화면에 나오는 내담자. 1~2단계(P1·P3)는 모두 2 이하라 지금과 같다
+presets:
+  P1: {resistance: 1, disclosure: 1, change: 2, trust: 1, advice: 2, insight: 2, symptom: 1}
+  P3: {resistance: 2, disclosure: 2, change: 2, trust: 2, advice: 2, insight: 2, symptom: 2}
+  P6: {resistance: 2, disclosure: 3, change: 3, trust: 2, advice: 3, insight: 4, symptom: 4}
+  P2: {resistance: 4, disclosure: 4, change: 4, trust: 4, advice: 4, insight: 3, symptom: 3}
+  P4: {resistance: 5, disclosure: 4, change: 4, trust: 5, advice: 5, insight: 3, symptom: 4}
+  P7: {resistance: 5, disclosure: 5, change: 5, trust: 4, advice: 5, insight: 5, symptom: 5}
+
+# 표에 없는 카드(새로 만든 내담자)는 카드 조건에서 정한다
+derive:
+  resistance: {low: 2, medium: 3, high: 4}
+  change: {precontemplation: 4, contemplation: 3, preparation: 2, action: 1, maintenance: 1}
+  insight: {precontemplation: 4, contemplation: 2, preparation: 2, action: 1, maintenance: 1}
+  advice_from_receptivity: {1: 5, 2: 4, 3: 3, 4: 2, 5: 1}
+
+# 한 칸(3부터)마다 곱하거나 더하는 값 [설계값]
+effects:
+  start_per: -3            # 신뢰: 시작 마음 열림
+  drop_per: 0.15           # 저항도: 하락 폭 배율 +15%
+  rise_per: -0.12          # 저항도: 상승 폭 배율 −12%(최소 1)
+  advice_drop_per: 0.2     # 조언 수용: 허락 없는 조언·지시에 하락 폭 +20%
+  reveal_per: 4            # 정보 공개: 숨긴 이야기 항목 문턱 +4(최대 reveal_top)
+  symptom_gap_per: 1       # 증상 공개: 증상을 비치는 간격 +1턴
+  tag_floor: 0.3           # 2 이하인 내담자도 그 말을 들으면 이만큼은 반응한다(floor_acts만)
+  floor_acts: [excuse, reject_advice]   # 1~2단계 내담자는 날 선 반박·의심은 하지 않고, 가벼운 변명·조언 거절만 한다(11/26 사용자 선택 '난이도별로 나눔')
+  # 이미 있는 행동에 곱하는 값: 변수 → {행동: 한 칸당 더하는 배율}
+  act_mult:
+    change:     {change: -0.25, yes_but: 0.4}
+    insight:    {minimize: 0.35, blame: 0.2}
+    resistance: {minimal: 0.2, refuse: 0.2}
+    disclosure: {deflect: 0.3, refuse: 0.15}
+  # 새 부정 반응 5가지가 맡는 변수(무시는 11/26 두 번째 요청으로 더함)
+  act_axis: {attack: resistance, doubt: trust, excuse: insight, reject_advice: advice, ignore: resistance}
+  # 상담자 말이 없어도 마음이 덜 열렸을 때(경계·망설임·막 닫힘) 한 칸당 더하는 가중치
+  # 11/26 두 번째 요청("강한 저항이 있어야 한다"): 0.5·0.3 → 아래 값. 4~5단계는 열린 질문에도 둘 중 하나꼴로 버틴다(tests/test_difficulty_1126.py)
+  idle_add: {doubt: 0.8, excuse: 0.6, ignore: 0.7, attack: 0.2}
+  closed_add: {attack: 1.0, doubt: 0.8, ignore: 0.6}
+  # 문제별 방어 방식(content/defense_styles.yaml)은 저항도·자기 인식·조언 수용 중 하나라도 3 이상일 때만 '덜 열렸을 때 더하기'와 태도 문장을 쓴다
+
+# 상담자 말(위험 태그·코드) → 새 부정 반응 가중치. 실제로는 가중치 × (tag_floor + 그 변수의 칸 수)
+# 예: 알코올 내담자에게 "무조건 마시면 안 돼요"(MORALIZE·ORDER) → 변명·합리화, 날 선 반박, 조언 거부
+by_tag:
+  ORDER:          {reject_advice: 3, attack: 1}
+  ADVISE_NP:      {reject_advice: 3, excuse: 1}
+  WARN:           {reject_advice: 2, excuse: 2}
+  MORALIZE:       {excuse: 3, attack: 2}
+  VALUE_IMPOSE:   {excuse: 2, attack: 2}
+  BLAME:          {attack: 3, excuse: 2}
+  LABEL:          {attack: 2, doubt: 1}
+  STIGMA:         {attack: 2, doubt: 1}
+  ARGUE:          {attack: 2, excuse: 2}
+  CORRECT:        {excuse: 2, doubt: 1}
+  INTERPRET_PREM: {doubt: 3}
+  DIAGNOSE:       {doubt: 2, attack: 1}
+  PRESSURE_DISCLOSE: {doubt: 1.5}
+  MINIMIZE:       {doubt: 1.5}
+  INVALIDATE:     {doubt: 2, attack: 1}
+  FALSE_REASSURE: {doubt: 1.5}
+  PROMISE_OUTCOME: {doubt: 1.5}
+by_code:
+  PWOP: {reject_advice: 2}
+  PWP:  {reject_advice: 0.6}
+  CON:  {attack: 1.5}
+  GI:   {ignore: 0.8}                 # 묻지 않은 정보·설명을 길게 들으면 흘려듣는다
+
+# 이번 대사 지시 [이 사람의 태도]. 칸 수(3→1, 4→2, 5→3)별 문장. 마음이 열리면(open·deep) soft 문장만 쓴다
+# 제안 받아 보기(try). 11/26 실제 AI 회기(P7): 마음이 열린 뒤 허락을 구해 "천천히 숨 쉬며 10분 두고 보기"를 권했는데
+# 내담자 행동에 '받아 보기'가 없어 딴 얘기(남 탓)를 했다. MI 4판: 관계가 맺어지고(engaging) 변화 쪽으로 기운 뒤(evoking)
+# 허락을 구해 계획을 세우면(planning) 내담자가 시도해 본다. 마음이 닫힌 단계·허락 없는 조언에는 드물게 나온다.
+# 가중치는 [설계값]. 조언 수용이 어려운 사람(advice 3 이상)일수록 줄인다
+try:
+  codes: [PWP, SEEK]                                   # 허락 구하기·허락 받은 제안
+  tags: [RELAX_SUGGEST, HOMEWORK, IMAGERY]              # 같이 해 보자는 기법·과제
+  advice_codes: [PWOP]                                  # 허락 없는 조언에도 열린 사람은 가끔 받아들인다
+  by_stage: {guarded: 0.1, hesitant: 0.4, engaged: 1.5, open: 3.5, deep: 4.5}
+  advice_mult: 0.35                                     # 허락 없는 조언이면 곱한다
+  advice_per: 0.25                                      # 조언 수용 칸(hard) 하나당 줄이는 몫
+attitude:
+  resistance:
+    2: "방어적이다. 상담자 말이 마음에 안 들면 날을 세워 짧게 맞받기도 한다."
+    3: "방어적이고 날이 서 있다. 상담자 말이 거슬리면 바로 맞받는다. 다만 욕이나 모욕은 하지 않는다."
+  trust:
+    2: "상담자가 정말 도움이 될지 반신반의한다. 쉽게 속을 보이지 않는다."
+    3: "상담자를 믿지 않는다. 이 사람도 결국 다른 어른들처럼 뻔한 말을 할 거라고 생각한다."
+  change:
+    1: "달라지고 싶은 마음과 지금이 편한 마음이 반반이다."
+    2: "달라질 마음이 별로 없다. 바꾸자는 말에는 '지금도 그럭저럭 괜찮다'고 버틴다."
+    3: "달라질 마음이 없다. 주변이 시켜서 왔을 뿐이고, 바꾸자는 말에는 그럴 필요가 없다고 한다."
+    soft: "달라져야 하나 하는 마음이 조금 생겼지만, 아직 자신은 없다."
+  insight:
+    1: "자기 문제를 다른 사람들만큼 심각하게 보지 않는다."
+    2: "자기 문제를 문제로 보지 않는다. 남들도 다 그 정도는 한다고 생각한다."
+    3: "문제를 부정한다. 문제라고 하면 그럴 만한 이유가 있다고 둘러댄다."
+    soft: "이게 문제일 수도 있겠다는 생각이 아주 조금 든다. 하지만 먼저 인정하지는 않는다."
+  advice:
+    2: "누가 이래라저래라 하는 것을 싫어한다. 조언을 들으면 안 되는 이유부터 떠오른다."
+    3: "조언·지시를 들으면 바로 반박한다. 스스로 생각해 낸 것만 해 볼 마음이 든다."
+  symptom:
+    2: "몸이나 생활의 어려움을 물으면 줄여서 말한다(가끔, 조금, 별로)."
+    3: "증상을 숨기거나 크게 줄여 말한다. 구체적인 횟수나 양을 물으면 얼버무린다."

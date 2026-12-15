@@ -1,0 +1,188 @@
+[
+ {
+  "card": "P2",
+  "plain": [
+   {
+    "total": 38,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 42,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 42,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 38,
+    "open_q": 3,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 38,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   }
+  ],
+  "ours": [
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   }
+  ]
+ },
+ {
+  "card": "P3",
+  "plain": [
+   {
+    "total": 28,
+    "open_q": 4,
+    "reflect": 7,
+    "advice": 0
+   },
+   {
+    "total": 28,
+    "open_q": 4,
+    "reflect": 7,
+    "advice": 0
+   },
+   {
+    "total": 28,
+    "open_q": 4,
+    "reflect": 7,
+    "advice": 0
+   },
+   {
+    "total": 30,
+    "open_q": 4,
+    "reflect": 7,
+    "advice": 0
+   },
+   {
+    "total": 28,
+    "open_q": 3,
+    "reflect": 7,
+    "advice": 0
+   }
+  ],
+  "ours": [
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   }
+  ]
+ },
+ {
+  "card": "P6",
+  "plain": [
+   {
+    "total": 38,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 45,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 42,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 40,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "total": 38,
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   }
+  ],
+  "ours": [
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   },
+   {
+    "open_q": 4,
+    "reflect": 6,
+    "advice": 0
+   }
+  ]
+ }
+]

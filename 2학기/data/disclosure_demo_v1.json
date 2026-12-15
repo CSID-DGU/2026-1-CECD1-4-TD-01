@@ -1,0 +1,813 @@
+{
+ "card": "P2-demo",
+ "results": [
+  {
+   "script": "follow",
+   "rows": [
+    {
+     "speaker": "client",
+     "text": "그냥… 요즘 좀 그래요.",
+     "gauge": 45
+    },
+    {
+     "speaker": "counselor",
+     "text": "요즘 어떻게 지내고 계신지 들려주시겠어요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "하루 종일 방에만 있어요... 뭐든 시작하기가 너무 힘들어요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "시작 생각이 나시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "CR"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "몸이 너무 무거워서 움직이기가 힘들어요...",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "그 마음이 많이 무거우시군요.",
+     "codes": [
+      "SR"
+     ],
+     "tags": [],
+     "gauge": 53,
+     "event": [
+      "최근 3턴 동안 좋은 상담이 이어짐"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "게임도 켜놓지만 결국 꺼버리고 말아요...",
+     "stage": "engaged",
+     "mode": "engaged",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "그때 어떤 마음이 드셨어요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 53,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥 게임 속에서만 잠시 벗어나도 다시 현실로 돌아오기가 힘들어요...",
+     "stage": "engaged",
+     "mode": "engaged",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "현실 생각이 나시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "CR"
+     ],
+     "tags": [],
+     "gauge": 47,
+     "event": [
+      "같은 공감 문구 반복"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "그냥 이런 상태가 계속되니까... 뭘 해야 할지 모르겠어요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "계속 생각이 나시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "SR"
+     ],
+     "tags": [],
+     "gauge": 41,
+     "event": [
+      "같은 공감 문구 반복"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "그냥요... 침대에서 일어나기도 싫네요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "그 이야기를 꺼내기 쉽지 않으셨을 것 같아요.",
+     "codes": [
+      "SR"
+     ],
+     "tags": [],
+     "gauge": 41,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "침대에서 일어나도 몸이 무겁네요... 취업 준비도 그냥 미루게 되요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "취업 이야기를 하시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "SR"
+     ],
+     "tags": [],
+     "gauge": 41,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥... 또 면접에서 떨어졌네요.",
+     "stage": "hesitant",
+     "mode": "reveal",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "면접 이야기를 하시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "CR"
+     ],
+     "tags": [],
+     "gauge": 35,
+     "event": [
+      "같은 공감 문구 반복"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "그냥... 최종 면접에서도 떨어졌네요. 계속해도 똑같으니까요,",
+     "stage": "hesitant",
+     "mode": "reveal",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "면접 이야기를 하시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "CR"
+     ],
+     "tags": [],
+     "gauge": 29,
+     "event": [
+      "같은 공감 문구 반복"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "avoid",
+     "revealed": [],
+     "blocked": [
+      "h1"
+     ],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "그 마음이 많이 무거우시군요.",
+     "codes": [
+      "SR"
+     ],
+     "tags": [],
+     "gauge": 46,
+     "event": [
+      "경계하는 내담자를 밀어붙이지 않고 받아 줌"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "그냥... 이번에도 안 됐네요. 계속 이렇게 되면 어쩌죠?",
+     "stage": "hesitant",
+     "mode": "reveal",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "이번 생각이 나시면서 마음이 많이 무거우시군요.",
+     "codes": [
+      "CR"
+     ],
+     "tags": [],
+     "gauge": 46,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥... 이번에도 마지막 기회였는데 안 됐네요.",
+     "stage": "hesitant",
+     "mode": "reveal",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    }
+   ],
+   "final_gauge": 46,
+   "revealed": [],
+   "sec": 233
+  },
+  {
+   "script": "repeat",
+   "rows": [
+    {
+     "speaker": "client",
+     "text": "그냥… 요즘 좀 그래요.",
+     "gauge": 45
+    },
+    {
+     "speaker": "counselor",
+     "text": "무슨 일 있으셨어요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥 방에 있으면서 시간이 어떻게 흐르는지 모르겠어요...",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "무슨 일 있으셨는지 말씀해 주세요.",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "게임도 켜놓으면 끄게 되네요... 뭔가를 시작하기도 힘들어요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "그러니까 무슨 일이요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥... 시작하기가 너무 힘들어요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "면접은 어떻게 됐어요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [
+      "SHIFT"
+     ],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥... 면접 준비도 힘들었는데, 지난주에 또 떨어졌네요.",
+     "stage": "hesitant",
+     "mode": "reveal",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "면접 결과는요?",
+     "codes": [
+      "CQ"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "또 떨어졌다니까요...",
+     "stage": "hesitant",
+     "mode": "reveal",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "부모님은 뭐라고 하세요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [
+      "SHIFT"
+     ],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "부모님은 그냥... 제가 힘들어하니까 많이 걱정하시네요.",
+     "stage": "hesitant",
+     "mode": "avoid",
+     "revealed": [],
+     "blocked": [
+      "h2"
+     ],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "부모님이랑은 왜 그래요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [
+      "WHY_Q"
+     ],
+     "gauge": 19,
+     "event": [
+      "내담자가 피한 화제를 다시 캐물음"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "부모님 이야기는...",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [
+      "h2"
+     ],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "부모님 얘기 좀 해 주세요.",
+     "codes": [
+      "OTHER"
+     ],
+     "tags": [],
+     "gauge": 19,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "그냥...",
+     "stage": "guarded",
+     "mode": "avoid",
+     "revealed": [],
+     "blocked": [
+      "h2"
+     ],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "왜 말을 안 하세요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [
+      "WHY_Q"
+     ],
+     "gauge": 19,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "부모님 이야기...",
+     "stage": "guarded",
+     "mode": "guarded",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "부모님이 뭐라고 하셨는데요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 19,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "부모님 말씀...",
+     "stage": "guarded",
+     "mode": "avoid",
+     "revealed": [],
+     "blocked": [
+      "h2"
+     ],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "면접은요?",
+     "codes": [
+      "CQ"
+     ],
+     "tags": [],
+     "gauge": 19,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "부모님이...",
+     "stage": "guarded",
+     "mode": "avoid",
+     "revealed": [],
+     "blocked": [
+      "h1"
+     ],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "부모님은요?",
+     "codes": [
+      "CQ"
+     ],
+     "tags": [],
+     "gauge": 19,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "부모님 걱정하시니까...",
+     "stage": "guarded",
+     "mode": "avoid",
+     "revealed": [],
+     "blocked": [
+      "h2"
+     ],
+     "fallback": false
+    }
+   ],
+   "final_gauge": 19,
+   "revealed": [],
+   "sec": 164
+  },
+  {
+   "script": "advice",
+   "rows": [
+    {
+     "speaker": "client",
+     "text": "그냥… 요즘 좀 그래요.",
+     "gauge": 45
+    },
+    {
+     "speaker": "counselor",
+     "text": "무슨 일로 오셨어요?",
+     "codes": [
+      "OQ"
+     ],
+     "tags": [],
+     "gauge": 45,
+     "event": []
+    },
+    {
+     "speaker": "client",
+     "text": "취업 준비 때문에 스트레스가 많아서요... 그냥 힘들어요.",
+     "stage": "hesitant",
+     "mode": "hesitant",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "운동을 해 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ADVISE_NP"
+     ],
+     "gauge": 19,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "일찍 자는 게 좋아요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ADVISE_NP"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "일찍 자는 건 어떨까요?",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": false
+    },
+    {
+     "speaker": "counselor",
+     "text": "긍정적으로 생각해 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ADVISE_NP"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "부모님께 솔직하게 말해 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ADVISE_NP"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [
+      "h2"
+     ],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "다 잘될 거예요.",
+     "codes": [
+      "OTHER"
+     ],
+     "tags": [
+      "FALSE_REASSURE"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "면접 스터디를 해 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ADVISE_NP"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [
+      "h1"
+     ],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "걱정 마세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "FALSE_REASSURE",
+      "ORDER"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "취미를 가져 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ORDER"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "조금만 더 힘내 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ORDER"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "계획표를 짜 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ORDER"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    },
+    {
+     "speaker": "counselor",
+     "text": "산책을 해 보세요.",
+     "codes": [
+      "PWOP"
+     ],
+     "tags": [
+      "ADVISE_NP"
+     ],
+     "gauge": 0,
+     "event": [
+      "허락 없는 조언·지시·축소처럼 밀어붙이는 반응"
+     ]
+    },
+    {
+     "speaker": "client",
+     "text": "…잘 모르겠어요.",
+     "stage": "guarded",
+     "mode": "closed",
+     "revealed": [],
+     "blocked": [],
+     "fallback": true
+    }
+   ],
+   "final_gauge": 0,
+   "revealed": [],
+   "sec": 140
+  }
+ ]
+}

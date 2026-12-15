@@ -1,0 +1,21 @@
+설문 점검: 외부 API claude-sonnet-5-5 (누적 9.32달러 / 한도 25달러)
+  P1 시도 1: 통과
+P1       PHQ-9  2 GAD-7  0 ASRM  3 AUDIT  - 난이도 1 시도 1회 설문[claude-sonnet-5-5] phq9[2, 2, 2] gad7[0, 0, 0] phq9[2, 2, 2] gad7[0, 0, 0] 통과 → P1.json
+  P2 시도 1: 통과
+P2       PHQ-9 12 GAD-7  6 ASRM  3 AUDIT  - 난이도 4 시도 1회 설문[claude-sonnet-5-5] phq9[12, 12, 12] gad7[6, 6, 6] phq9[12, 12, 12] gad7[6, 6, 6] 통과 → P2.json
+  P3 시도 1: 통과
+P3       PHQ-9  9 GAD-7 12 ASRM  0 AUDIT  - 난이도 3 시도 1회 설문[claude-sonnet-5-5] phq9[9, 9, 9] gad7[12, 12, 12] phq9[9, 9, 9] gad7[12, 12, 12] 통과 → P3.json
+  P4 시도 1: 통과
+P4       PHQ-9 11 GAD-7  6 ASRM  2 AUDIT  - 난이도 5 시도 1회 설문[claude-sonnet-5-5] phq9[10, 10, 10] gad7[6, 6, 6] phq9[10, 10, 10] gad7[6, 6, 6] 통과 → P4.json
+  P5 시도 1: 통과
+P5       PHQ-9  0 GAD-7  0 ASRM 12 AUDIT  - 난이도 3 시도 1회 설문[claude-sonnet-5-5] phq9[0, 0, 0] gad7[0, 0, 0] asrm[12, 12, 12] phq9[0, 0, 0] gad7[0, 0, 0] asrm[12, 12, 12] 통과 → P5.json
+  P6 시도 1: 통과
+P6       PHQ-9  7 GAD-7  2 ASRM  2 AUDIT 15 난이도 3 시도 1회 설문[claude-sonnet-5-5] phq9[7, 7, 7] gad7[2, 2, 2] audit[15, 15, 15] phq9[7, 7, 7] gad7[2, 2, 2] audit[15, 15, 15] 통과 → P6.json
+  P2-demo 시도 1: 통과
+P2-demo  PHQ-9 12 GAD-7  6 ASRM  3 AUDIT  - 난이도 4 시도 1회 설문[claude-sonnet-5-5] phq9[12, 12, 12] gad7[6, 6, 6] phq9[12, 12, 12] gad7[6, 6, 6] 통과 → P2-demo.json
+  P2a 시도 1: 통과
+P2a      PHQ-9 13 GAD-7  7 ASRM  1 AUDIT  - 난이도 4 시도 1회 설문[claude-sonnet-5-5] phq9[13, 13, 13] gad7[7, 7, 7] phq9[13, 13, 13] gad7[7, 7, 7] 통과 → P2a.json
+  P2b 시도 1: 통과
+P2b      PHQ-9 10 GAD-7  8 ASRM  2 AUDIT  - 난이도 4 시도 1회 설문[claude-sonnet-5-5] phq9[10, 10, 10] gad7[8, 8, 8] phq9[10, 10, 10] gad7[8, 8, 8] 통과 → P2b.json
+  P4b 시도 1: 통과
+P4b      PHQ-9 12 GAD-7  6 ASRM  2 AUDIT  - 난이도 5 시도 1회 설문[claude-sonnet-5-5] phq9[11, 11, 11] gad7[6, 6, 6] phq9[11, 11, 11] gad7[6, 6, 6] 통과 → P4b.json

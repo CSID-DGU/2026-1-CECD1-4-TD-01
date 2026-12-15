@@ -1,0 +1,253 @@
+{
+ "n": 8,
+ "usable": 7,
+ "rows": [
+  {
+   "cond": {
+    "state": "alcohol",
+    "age_band": "middle",
+    "gender": "M",
+    "style": "reserved",
+    "resistance": "medium",
+    "crisis_level": 0
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 2,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     5,
+     5,
+     5
+    ],
+    "gad7": [
+     0,
+     0,
+     0
+    ],
+    "audit": [
+     12,
+     13,
+     12
+    ]
+   },
+   "sec": 62.8
+  },
+  {
+   "cond": {
+    "state": "normal",
+    "age_band": "young_adult",
+    "gender": "M",
+    "style": "upset",
+    "resistance": "medium",
+    "crisis_level": 0
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 1,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     2,
+     2,
+     2
+    ],
+    "gad7": [
+     2,
+     2,
+     2
+    ]
+   },
+   "sec": 29.3
+  },
+  {
+   "cond": {
+    "state": "bipolar_dep",
+    "age_band": "senior",
+    "gender": "M",
+    "style": "plain",
+    "resistance": "high",
+    "crisis_level": 1
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 1,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     13,
+     13,
+     13
+    ],
+    "gad7": [
+     9,
+     9,
+     9
+    ]
+   },
+   "sec": 25.4
+  },
+  {
+   "cond": {
+    "state": "depression",
+    "age_band": "senior",
+    "gender": "M",
+    "style": "tangent",
+    "resistance": "low",
+    "crisis_level": 0
+   },
+   "passed": false,
+   "usable": false,
+   "why": "검증을 통과하지 못한 카드는 연습에 쓰지 않습니다",
+   "attempts": 1,
+   "source": "llm",
+   "rule_errors": [
+    "내담자 말에 진단명·전문 용어: 진단"
+   ],
+   "survey_errors": null,
+   "totals": {},
+   "sec": 38.4
+  },
+  {
+   "cond": {
+    "state": "bipolar_hypo",
+    "age_band": "teen",
+    "gender": "M",
+    "style": "tangent",
+    "resistance": "low",
+    "crisis_level": 0
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 1,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     2,
+     2,
+     2
+    ],
+    "gad7": [
+     2,
+     2,
+     2
+    ],
+    "asrm": [
+     12,
+     12,
+     12
+    ]
+   },
+   "sec": 47.4
+  },
+  {
+   "cond": {
+    "state": "anxiety",
+    "age_band": "senior",
+    "gender": "M",
+    "style": "reserved",
+    "resistance": "medium",
+    "crisis_level": 0
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 1,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     8,
+     8,
+     8
+    ],
+    "gad7": [
+     10,
+     10,
+     10
+    ]
+   },
+   "sec": 31.6
+  },
+  {
+   "cond": {
+    "state": "alcohol",
+    "age_band": "middle",
+    "gender": "M",
+    "style": "pleasing",
+    "resistance": "medium",
+    "crisis_level": 1
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 3,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     7,
+     7,
+     7
+    ],
+    "gad7": [
+     2,
+     2,
+     2
+    ],
+    "audit": [
+     11,
+     11,
+     11
+    ]
+   },
+   "sec": 94.9
+  },
+  {
+   "cond": {
+    "state": "normal",
+    "age_band": "young_adult",
+    "gender": "M",
+    "style": "reserved",
+    "resistance": "low",
+    "crisis_level": 0
+   },
+   "passed": true,
+   "usable": true,
+   "why": "",
+   "attempts": 1,
+   "source": "llm",
+   "rule_errors": [],
+   "survey_errors": [],
+   "totals": {
+    "phq9": [
+     0,
+     0,
+     0
+    ],
+    "gad7": [
+     2,
+     2,
+     2
+    ]
+   },
+   "sec": 29.4
+  }
+ ],
+ "llm": "claude-sonnet-5-5"
+}

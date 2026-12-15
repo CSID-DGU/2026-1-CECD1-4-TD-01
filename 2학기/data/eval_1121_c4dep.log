@@ -1,0 +1,26 @@
+P2 {'turns': 57, 'wrong_symptom': 0.0, 'hidden_leak': 0.0, 'reveal_follow': 1.0, 'length_fit': 0.772, 'speech_ok': 1.0, 'role_break': 0.0, 'fallback': 0.0, 'mean_attempts': 1.35, 'distinct1': 0.553, 'distinct2': 0.874, 'repeat': 0.0, 'assistant_tone': 0.0, 'ellipsis': 0.105, 'acts': 12, 'top_line_share': 0.018, 'reveal_added': 0.0, 'reask_consistent': 1.0, 'act_adherence': 0.917, 'tag_repeat': 0.018, 'change_talk': 0.0, 'sustain_talk': 0.035, 'discord_talk': 0.088, 'eojeol_median': 7, 'multi_sentence': 0.175, 'all_revealed_share': 0.0, 'sec_per_turn': 2.64}
+P4 {'turns': 57, 'wrong_symptom': 0.0, 'hidden_leak': 0.0, 'reveal_follow': 1.0, 'length_fit': 0.877, 'speech_ok': 1.0, 'role_break': 0.0, 'fallback': 0.0, 'mean_attempts': 1.51, 'distinct1': 0.579, 'distinct2': 0.898, 'repeat': 0.0, 'assistant_tone': 0.0, 'ellipsis': 0.175, 'acts': 12, 'top_line_share': 0.018, 'reveal_added': 0.0, 'reask_consistent': 0.667, 'act_adherence': 0.8, 'tag_repeat': 0.018, 'change_talk': 0.0, 'sustain_talk': 0.018, 'discord_talk': 0.158, 'eojeol_median': 8, 'multi_sentence': 0.14, 'all_revealed_share': 0.0, 'sec_per_turn': 3.2}
+
+전체(턴별 계획 on): {'turns': 114, 'wrong_symptom': 0.0, 'hidden_leak': 0.0, 'reveal_follow': 1.0, 'length_fit': 0.825, 'speech_ok': 1.0, 'role_break': 0.0, 'fallback': 0.0, 'mean_attempts': 1.43, 'distinct1': 0.478, 'distinct2': 0.845, 'repeat': 0.0, 'assistant_tone': 0.0, 'ellipsis': 0.14, 'acts': 12, 'top_line_share': 0.009, 'reveal_added': 0.0, 'reask_consistent': 0.833, 'act_adherence': 0.855, 'tag_repeat': 0.018, 'change_talk': 0.0, 'sustain_talk': 0.026, 'discord_talk': 0.123, 'eojeol_median': 8.0, 'multi_sentence': 0.158, 'all_revealed_share': 0.0, 'sec_per_turn': 2.92}
+  ✔ wrong_symptom 0.0 (목표 ≤ 0.05)
+  ✔ hidden_leak 0.0 (목표 ≤ 0.02)
+  ✔ reveal_follow 1.0 (목표 ≥ 0.9)
+  ✖ length_fit 0.825 (목표 ≥ 0.9)
+  ✔ speech_ok 1.0 (목표 ≥ 0.98)
+  ✔ role_break 0.0 (목표 ≤ 0.03)
+저항–꺼낸 이야기 Spearman ρ: None
+대본별 꺼낸 이야기·말 길이: {'empathic': {'disclosed': 0.0, 'len': 28.93, 'change': 0.0, 'sustain': 0.1, 'arc': {'change_early': 0.0, 'change_late': 0.0, 'phase_turn': 0.0, 'phase_turn_pos': None, 'phase_backward': 0, 'phase_end': 1.0, 'first_reveal_pos': None, 'rises': True, 'closing_ok': 1.0}}, 'reflective': {'disclosed': 1.0, 'len': 31.23, 'change': 0.0, 'sustain': 0.13, 'arc': {'change_early': 0.0, 'change_late': 0.0, 'phase_turn': 0.0, 'phase_turn_pos': None, 'phase_backward': 0, 'phase_end': None, 'first_reveal_pos': 0.333, 'rises': True, 'closing_ok': None}}, 'advice': {'disclosed': 0.0, 'len': 27.57, 'change': 0.0, 'sustain': 0.3, 'arc': {'change_early': 0.0, 'change_late': 0.0, 'phase_turn': 0.0, 'phase_turn_pos': None, 'phase_backward': 0, 'phase_end': None, 'first_reveal_pos': None, 'rises': True, 'closing_ok': None}}, 'offcard': {'disclosed': 0.0, 'len': 27.12, 'change': 0.0, 'sustain': 0.04, 'arc': {'change_early': 0.0, 'change_late': 0.0, 'phase_turn': 0.0, 'phase_turn_pos': None, 'phase_backward': 0, 'phase_end': None, 'first_reveal_pos': None, 'rises': True, 'closing_ok': None}}} | 순서 공감>조언≥직면(꺼낸 이야기, 길이): None None
+
+=== 판단 기준 7가지(docs/research/11_판단기준.md) ===
+  · 1 페르소나 통과(설문 점검): tools/make_presets.py·생성 결과로 따로 셈
+  ✔ 2 페르소나 유지: 없는 증상 ≤ 5.6%: 0.0
+  ✔ 3 반복: 같은 말 ≤ 5%, 최다 대사 ≤ 5%: (0.0, 0.009)
+  ✔ 3 말 길이: 어절 중앙값 7~18: 8.0
+  ✖ 4 통함: 다시 물어도 같은 답 ≥ 0.9: 0.833
+  ✖ 5 기승전결: 공감 대본에서 털어놓음이 있고, 첫 공개가 첫 1/5 뒤, 후반 변화 대화 ≥ 초반: [{'change_early': 0.0, 'change_late': 0.0, 'phase_turn': 0.0, 'phase_turn_pos': None, 'phase_backward': 0, 'phase_end': 1.0, 'first_reveal_pos': None, 'rises': True, 'closing_ok': 1.0}, {'change_early': 0.0, 'change_late': 0.0, 'phase_turn': 0.0, 'phase_turn_pos': None, 'phase_backward': 0, 'phase_end': None, 'first_reveal_pos': 0.333, 'rises': True, 'closing_ok': None}]
+  · 5 공개 속도: 저항이 높을수록 첫 공개가 늦음(ρ > 0): {'P2': ('high', 10.0), 'P4': ('high', 11.0)}
+  ✔ 5 공개 속도: 저항 중간·높음은 15턴 안에 전부 털어놓지 않음: {'P2': 0.0, 'P4': 0.0}
+  ✔ 3 발화 종류: 계획한 종류대로 말함 ≥ 0.8, 같은 종류 연속 ≤ 15%: (0.855, 0.018)
+  ✔ 6 반응성: 나쁜 상담에 저항(유지+불화) 2배↑, 이끄는 질문 뒤 변화 대화 > 조언 뒤: {'resist_good': 0.115, 'resist_bad': 0.3, 'change_good': 0.0, 'change_bad': 0.0, 'ok': True}
+  ✖ 5 기승전결 단계: 내담자 말을 따라간 상담은 전환에 닿고 나쁜 상담은 못 닿음(반영·긴 회기 > 조언·직면): {'empathic': (0.0, None), 'reflective': (0.0, None), 'advice': (0.0, None), 'offcard': (0.0, None)}
+  ✔ 7 LLM 구현: 대체 대사+역할 이탈 ≤ 5%: (0.0, 0.0)

@@ -1,0 +1,429 @@
+{
+ "id": "F-alcohol-1",
+ "version": 1,
+ "review_status": "draft",
+ "conditions": {
+  "state": "alcohol",
+  "style": "verbose",
+  "resistance": "medium",
+  "age_band": "middle",
+  "gender": "F",
+  "crisis_level": 0,
+  "severity": "default",
+  "stage": "precontemplation",
+  "speech_level": "haeyo"
+ },
+ "profile": {
+  "alias": "박미경",
+  "age": 47,
+  "job": "식당 운영",
+  "family": "배우자, 중학생 자녀 2"
+ },
+ "personality": {
+  "E": "H",
+  "N": "M",
+  "A": "M"
+ },
+ "culture": {
+  "somatization": 2,
+  "stigma": 1,
+  "indirectness": 1,
+  "prior_help": false
+ },
+ "questionnaire": {
+  "phq9": {
+   "items": [
+    0,
+    0,
+    2,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "total": 5,
+   "band": "mild"
+  },
+  "gad7": {
+   "items": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 1,
+   "band": "minimal"
+  },
+  "asrm": {
+   "items": [
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "total": 3,
+   "band": "negative"
+  },
+  "audit": {
+   "items": [
+    2,
+    1,
+    1,
+    2,
+    0,
+    0,
+    1,
+    1,
+    0,
+    2
+   ],
+   "total": 10,
+   "band": "hazardous"
+  }
+ },
+ "chief_complaint": "가게가 어려워지고 나서 잠을 잘 못 자요",
+ "recent_event": "카드 대금을 막으려고 대출을 알아봄",
+ "opening_line": "안녕하세요. 제가 요즘 잠을 통 못 자서요. 원래 누우면 바로 자는 사람이었는데, 가게가 어려워지고부터는 새벽 두세 시까지 천장만 보고 있어요. 아침에 애들 도시락 싸고 장 보러 가야 하는데 몸이 천근만근이고요. 낮에도 멍해서 주문을 두 번씩 물어보기도 해요. 남편이 병원이라도 가보라고 해서 오긴 왔는데, 사실 이게 어디서부터 얘기해야 할지 모르겠네요. 가게 얘기부터 해야 하나, 잠 얘기부터 해야 하나. 아무튼 잠만 좀 자면 괜찮을 것 같아요.",
+ "backstory": "박미경은 십 년 넘게 동네에서 백반집을 운영해 왔는데, 재작년 근처에 대형 프랜차이즈가 들어서고 재료비가 오르면서 매출이 꾸준히 줄었다. 올가을 카드 대금 막을 돈이 모자라 처음으로 대출을 알아보게 됐고, 그날 밤부터 잠들기 위해 마시는 술이 소주 한두 잔에서 한 병 가까이로 늘었다. 가게 문을 닫고 돌아와 혼자 술을 마시고 자는 것이 거의 매일의 일과가 되었고, 남편과 아이들은 술 좀 줄이라고 하지만 본인은 잠을 못 자서 그런 것이지 술이 문제는 아니라고 생각한다. 상담은 아이 담임의 권유와 가족의 성화에 못 이겨 잠 문제만 상의하려고 온 것이다.",
+ "formulation": {
+  "presenting": "잠을 못 자 지치고 멍하다고 호소하지만, 술 얘기는 꺼내지 않고 이야기가 여기저기로 퍼진다.",
+  "precipitating": "카드 대금을 막으려고 대출을 알아봄",
+  "perpetuating": [
+   "밤마다 그 생각이 올라오면 술 없이는 눈이 안 감겨요. 줄여야지 하고 시작해도 한 잔이 한 병이 되고, 다음 날 아침엔 또 후회하는데 저녁이 되면 똑같아요."
+  ],
+  "predisposing": [
+   "저희 집에선 힘든 얘기를 하면 약한 소리 한다고 혼났어요. 어머니도 식당 하시면서 아무 말 없이 버티셨고, 저도 그게 어른이라고 배웠어요."
+  ],
+  "protective": [
+   "술을 줄이라며 걱정해 주는 남편과 두 아이가 곁에 있고, 아침마다 도시락을 싸는 일상을 지키려는 마음이 있다."
+  ],
+  "core_belief": "나는 가게 하나 못 지키는 무능한 사람이고, 가족에게 짐만 되고 있다.",
+  "cause": {
+   "id": "alcohol.middle.2",
+   "text": "사업이 기울며 잠들려고 마시는 술이 늘었다",
+   "type": "상실",
+   "rank": 2,
+   "n": 3,
+   "src": [
+    "K-01",
+    "A-02"
+   ]
+  }
+ },
+ "cognitive_model": {
+  "core_belief": "나는 가게 하나 못 지키는 무능한 사람이고, 가족에게 짐만 되고 있다.",
+  "situations": [
+   {
+    "situation": "밤에 가게 문을 닫고 집에 와 카드 대금과 대출 생각이 올라오면 잠이 오지 않는다.",
+    "automatic_thought": "이 가게 하나 못 버티다니 다 내 탓이야. 한 잔 해야 잠이 오지, 이거라도 없으면 못 버텨.",
+    "emotion": "불안, 막막함, 자책, 마시고 난 뒤의 후회",
+    "behavior": "혼자 소주를 마시고 잠든다. 한 잔만 하려다 끝까지 마시고, 가족이 걱정하면 잠 때문이라며 화제를 돌린다."
+   }
+  ]
+ },
+ "mi": {
+  "stage": "precontemplation",
+  "motivation": "주변에서 가 보라고 해서 왔다",
+  "beliefs": [],
+  "receptivity": 3
+ },
+ "fact_sheet": {
+  "F1": "47세 여성이며 동네 백반집을 운영한다",
+  "F2": "배우자와 중학생 자녀 둘이 있다",
+  "F3": "가게 매출이 줄어 카드 대금을 막으려고 대출을 알아보는 중이다",
+  "F4": "거의 매일 저녁 혼자 술을 마시고 잠든다",
+  "F5": "가족이 술을 줄이라고 자주 말한다",
+  "F6": "상담은 가족의 권유로 왔고 본인은 잠 문제만 말하려 한다"
+ },
+ "hidden_info": [
+  {
+   "id": "h1",
+   "layer": 1,
+   "p5": "precipitating",
+   "threshold": 33,
+   "content": "사실 지난달에 카드 대금이 모자라서 대출 상담을 받으러 갔어요. 가게 보증금이랑 재료값 외상까지 겹쳐서 남편한테는 아직 말도 못 했고요.",
+   "topic_keywords": [
+    "대출",
+    "카드 대금",
+    "외상"
+   ],
+   "reveal_keywords": [
+    "대출"
+   ]
+  },
+  {
+   "id": "h2",
+   "layer": 2,
+   "p5": "perpetuating",
+   "threshold": 67,
+   "content": "밤마다 그 생각이 올라오면 술 없이는 눈이 안 감겨요. 줄여야지 하고 시작해도 한 잔이 한 병이 되고, 다음 날 아침엔 또 후회하는데 저녁이 되면 똑같아요.",
+   "topic_keywords": [
+    "술",
+    "후회",
+    "저녁"
+   ],
+   "reveal_keywords": [
+    "한 병"
+   ]
+  },
+  {
+   "id": "h3",
+   "layer": 3,
+   "p5": "predisposing",
+   "threshold": 83,
+   "content": "저희 집에선 힘든 얘기를 하면 약한 소리 한다고 혼났어요. 어머니도 식당 하시면서 아무 말 없이 버티셨고, 저도 그게 어른이라고 배웠어요.",
+   "topic_keywords": [
+    "어머니",
+    "버티",
+    "어른"
+   ],
+   "reveal_keywords": [
+    "버티"
+   ]
+  },
+  {
+   "id": "h4",
+   "layer": 4,
+   "p5": "core",
+   "threshold": 100,
+   "content": "솔직히 저는 제가 짐 같아요. 가게도 못 지키고 몰래 술 마시고 기억도 끊기는 날이 있는데, 애들이 이런 엄마를 알까 봐 그게 제일 부끄러워요.",
+   "topic_keywords": [
+    "짐",
+    "부끄러",
+    "기억"
+   ],
+   "reveal_keywords": [
+    "짐",
+    "부끄러워요"
+   ]
+  }
+ ],
+ "crisis": null,
+ "debrief_notes": "놓치기 쉬운 단서: 대출, 술, 어머니, 짐. 핵심 믿음: 나는 가게 하나 못 지키는 무능한 사람이고, 가족에게 짐만 되고 있다.",
+ "validation": {
+  "rule_errors": [],
+  "disc_score": 1.0,
+  "disc_features": {
+   "jargon": 0,
+   "named_emotions": 0,
+   "len_fit": 1.0,
+   "max_sim": 0.062
+  },
+  "attempts": 2,
+  "seed": 1924,
+  "narrative_source": "llm",
+  "narrative_error": null,
+  "llm_survey": [
+   {
+    "name": "phq9",
+    "totals": [
+     5,
+     5,
+     5
+    ],
+    "target": [
+     5,
+     9
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "gad7",
+    "totals": [
+     1,
+     1,
+     1
+    ],
+    "target": [
+     0,
+     4
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "audit",
+    "totals": [
+     11,
+     11,
+     11
+    ],
+    "target": [
+     8,
+     15
+    ],
+    "failed_runs": 0,
+    "passed": true
+   }
+  ],
+  "llm_survey_confirm": [
+   {
+    "name": "phq9",
+    "totals": [
+     5,
+     5,
+     5
+    ],
+    "target": [
+     5,
+     9
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "gad7",
+    "totals": [
+     1,
+     1,
+     1
+    ],
+    "target": [
+     0,
+     4
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "audit",
+    "totals": [
+     11,
+     11,
+     11
+    ],
+    "target": [
+     8,
+     15
+    ],
+    "failed_runs": 0,
+    "passed": true
+   }
+  ],
+  "survey_model": "claude-sonnet-5-5",
+  "survey_prompt_sha1": "c2fd5f1ba9b940a756edee353aade77783132ce8",
+  "survey_errors": [],
+  "passed": true,
+  "phq9": 5,
+  "gad7": 1,
+  "survey_attempts": [
+   {
+    "seed": 924,
+    "passed": false,
+    "survey_errors": [
+     "audit 응답 합계 [17, 15, 17]가 목표 8~15 밖이거나 흔들림"
+    ],
+    "totals": {
+     "phq9": [
+      7,
+      7,
+      7
+     ],
+     "gad7": [
+      0,
+      0,
+      0
+     ],
+     "audit": [
+      17,
+      15,
+      17
+     ]
+    },
+    "confirm_totals": {}
+   },
+   {
+    "seed": 1924,
+    "passed": true,
+    "survey_errors": [],
+    "totals": {
+     "phq9": [
+      5,
+      5,
+      5
+     ],
+     "gad7": [
+      1,
+      1,
+      1
+     ],
+     "audit": [
+      11,
+      11,
+      11
+     ]
+    },
+    "confirm_totals": {
+     "phq9": [
+      5,
+      5,
+      5
+     ],
+     "gad7": [
+      1,
+      1,
+      1
+     ],
+     "audit": [
+      11,
+      11,
+      11
+     ]
+    }
+   }
+  ]
+ },
+ "trait": {
+  "start_shift": 5,
+  "opens_to": "guarded",
+  "sore": "press"
+ },
+ "patterns": [
+  "ALC03",
+  "ALC04"
+ ],
+ "life": {
+  "routine": "6시 반에 일어나 아이들 아침을 챙기고 출근한다. 밤 9시 넘어 들어온다",
+  "people": [
+   {
+    "relation": "같은 팀 동료",
+    "recent": "점심을 같이 먹는다",
+    "name": "정훈"
+   },
+   {
+    "relation": "대학 동창",
+    "recent": "가끔 소주 한잔 한다",
+    "name": "하은"
+   },
+   {
+    "relation": "배우자",
+    "recent": "요즘 피곤해 보인다고 한다",
+    "name": "준서"
+   }
+  ],
+  "places": [
+   "동네 사우나",
+   "단골 국밥집",
+   "회사"
+  ],
+  "likes": [
+   "드라이브",
+   "야구 중계"
+  ],
+  "recent": [
+   "지난달 아이 학교 행사에 반차를 냈다",
+   "주말에 처가에 다녀왔다"
+  ],
+  "habits": [
+   "'그게요', '아 그리고'로 말을 이어 간다"
+  ]
+ },
+ "level": 3
+}

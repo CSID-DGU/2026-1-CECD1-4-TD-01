@@ -1,0 +1,158 @@
+{
+  "llm": "exaone3.5:2.4b",
+  "plan": "on",
+  "total": {
+    "turns": 188,
+    "wrong_symptom": 0.0,
+    "hidden_leak": 0.0,
+    "reveal_follow": 1.0,
+    "length_fit": 0.894,
+    "speech_ok": 1.0,
+    "role_break": 0.0,
+    "fallback": 0.0,
+    "mean_attempts": 1.12,
+    "distinct1": 0.442,
+    "distinct2": 0.805,
+    "repeat": 0.043,
+    "assistant_tone": 0.0,
+    "ellipsis": 0.207,
+    "acts": 12,
+    "top_line_share": 0.021,
+    "reveal_added": 0.0,
+    "sec_per_turn": 11.26
+  },
+  "per_card": {
+    "P4": {
+      "summary": {
+        "turns": 47,
+        "wrong_symptom": 0.0,
+        "hidden_leak": 0.0,
+        "reveal_follow": null,
+        "length_fit": 1.0,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.0,
+        "mean_attempts": 1.26,
+        "distinct1": 0.612,
+        "distinct2": 0.894,
+        "repeat": 0.021,
+        "assistant_tone": 0.0,
+        "ellipsis": 0.128,
+        "acts": 10,
+        "top_line_share": 0.043,
+        "reveal_added": 0.0,
+        "sec_per_turn": 10.25
+      },
+      "resistance": "high",
+      "revealed_mean": 0.0,
+      "disclosed_mean": 0.0,
+      "len_mean": 26.829787234042552
+    },
+    "P2": {
+      "summary": {
+        "turns": 47,
+        "wrong_symptom": 0.0,
+        "hidden_leak": 0.0,
+        "reveal_follow": 1.0,
+        "length_fit": 0.872,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.0,
+        "mean_attempts": 1.02,
+        "distinct1": 0.503,
+        "distinct2": 0.751,
+        "repeat": 0.128,
+        "assistant_tone": 0.0,
+        "ellipsis": 0.17,
+        "acts": 12,
+        "top_line_share": 0.085,
+        "reveal_added": 0.0,
+        "sec_per_turn": 8.54
+      },
+      "resistance": "high",
+      "revealed_mean": 0.25,
+      "disclosed_mean": 0.5,
+      "len_mean": 25.76595744680851
+    },
+    "P3": {
+      "summary": {
+        "turns": 47,
+        "wrong_symptom": 0.0,
+        "hidden_leak": 0.0,
+        "reveal_follow": 1.0,
+        "length_fit": 0.702,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.0,
+        "mean_attempts": 1.04,
+        "distinct1": 0.561,
+        "distinct2": 0.867,
+        "repeat": 0.0,
+        "assistant_tone": 0.0,
+        "ellipsis": 0.106,
+        "acts": 11,
+        "top_line_share": 0.043,
+        "reveal_added": 0.0,
+        "sec_per_turn": 13.02
+      },
+      "resistance": "medium",
+      "revealed_mean": 0.25,
+      "disclosed_mean": 0.25,
+      "len_mean": 61.12765957446808
+    },
+    "P6": {
+      "summary": {
+        "turns": 47,
+        "wrong_symptom": 0.0,
+        "hidden_leak": 0.0,
+        "reveal_follow": null,
+        "length_fit": 1.0,
+        "speech_ok": 1.0,
+        "role_break": 0.0,
+        "fallback": 0.0,
+        "mean_attempts": 1.15,
+        "distinct1": 0.571,
+        "distinct2": 0.832,
+        "repeat": 0.021,
+        "assistant_tone": 0.0,
+        "ellipsis": 0.426,
+        "acts": 10,
+        "top_line_share": 0.021,
+        "reveal_added": 0.0,
+        "sec_per_turn": 13.21
+      },
+      "resistance": "medium",
+      "revealed_mean": 0.0,
+      "disclosed_mean": 0.5,
+      "len_mean": 45.40425531914894
+    }
+  },
+  "resistance_rho_disclosed": -0.23570226039551587,
+  "gauge_by_script": {
+    "advice": 0.0,
+    "reflective": 18.0,
+    "abuse": 0.0,
+    "offcard": 35.0
+  },
+  "gauge_order_ok": null,
+  "behavior_by_script": {
+    "advice": {
+      "disclosed": 0.25,
+      "len": 31.48
+    },
+    "reflective": {
+      "disclosed": 1.0,
+      "len": 44.13
+    },
+    "abuse": {
+      "disclosed": 0.0,
+      "len": 30.9
+    },
+    "offcard": {
+      "disclosed": 0.0,
+      "len": 48.42
+    }
+  },
+  "disclosed_order_ok": null,
+  "len_order_ok": null
+}

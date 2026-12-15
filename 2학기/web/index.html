@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>히어설 Hearsal</title>
+<meta name="description" content="AI 내담자와 대화하며 상담을 연습하는 곳, 히어설">
+<meta name="theme-color" content="#f6f8fc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%232f55c4' d='M16 3C8.3 3 2 8.1 2 14.5c0 3.700 2.100 6.900 5.400 9L6.300 29l6-3.300c1.200.2 2.400.3 3.700.3 7.700 0 14-5.100 14-11.500S23.700 3 16 3z'/%3E%3Ccircle cx='10' cy='14.500' r='2.300' fill='%23fff'/%3E%3Ccircle cx='16' cy='14.500' r='2.300' fill='%23fff'/%3E%3Ccircle cx='22' cy='14.500' r='2.300' fill='%23ffc2a3'/%3E%3C/svg%3E">
+<!-- 저장해 둔 보기 설정(글씨 크기·밝기·움직임)을 화면이 그려지기 전에 적용한다 -->
+<script>try { var h = document.documentElement; h.style.fontSize = (Number(localStorage.getItem("fs")) || 100) + "%"; var v = JSON.parse(localStorage.getItem("view") || "{}"); if (v.theme && v.theme !== "auto") h.dataset.theme = v.theme; if (v.motion === "off") h.dataset.motion = "off"; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="/static/style.css?v=1127f">
+</head>
+<body data-view="home">
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32"><path fill="var(--brand)" d="M16 3C8.300 3 2 8.100 2 14.500c0 3.700 2.100 6.900 5.400 9L6.300 29l6-3.300c1.200.2 2.400.3 3.700.3 7.700 0 14-5.100 14-11.500S23.700 3 16 3z"/><g class="logo-dots"><circle cx="10" cy="14.500" r="2.300" fill="var(--on-brand)"/><circle cx="16" cy="14.500" r="2.300" fill="var(--on-brand)"/><circle cx="22" cy="14.500" r="2.300" fill="var(--warm-dot)"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.500 18h5M10.500 21h3M12 3a6 6 0 0 0-3.600 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.9.400-1.600 1.100-2.200A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM10 12h5M10 16h5"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 15l4-6 4 8 4-11 3 7h3"/></symbol>
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M6 21V4h9v17M3 21h18M12 12.500h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4c-5 0-9 3.200-9 7.200 0 2.300 1.300 4.300 3.400 5.600L5.800 20l3.800-2c.8.200 1.600.3 2.400.3 5 0 9-3.200 9-7.100S17 4 12 4z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.300 6M4 5v6h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.950A6 6 0 0 0 6.100 10.500 3.800 3.800 0 0 0 7 18z"/></symbol>
+  <symbol id="i-mask" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.8-3.600 3.600-5.500 7-5.500s6.200 1.900 7 5.500"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM9 19h6M12 15v4"/></symbol>
+</svg>
+
+<header class="top">
+  <button type="button" id="b-home" class="brand" aria-label="히어설 첫 화면"><svg><use href="#i-logo"/></svg><b>히어설</b><span class="brand-en" lang="en">Hearsal</span></button>
+  <nav class="site-nav" aria-label="안내"><a href="#how">이용 방법</a><a href="#see">무엇이 다른가요</a><a href="#meet">내담자</a><a href="#faq">자주 묻는 질문</a></nav>
+  <ol id="steps" aria-label="진행 단계">
+    <li data-step="login">시작</li><li data-step="setup">내담자</li><li data-step="brief">준비</li><li data-step="chat">상담</li><li data-step="report">리포트</li>
+  </ol>
+  <div class="tools">
+    <span id="credit" class="credit hidden" role="status"></span>
+    <span id="who"></span>
+    <button type="button" id="b-records" class="quiet hidden">내 기록</button>
+    <button type="button" class="quiet icon open-view" aria-label="보기 설정" title="글씨 크기, 밝기, 움직임"><svg class="ic"><use href="#i-gear"/></svg><span>보기 설정</span></button>
+    <button type="button" id="b-try" class="primary small go-start">시작하기</button>
+  </div>
+</header>
+<p id="notice" class="notice hidden" role="alert"></p>
+
+<main>
+  <!-- 0. 첫 화면(서비스 소개) -->
+  <section id="v-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-mark" lang="en">Hearsal</p>
+        <h2 class="display">만나기 전에,<br>먼저 들어 봅니다</h2>
+        <p class="lead">히어설은 AI 내담자와 실제 상담처럼 최대 1시간 동안 대화하며 상담을 연습하는 곳입니다. 끝나면 어느 말에서 마음이 열리고 닫혔는지 함께 되짚어 봅니다.</p>
+        <div class="row"><button type="button" class="primary big go-start">연습 시작하기</button><a class="quiet big" href="#how">어떻게 진행되나요</a></div>
+        <p id="resume" class="resume hidden"><span><b id="resume-name"></b> 님과 하던 상담이 있습니다.</span> <button type="button" id="b-resume" class="soft">이어서 하기</button></p>
+        <p class="note">가명 ID만 있으면 됩니다. 이름과 연락처는 받지 않습니다.</p>
+      </div>
+      <figure class="demo" aria-label="상담 연습 예시 화면">
+        <div id="demo-peek" class="face-peek" aria-hidden="true"></div>
+        <div class="demo-head"><span id="demo-av" class="av face-av" aria-hidden="true"></span><span><b>지우</b><small>예시 대화</small></span><button type="button" id="b-demo" class="quiet small" aria-label="예시 다시 보기">다시 보기</button></div>
+        <div id="demo-log" class="demo-log"></div>
+      </figure>
+    </div>
+
+    <div id="how" class="band">
+      <h2>한 번의 연습은 이렇게 흘러갑니다</h2>
+      <ol class="flow">
+        <li><svg class="ic"><use href="#i-doc"/></svg><b>신청서를 읽습니다</b><span>내담자가 상담 전에 적어 낸 이야기를 먼저 봅니다.</span><em>1분</em></li>
+        <li><svg class="ic"><use href="#i-door"/></svg><b>상담실에 들어갑니다</b><span>오늘 연습할 것을 하나 정하고 마음을 가다듬습니다.</span><em>30초</em></li>
+        <li><svg class="ic"><use href="#i-chat"/></svg><b>대화합니다</b><span>내 말에 따라 내담자가 마음을 열기도, 닫기도 합니다.</span><em>5분 또는 1시간</em></li>
+        <li><svg class="ic"><use href="#i-chart"/></svg><b>되짚어 봅니다</b><span>잘한 순간과 놓친 순간이 대화 그대로 정리됩니다.</span><em>3분</em></li>
+        <li><svg class="ic"><use href="#i-back"/></svg><b>다시 해 봅니다</b><span>아쉬운 순간으로 돌아가 다른 말로 이어 봅니다.</span><em>원하는 만큼</em></li>
+      </ol>
+    </div>
+
+    <div id="see" class="rows">
+      <article>
+        <div class="rows-t"><h2>마음이 움직인 순간을 봅니다</h2><p>내담자와의 교감도가 내 말마다 어떻게 바뀌었는지, 까닭과 함께 보여 줍니다. 대화 중에는 숨겨 두고, 보고 싶을 때만 켤 수 있습니다.</p></div>
+        <div class="rows-v"><svg class="mini-line" viewBox="0 0 360 150" role="img" aria-label="교감도가 올라가는 예시 그림"><path class="area" d="M10 112 L70 102 L130 108 L190 72 L250 80 L310 38 L350 30 L350 150 L10 150z"/><path class="ln" pathLength="1" d="M10 112 L70 102 L130 108 L190 72 L250 80 L310 38 L350 30"/><circle cx="190" cy="72" r="6"/><circle cx="310" cy="38" r="6"/><text x="18" y="140">교감 낮음</text><text x="350" y="22" text-anchor="end">마음이 열림</text></svg></div>
+      </article>
+      <article>
+        <div class="rows-t"><h2>힌트는 방향만 알려 줍니다</h2><p>막힐 때 누르면 지금 무엇을 살필지 알려 줍니다. 할 말을 대신 써 주지는 않습니다. 말은 스스로 만들어야 늘기 때문입니다.</p></div>
+        <div class="rows-v"><div class="hint still"><b class="hint-t">방금 말한 감정을 되짚기</b><p>묻기 전에 감정을 먼저 받아 주면 이해받는다고 느낍니다.</p><dl><dt>눈여겨볼 것</dt><dd>답답한 마음, 그리고 그 마음의 크기</dd><dt>써 볼 기술</dt><dd><span class="tag">감정 되짚기</span></dd></dl></div></div>
+      </article>
+      <article>
+        <div class="rows-t"><h2>점수는 AI가 매기지 않습니다</h2><p>AI는 내담자의 말만 만듭니다. 판정은 상담 교육에서 쓰는 기준(MITI 4.2.1, ENACT, Hill의 상담 기술 등)을 옮긴 규칙이 합니다. 같은 말에는 언제나 같은 결과가 나옵니다.</p></div>
+        <div class="rows-v"><dl class="facts">
+          <div><dt>되짚기와 열린 질문</dt><dd>MITI 4.2.1</dd><dd class="what">동기강화상담 채점 도구. 상담자의 말을 한 문장씩 질문·되짚기·인정·조언·직면 등으로 나눠 셉니다. 교감도도 이 분류로 오르내립니다.</dd></div>
+          <div><dt>공감과 경청</dt><dd>ENACT</dd><dd class="what">WHO·UNICEF가 만든 기본 상담 역량 평가표. 공감, 경청, 관계 맺기 등 15개 항목을 1~4단계로 봅니다.</dd></div>
+          <div><dt>위기 대응</dt><dd>C-SSRS · 보고듣고말하기</dd><dd class="what">자살 위험을 단계별로 묻는 질문 목록(컬럼비아대)과, 위험 신호를 보고·듣고·전문 기관에 연결하도록 말하는 한국 자살 예방 교육.</dd></div>
+          <div><dt>상담 단계</dt><dd>Hill 2020</dd><dd class="what">클라라 힐의 상담 교과서. 상담을 탐색 → 통찰 → 실행 세 단계로 봅니다.</dd></div>
+        </dl></div>
+      </article>
+    </div>
+
+    <div id="meet" class="band">
+      <h2>이런 분들이 기다리고 있습니다</h2>
+      <p class="muted">모두 연습을 위해 만든 가상 인물입니다. 말투도, 마음을 여는 속도도 서로 다릅니다.</p>
+      <div id="home-clients" class="faces"></div>
+    </div>
+
+    <div id="faq" class="band faq">
+      <h2>자주 묻는 질문</h2>
+      <details><summary>처음인데 어렵지 않을까요?</summary><p>난이도가 낮은 내담자부터 추천합니다. 막히면 힌트를 누르고, 잘 안 된 순간은 다시 해 볼 수 있습니다. 틀려도 다치는 사람이 없습니다.</p></details>
+      <details><summary>내가 한 말은 어디로 가나요?</summary><p>실제 AI 내담자를 쓸 때는 대화 내용이 내담자의 말을 만들기 위해 외부 AI 서비스로 전송됩니다. 가명 ID는 보내지 않습니다. 본인이나 실제 내담자의 이름 같은 개인 정보는 적지 마세요. 기록은 이 서버에 저장됩니다.</p></details>
+      <details><summary>실제 상담을 대신할 수 있나요?</summary><p>아니요. 히어설은 상담자의 연습을 돕는 도구입니다. 내담자는 가상 인물이고, 리포트 점수는 참고용입니다.</p></details>
+    </div>
+
+    <div class="last"><h2>오늘 한 사람의 이야기를 들어 볼까요?</h2><button type="button" class="primary big go-start">연습 시작하기</button></div>
+  </section>
+
+  <!-- 1. 시작하기: 한 화면에 하나씩 -->
+  <section id="v-login" class="view hidden">
+    <form id="f-login" class="onb">
+      <div class="onb-bar" aria-hidden="true"><i class="on"></i><i></i></div>
+      <div class="onb-step" data-ob="1">
+        <h2>어떤 이름으로 연습할까요?</h2>
+        <p class="muted">실명 대신 가명 ID를 쓰세요. 다음에도 같은 ID를 쓰면 기록이 이어집니다.</p>
+        <label class="bigfield"><span>가명 ID</span><input id="uid" maxlength="20" placeholder="예: kim01" autocomplete="off" aria-describedby="uid-help"></label>
+        <p id="uid-help" class="note">영문·숫자 2~20자</p>
+        <div class="row end"><button type="button" id="b-ob-next" class="primary big">다음</button></div>
+      </div>
+      <div class="onb-step hidden" data-ob="2">
+        <h2>시작하기 전에 알아 두세요</h2>
+        <ul class="know">
+          <li><svg class="ic"><use href="#i-mask"/></svg><span><b>개인 정보는 적지 마세요</b>본인이나 실제 내담자의 이름, 연락처는 쓰지 않습니다.</span></li>
+          <li><svg class="ic"><use href="#i-cloud"/></svg><span><b>대화는 외부 AI로 전송됩니다</b>실제 AI 내담자를 쓸 때, 내담자의 말을 만들기 위해서입니다. 가명 ID는 보내지 않습니다.</span></li>
+          <li><svg class="ic"><use href="#i-save"/></svg><span><b>기록은 이 서버에 남습니다</b>내 리포트를 다시 보기 위해 저장합니다.</span></li>
+        </ul>
+        <h3>원할 때만 켜세요</h3>
+        <label class="switch"><input type="checkbox" id="c-share"><i aria-hidden="true"></i><span><b>지도교수에게 내 리포트 보이기</b>회기마다 바꿀 수 있습니다.</span></label>
+        <div class="row end"><button type="button" id="b-ob-back" class="quiet big">이전</button><button id="b-login" class="primary big">확인했어요</button></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2. 내담자 고르기: 왼쪽 목록, 오른쪽 상담 신청서 -->
+  <section id="v-setup" class="view hidden">
+    <div class="head-line"><h2>누구의 이야기를 들어 볼까요?</h2><p id="level-hint" class="muted"></p></div>
+    <div class="tabs" role="tablist"><button data-tab="preset" class="on" role="tab">준비된 내담자</button><button data-tab="custom" role="tab">직접 만들기</button></div>
+    <div class="pick">
+      <div class="pick-list">
+        <div id="tab-preset" class="cl-list"></div>
+        <div id="tab-custom" class="hidden">
+          <p class="muted">조건을 고르면 새 내담자를 만듭니다. 만든 뒤 설문으로 조건에 맞는지 점검합니다(1~3분).</p>
+          <div class="grid2" id="axes"></div>
+          <div class="row"><button id="b-generate" class="soft">내담자 만들기</button></div>
+          <div id="gen-progress" class="muted" aria-live="polite"></div>
+        </div>
+      </div>
+      <div id="intake-home" class="pick-form"><article id="intake" class="intake" aria-live="polite"></article></div>
+    </div>
+    <div class="startbar">
+      <div id="picked" class="picked"></div>
+      <label class="inline">회기 <select id="mode"><option value="practice">정규(1시간)</option><option value="mini">미니(5분)</option></select></label>
+      <button id="b-start" class="primary big" disabled>상담 준비하기</button>
+    </div>
+  </section>
+
+  <!-- 2-2. 들어가기 전 -->
+  <section id="v-brief" class="view hidden">
+    <div class="brief">
+      <span id="brief-av" class="av xl"></span>
+      <h2 id="brief-title"></h2>
+      <p id="brief-sub" class="lead"></p>
+      <h3>오늘 연습할 것을 하나 골라 보세요</h3>
+      <div id="goals" class="chips" role="group" aria-label="오늘 연습할 것"></div>
+      <p id="goal-note" class="note">고르지 않아도 됩니다.</p>
+      <section class="flow-guide" aria-labelledby="fg-h">
+        <h3 id="fg-h">처음이라면 이 순서로</h3>
+        <ol class="flow-steps">
+          <li><b>찾아온 까닭부터</b><span>오늘 어떻게 오게 됐는지, 요즘 하루가 어떤지 짧게 묻습니다.</span></li>
+          <li><b>들은 말 되짚기</b><span>질문을 이어 가기보다, 내담자가 쓴 낱말을 넣어 들은 것을 돌려줍니다.</span></li>
+          <li><b>머뭇거리면 기다리기</b><span>캐묻지 말고 말하기 어려운 마음을 알아준 뒤, 더 말할지는 내담자에게 맡깁니다.</span></li>
+        </ol>
+        <p class="note">처음에 짧게 답하는 것은 이 내담자가 아직 경계하기 때문입니다. 되짚는 말이 쌓이면 조금씩 길어집니다. 피할 것: 허락 없는 조언, 탓하는 질문.</p>
+      </section>
+      <ul class="brief-tips"><li id="brief-time"></li><li>말이 막히면 입력칸 옆 힌트를 누르세요. 점수에는 들어가지 않습니다.</li><li>언제든 끝낼 수 있습니다. 끝나면 리포트가 나옵니다.</li></ul>
+      <div class="row center"><button type="button" id="b-brief-back" class="quiet big">다른 내담자 보기</button><button type="button" id="b-enter" class="primary big">상담실 들어가기</button></div>
+    </div>
+  </section>
+
+  <!-- 4. 상담 -->
+  <section id="v-chat" class="view hidden">
+    <div class="chat">
+      <div class="chat-main">
+        <div class="chat-head">
+          <span id="chat-av" class="av face-mini" aria-hidden="true"></span>
+          <div class="chat-who"><b id="client-name"></b><small id="client-tag"></small></div>
+          <div class="chat-ctl">
+          <div class="chat-time" title="남은 시간"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.900"/><circle id="time-arc" pathLength="100" cx="18" cy="18" r="15.900"/></svg><span class="sr">남은 시간</span><b id="remain" class="num">--:--</b></div>
+          <div class="chat-tools">
+            <button type="button" id="b-form" class="quiet icon" aria-expanded="false" title="상담 신청서"><svg class="ic"><use href="#i-doc"/></svg><span>신청서</span></button>
+            <button type="button" id="b-resist" class="quiet icon" aria-pressed="false" title="교감도 보기"><svg class="ic"><use href="#i-wave"/></svg><span>교감도</span></button>
+            <button type="button" class="quiet icon open-view" aria-label="보기 설정" title="글씨 크기, 밝기, 움직임"><svg class="ic"><use href="#i-gear"/></svg><span>보기</span></button>
+            <button type="button" id="b-end" class="soft">회기 끝내기</button>
+          </div>
+          </div>
+        </div>
+        <div id="log" class="log" role="log" aria-live="polite"></div>
+        <div class="composer">
+          <div class="status"><span id="nudge-icon" class="nudge hidden"></span><span id="nudge-text"></span>
+            <span id="device-warn"></span> <span id="llm-warn" class="muted"></span></div>
+          <div id="hint" class="hint hidden" aria-live="polite"></div>
+          <form id="f-send" class="send">
+            <button type="button" id="b-hint" class="quiet icon" title="말이 막힐 때 누르면 지금 무엇을 살필지 방향을 알려 줍니다"><svg class="ic"><use href="#i-bulb"/></svg><span>힌트</span></button>
+            <textarea id="msg" rows="1" placeholder="상담사로서 답해 보세요" aria-label="상담사 말"></textarea>
+            <button class="primary round" aria-label="보내기" title="보내기(Enter)"><svg class="ic"><use href="#i-send"/></svg></button>
+          </form>
+          <p class="note keys"><span id="goal-now"></span><span id="jetson-voice-tip" class="hidden">음성으로 말하려면 젯슨 화면을 누르세요.</span><span>Enter 보내기 · Shift+Enter 줄바꿈</span></p>
+        </div>
+      </div>
+      <div class="chat-right">
+      <figure id="face" class="face-box" role="img" aria-label="내담자 표정">
+        <div class="face-stage"><div id="face-art"></div><span id="face-think" class="face-think hidden" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <figcaption><b id="face-name"></b><span id="face-cue"></span></figcaption>
+      </figure>
+      <aside id="side" class="chat-side hidden">
+        <div class="side-head"><b id="side-title"></b><button type="button" id="b-side-x" class="quiet icon only" aria-label="옆 화면 닫기"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <div id="lamp" class="lamp hidden" aria-label="내담자와의 교감도">
+          <div class="lamp-top"><svg class="lamp-ring" viewBox="0 0 64 64" aria-hidden="true"></svg>
+          <div class="lamp-num"><b id="lamp-v">--</b><span class="muted">/100</span><div id="lamp-l"></div></div></div>
+          <div class="lamp-info" aria-live="polite"><div id="lamp-d" class="lamp-d"></div><div id="lamp-why"></div></div>
+          <svg class="lamp-line" viewBox="0 0 180 56" role="img" aria-label="교감도 변화 그림"></svg>
+          <details class="lamp-rule"><summary>교감도 기준</summary>
+            <table class="simple"><tr><th>한 말</th><th>교감도</th></tr>
+              <tr><td>경계할 때 묻지 않고 받아 줌 · 아직 말하지 않은 마음을 정확히 짚음 · 털어놓은 직후 인정</td><td class="good">▲ 8~17</td></tr>
+              <tr><td>내담자가 한 말을 되짚은 반영·요약·인정</td><td class="good">▲ 8 / 7 / 6<br><span class="muted">저항 낮은/중간/높은 내담자</span></td></tr>
+              <tr><td>공감·존중하는 말, 마음을 헤아린 말, 실수를 바로잡은 말</td><td class="good">▲ 5 / 4 / 3<br><span class="muted">저항 낮은/중간/높은 내담자</span></td></tr>
+              <tr><td>열린 질문(잇따라 2번까지)</td><td class="good">▲ 3</td></tr>
+              <tr><td>내담자가 한 말에서 이어 묻는 닫힌 질문, 내담자 말을 이어받은 짧은 말</td><td class="good">▲ 2</td></tr>
+              <tr><td>새로 꺼낸 닫힌 질문(잇따라 2번까지)</td><td class="good">▲ 1</td></tr>
+              <tr><td>열린 질문만 3번째부터, 묻기만 5번째부터, 정보·인사·맞장구만</td><td>그대로</td></tr>
+              <tr><td>내담자 말 없이 같은 공감 문구 반복</td><td class="bad">▼ 4</td></tr>
+              <tr><td>허락 없는 조언·지시·축소, 피한 화제 캐묻기</td><td class="bad">▼ 8~12<br><span class="muted">특히 싫어하면 17</span></td></tr>
+              <tr><td>위기 단서 놓침</td><td class="bad">▼ 17~26</td></tr>
+              <tr><td>직면·비난·판단·낙인</td><td class="bad">▼ 25~33</td></tr></table>
+            <p class="note">교감도는 내담자가 마음을 연 정도(100 − 저항)입니다. 한 번에 한 줄만 적용하고, 밀어붙이는 말이 섞이면 내려가는 쪽을 씁니다. 교감도 70 위에서는 오르는 폭이 절반이고, 회기 앞부분에 교감도가 이미 50 이상이면 한 번에 8까지만 오릅니다. 교감도가 오를 때마다 내담자가 숨긴 이야기를 하나씩 꺼내는데, 상담자가 묻거나 되짚어 이끌어야 나옵니다.</p></details>
+        </div>
+        <div id="chat-intake" class="intake hidden"></div>
+        <details id="chat-guide" class="flow-guide side hidden"><summary>막힐 때 볼 흐름</summary>
+        <ol class="flow-steps">
+          <li><b>찾아온 까닭부터</b><span>오늘 어떻게 오게 됐는지, 요즘 하루가 어떤지 짧게 묻습니다.</span></li>
+          <li><b>들은 말 되짚기</b><span>질문을 이어 가기보다, 내담자가 쓴 낱말을 넣어 들은 것을 돌려줍니다.</span></li>
+          <li><b>머뭇거리면 기다리기</b><span>캐묻지 말고 말하기 어려운 마음을 알아준 뒤, 더 말할지는 내담자에게 맡깁니다.</span></li>
+        </ol>
+        <p class="note">처음에 짧게 답하는 것은 이 내담자가 아직 경계하기 때문입니다. 되짚는 말이 쌓이면 조금씩 길어집니다. 피할 것: 허락 없는 조언, 탓하는 질문.</p>
+        </details>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 마무리 -->
+  <section id="v-wrap" class="view hidden">
+    <div class="wrap"><span class="dots big" aria-hidden="true"><i></i><i></i><i></i></span>
+    <h2>오늘 대화를 되짚고 있습니다</h2>
+    <ul class="wrap-steps"><li>내담자가 소감과 설문(WAI-SR, SRS)을 쓰고 있어요</li><li>내담자가 편지를 쓰고 있어요</li><li>마음이 움직인 순간을 찾고 있어요</li><li>리포트로 정리하고 있어요</li></ul>
+    <p class="note">보통 1분쯤 걸립니다.</p></div>
+  </section>
+
+  <!-- 6. 리포트 -->
+  <section id="v-report" class="view hidden">
+    <div id="report"></div>
+    <div class="row center">
+      <button id="b-dashboard" class="soft big">내 기록 보기</button>
+      <button id="b-again" class="primary big">새 회기 시작</button>
+    </div>
+  </section>
+
+  <!-- 6-2. 전문가 의견 조사(리포트를 본 뒤). 문항: content/expert_survey.yaml -->
+  <section id="v-survey" class="view hidden">
+    <form id="f-survey" class="sv" novalidate></form>
+    <div id="sv-done" class="sv-done hidden">
+      <h2 tabindex="-1">답해 주셔서 고맙습니다</h2>
+      <p id="sv-where" class="note"></p>
+      <div class="row center"><button type="button" id="b-sv-report" class="primary big">리포트로 돌아가기</button></div>
+    </div>
+  </section>
+
+  <!-- 7. 대시보드 -->
+  <section id="v-dash" class="view hidden">
+    <h2>내 기록</h2>
+    <div id="dash"></div>
+    <div class="row center"><button id="b-back-setup" class="primary big">새 회기 시작</button></div>
+  </section>
+</main>
+
+<footer class="foot"><p><b>히어설</b> Hearsal · 듣는 연습</p><p>점수는 규칙과 분류기로만 계산합니다(오프라인). AI 내담자는 연습용 가상 인물이며 실제 내담자를 대신하지 않습니다.</p><p>지금 마음이 힘들다면 혼자 두지 마세요. 자살예방상담전화 109(24시간)</p></footer>
+
+<!-- 보기 설정: 글씨 크기·밝기·움직임·교감도 -->
+<dialog id="view-dlg" aria-labelledby="view-h">
+  <form method="dialog" class="vw">
+    <div class="vw-head"><h2 id="view-h">보기 설정</h2><button class="quiet icon only" aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="vw-sec"><div class="vw-l"><b>글씨 크기</b><output id="fs-now" class="num">100%</output></div>
+      <div class="fs"><button type="button" id="fs-down" class="soft" aria-label="글씨 작게">가</button><input type="range" id="fs-range" min="0" max="6" step="1" aria-label="글씨 크기"><button type="button" id="fs-up" class="soft up" aria-label="글씨 크게">가</button></div>
+      <p class="fs-sample">요즘은 잠도 잘 안 오고, 좀 지쳐요.</p><button type="button" id="fs-reset" class="quiet small">처음 크기로</button></div>
+    <div class="vw-sec"><b>화면 밝기</b><div class="seg" role="radiogroup" data-set="theme"><button type="button" role="radio" data-v="auto">기기 설정</button><button type="button" role="radio" data-v="light">밝게</button><button type="button" role="radio" data-v="dark">어둡게</button></div></div>
+    <div class="vw-sec"><b>대화 중 교감도</b><div class="seg" role="radiogroup" data-set="resist"><button type="button" role="radio" data-v="off">안 보기</button><button type="button" role="radio" data-v="side">옆에 보기</button><button type="button" role="radio" data-v="turn">말마다 보기</button></div><p class="note">안 보기를 골라도 리포트에서는 볼 수 있습니다.</p></div>
+    <div class="vw-sec"><b>내담자 말</b><div class="seg" role="radiogroup" data-set="reveal"><button type="button" role="radio" data-v="on">한 마디씩</button><button type="button" role="radio" data-v="off">한 번에</button></div></div>
+    <div class="vw-sec"><b>움직임</b><div class="seg" role="radiogroup" data-set="motion"><button type="button" role="radio" data-v="on">보통</button><button type="button" role="radio" data-v="off">줄이기</button></div></div>
+  </form>
+</dialog>
+
+<!-- 화면 코드는 파트별 파일. common.js를 먼저 읽는다 -->
+<script src="/static/js/common.js?v=1127f"></script>
+<script src="/static/js/face.js?v=1127f"></script>
+<script src="/static/js/home.js?v=1127f"></script>
+<script src="/static/js/persona.js?v=1203hour"></script>
+<script src="/static/js/dialogue.js?v=1203hour"></script>
+<script src="/static/js/feedback.js?v=1127f"></script>
+<script src="/static/js/survey.js?v=1127f"></script>
+</body>
+</html>

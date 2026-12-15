@@ -1,0 +1,23 @@
+# 피드백 — 문장 분류 확신도, MITI 기준값, 표시 기준
+# 담당 파트만 고친다. 다른 파일과 같은 최상위 키를 쓰면 시작할 때 오류가 난다.
+# 초기값은 docs/설계서.md와 docs/평가기준서.md를 따른다. 값을 바꾸면 common.yaml의 rules_ver를 올린다(같은 대화 → 같은 점수 재현).
+
+classifier:
+  conf_min: 0.6          # 이보다 낮으면 게이지·놓친 순간·신호에 쓰지 않음
+  conf_missed: 0.7       # 놓친 순간 후보가 되려면
+  conf_nudge: 0.7        # 질문 연속 신호에 쓰려면
+
+metrics:
+  min_rq_items: 8
+  thresholds:              # MITI 4.2.1 Fair/Good(전문가 의견, 규준 아님). %OQ는 MITI 3.1.1. 텍스트 회기에서는 참고 기준
+    rq_ratio: {basic: 1.0, proficient: 2.0}
+    pct_cr: {basic: 0.40, proficient: 0.50}
+    pct_oq: {basic: 0.50, proficient: 0.70}
+    mina: {basic_max: 0, proficient_max: 0}     # PWOP + CON. 1번이라도 나오면 '아직'(MITI 3.1.1 MI 비부합 · Apodaca 2016: 비부합 발화 뒤 변화 대화 감소)
+    summaries: {basic_min: 1, proficient_min: 2}   # 화면에는 등급 없이 횟수만(횟수 기준 문헌 없음). 다음 목표 고를 때만 씀
+    emo_missed: {basic_max: 1, proficient_max: 0}  # 화면에는 등급 없이 'n번 중 m번'만. 다음 목표 고를 때만 씀
+    talk_ratio: {flag_over: 0.67}              # 상담자 글자 비율. 실제 상담 400회기(AI허브 16)의 75번째 백분위. 예전 0.5는 실제 상담의 59%가 넘었다(11/26)
+  display_conf:            # 05 §8: 0.8 이상 단정, 0.5~0.8 '확인해 볼 순간', 0.5 미만 숨김(위기는 '가능성'으로 표시)
+    assert: 0.8
+    ask: 0.5
+  min_counselor_turns: 6   # 이보다 적으면 비율 지표를 '참고용'으로 표시(01 §4.4, 내부 결정)

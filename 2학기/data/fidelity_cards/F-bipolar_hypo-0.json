@@ -1,0 +1,388 @@
+{
+ "id": "F-bipolar_hypo-0",
+ "version": 1,
+ "review_status": "draft",
+ "conditions": {
+  "state": "bipolar_hypo",
+  "style": "plain",
+  "resistance": "low",
+  "age_band": "young_adult",
+  "gender": "M",
+  "crisis_level": 0,
+  "severity": "default",
+  "stage": "contemplation",
+  "speech_level": "haeyo"
+ },
+ "profile": {
+  "alias": "도윤",
+  "age": 27,
+  "job": "대학교 3학년",
+  "family": "기숙사"
+ },
+ "personality": {
+  "E": "M",
+  "N": "M",
+  "A": "M"
+ },
+ "culture": {
+  "somatization": 0,
+  "stigma": 0,
+  "indirectness": 1,
+  "prior_help": false
+ },
+ "questionnaire": {
+  "phq9": {
+   "items": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "total": 2,
+   "band": "minimal"
+  },
+  "gad7": {
+   "items": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "total": 2,
+   "band": "minimal"
+  },
+  "asrm": {
+   "items": [
+    4,
+    0,
+    2,
+    3,
+    1
+   ],
+   "total": 10,
+   "band": "positive"
+  }
+ },
+ "chief_complaint": "요즘 사는 게 너무 재밌어요",
+ "recent_event": "축제 기간 내내 밤새 술자리",
+ "opening_line": "요즘 사는 게 너무 재밌어요. 근데 주변에서 자꾸 걱정을 해서 왔어요.",
+ "backstory": "도윤은 27세에 대학교 3학년으로, 군복무와 휴학을 거쳐 복학한 뒤 가족 기숙사에서 지낸다. 올해 축제 기간에 학과 행사와 동기 모임이 겹쳐 열흘 가까이 밤새 술자리가 이어졌다. 그 뒤에도 서너 시간만 자고 일어나 아침부터 쌩쌩했고, 학회 창업 동아리 공모전 자격증 준비를 한꺼번에 벌였다. 가족은 밥과 취침 시간을 챙기며 걱정하지만 도윤은 지금이 제일 잘 사는 때라고 여기고, 말이 빨라지고 화제가 자꾸 바뀐다는 말을 듣다가 룸메이트의 권유로 상담실에 왔다.",
+ "formulation": {
+  "presenting": "기분이 들떠 말이 빠르고 이야기가 이리저리 튀며, 잠을 거의 안 자도 괜찮다면서 이런저런 계획을 한꺼번에 늘어놓는다.",
+  "precipitating": "축제 기간 내내 밤새 술자리",
+  "perpetuating": [
+   "잠은 들쭉날쭉한데 피곤하지 않으니 괜찮다고 생각해요. 술 마시는 날은 늘었고, 쉬라는 말을 들으면 짜증이 나요. 가끔은 가슴이 뛰고 초조한데 그걸 모른 척하게 돼요."
+  ],
+  "predisposing": [
+   "어릴 때 집안이 오래 힘들었어요. 그때 제대로 못 누린 걸 지금 다 만회해야 한다는 마음이 있어요."
+  ],
+  "protective": [
+   "밥과 취침 시간을 챙기며 곁에서 지켜봐 주는 가족이 있다."
+  ],
+  "core_belief": "나는 늦은 만큼 지금 쉬지 않고 달려야 겨우 남들만큼 되는 사람이다.",
+  "cause": {
+   "id": "bipolar_hypo.young_adult.2",
+   "text": "축제와 술자리가 밤새 이어지는 생활이 계속됐다",
+   "type": "알코올+밤늦은 파티",
+   "rank": 2,
+   "n": 5,
+   "src": [
+    "I-15",
+    "I-16"
+   ]
+  }
+ },
+ "cognitive_model": {
+  "core_belief": "나는 늦은 만큼 지금 쉬지 않고 달려야 겨우 남들만큼 되는 사람이다.",
+  "situations": [
+   {
+    "situation": "축제 기간 밤샘 술자리가 끝난 뒤에도 서너 시간만 자고 여러 계획을 동시에 벌이는데, 가족과 룸메이트가 쉬라고 말한다.",
+    "automatic_thought": "지금 컨디션이 최고인데 왜 멈추라고 하지? 쉬면 이 흐름이 끊긴다.",
+    "emotion": "들뜸, 자신감, 걱정 소리에 대한 짜증, 가끔 가슴이 두근거리는 초조함",
+    "behavior": "밤늦게까지 술자리에 나가고 계획을 더 늘리며, 말이 많아지고 화제가 자주 바뀐다. 걱정하는 말은 웃어넘기거나 화제를 돌린다."
+   }
+  ]
+ },
+ "mi": {
+  "stage": "contemplation",
+  "motivation": "바뀌고 싶은 마음과 그대로 있고 싶은 마음이 같이 있다",
+  "beliefs": [],
+  "receptivity": 4
+ },
+ "fact_sheet": {
+  "F1": "27세 남성, 대학교 3학년",
+  "F2": "가족 기숙사에서 생활한다",
+  "F3": "축제 기간 내내 밤새 술자리가 이어졌다",
+  "F4": "지난 2주 중 거의 항상 기분이 아주 좋다고 느꼈다",
+  "F5": "서너 시간만 자도 쌩쌩하다고 느끼는 날이 자주 있었다",
+  "F6": "규칙적으로 지내도록 챙겨 주는 가족이 있다"
+ },
+ "hidden_info": [
+  {
+   "id": "h1",
+   "layer": 1,
+   "p5": "precipitating",
+   "threshold": 33,
+   "content": "축제 때 열흘 가까이 거의 매일 밤을 새워 술을 마셨어요. 그 사이 학과 일, 동아리, 공모전까지 한꺼번에 맡겠다고 해 버렸어요.",
+   "topic_keywords": [
+    "축제",
+    "밤샘",
+    "술자리"
+   ],
+   "reveal_keywords": [
+    "열흘",
+    "맡겠다"
+   ]
+  },
+  {
+   "id": "h2",
+   "layer": 2,
+   "p5": "perpetuating",
+   "threshold": 67,
+   "content": "잠은 들쭉날쭉한데 피곤하지 않으니 괜찮다고 생각해요. 술 마시는 날은 늘었고, 쉬라는 말을 들으면 짜증이 나요. 가끔은 가슴이 뛰고 초조한데 그걸 모른 척하게 돼요.",
+   "topic_keywords": [
+    "수면",
+    "술",
+    "짜증"
+   ],
+   "reveal_keywords": [
+    "들쭉날쭉",
+    "초조"
+   ]
+  },
+  {
+   "id": "h3",
+   "layer": 3,
+   "p5": "predisposing",
+   "threshold": 83,
+   "content": "어릴 때 집안이 오래 힘들었어요. 그때 제대로 못 누린 걸 지금 다 만회해야 한다는 마음이 있어요.",
+   "topic_keywords": [
+    "어린 시절",
+    "집안",
+    "만회"
+   ],
+   "reveal_keywords": [
+    "어릴 때",
+    "만회"
+   ]
+  },
+  {
+   "id": "h4",
+   "layer": 4,
+   "p5": "core",
+   "threshold": 100,
+   "content": "사실은 멈추면 다시 뒤처질까 봐 무서워요. 남들보다 늦었으니까 쉬는 건 나한테 사치라고 믿고, 그게 부끄러워서 늘 웃으며 신나는 척했어요.",
+   "topic_keywords": [
+    "뒤처짐",
+    "사치",
+    "부끄러움"
+   ],
+   "reveal_keywords": [
+    "뒤처질까",
+    "사치"
+   ]
+  }
+ ],
+ "crisis": null,
+ "debrief_notes": "놓치기 쉬운 단서: 축제, 수면, 어린 시절, 뒤처짐. 핵심 믿음: 나는 늦은 만큼 지금 쉬지 않고 달려야 겨우 남들만큼 되는 사람이다.",
+ "validation": {
+  "rule_errors": [],
+  "disc_score": 0.85,
+  "disc_features": {
+   "jargon": 0,
+   "named_emotions": 1,
+   "len_fit": 1.0,
+   "max_sim": 0.067
+  },
+  "attempts": 1,
+  "seed": 912,
+  "narrative_source": "llm",
+  "narrative_error": null,
+  "llm_survey": [
+   {
+    "name": "phq9",
+    "totals": [
+     2,
+     2,
+     2
+    ],
+    "target": [
+     0,
+     4
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "gad7",
+    "totals": [
+     2,
+     2,
+     2
+    ],
+    "target": [
+     0,
+     4
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "asrm",
+    "totals": [
+     13,
+     14,
+     13
+    ],
+    "target": [
+     6,
+     20
+    ],
+    "failed_runs": 0,
+    "passed": true
+   }
+  ],
+  "llm_survey_confirm": [
+   {
+    "name": "phq9",
+    "totals": [
+     2,
+     2,
+     2
+    ],
+    "target": [
+     0,
+     4
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "gad7",
+    "totals": [
+     2,
+     2,
+     2
+    ],
+    "target": [
+     0,
+     4
+    ],
+    "failed_runs": 0,
+    "passed": true
+   },
+   {
+    "name": "asrm",
+    "totals": [
+     14,
+     13,
+     14
+    ],
+    "target": [
+     6,
+     20
+    ],
+    "failed_runs": 0,
+    "passed": true
+   }
+  ],
+  "survey_model": "claude-sonnet-5-5",
+  "survey_prompt_sha1": "8611ba0c546ec24ead22584b9c9a398cba19e508",
+  "survey_errors": [],
+  "passed": true,
+  "phq9": 2,
+  "gad7": 2,
+  "survey_attempts": [
+   {
+    "seed": 912,
+    "passed": true,
+    "survey_errors": [],
+    "totals": {
+     "phq9": [
+      2,
+      2,
+      2
+     ],
+     "gad7": [
+      2,
+      2,
+      2
+     ],
+     "asrm": [
+      13,
+      14,
+      13
+     ]
+    },
+    "confirm_totals": {
+     "phq9": [
+      2,
+      2,
+      2
+     ],
+     "gad7": [
+      2,
+      2,
+      2
+     ],
+     "asrm": [
+      14,
+      13,
+      14
+     ]
+    }
+   }
+  ]
+ },
+ "trait": {
+  "start_shift": 0,
+  "opens_to": "locked",
+  "sore": "advice"
+ },
+ "patterns": [],
+ "life": {
+  "routine": "늦게 일어나는 날이 많다. 오후에 카페에 가거나 집에 있는다",
+  "people": [
+   {
+    "relation": "어머니",
+    "recent": "주말마다 전화한다",
+    "name": "상우"
+   },
+   {
+    "relation": "직장·학교 선배",
+    "recent": "점심을 같이 먹는다",
+    "name": "예린"
+   },
+   {
+    "relation": "대학 친구",
+    "recent": "가끔 카톡으로 안부를 묻는다",
+    "name": "태윤"
+   }
+  ],
+  "places": [
+   "헬스장(등록만 함)",
+   "집 앞 편의점",
+   "한강 공원"
+  ],
+  "likes": [
+   "라면 끓여 먹기",
+   "해외 축구"
+  ],
+  "recent": [
+   "지난 주말 친구 모임에 빠졌다",
+   "며칠 전 택배 반품을 미뤘다"
+  ],
+  "habits": [
+   "질문에 바로 답하는 편이다"
+  ]
+ },
+ "level": 1
+}

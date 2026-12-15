@@ -1,0 +1,9 @@
+0 alcohol/reserved/medium/middle: 통과 시도 2 {'phq9': [5, 5, 5], 'gad7': [0, 0, 0], 'audit': [11, 11, 11]} 76.8s
+1 normal/upset/medium/young_adult: 통과 시도 1 {'phq9': [2, 2, 2], 'gad7': [2, 2, 2]} 28.9s
+2 bipolar_dep/plain/high/senior: 통과 시도 1 {'phq9': [13, 13, 13], 'gad7': [9, 9, 9]} 50.1s
+3 depression/tangent/low/senior: 통과 시도 1 {'phq9': [12, 12, 12], 'gad7': [6, 6, 6]} 44.8s
+4 bipolar_hypo/tangent/low/teen: 통과 시도 1 {'phq9': [2, 2, 2], 'gad7': [2, 2, 2], 'asrm': [16, 16, 16]} 62.5s
+5 anxiety/reserved/medium/senior: 통과 시도 1 {'phq9': [8, 8, 8], 'gad7': [10, 10, 10]} 29.1s
+6 alcohol/pleasing/medium/middle: 통과 시도 3 {'phq9': [7, 7, 7], 'gad7': [2, 2, 2], 'audit': [10, 10, 10]} 119.0s
+7 normal/reserved/low/young_adult: 통과 시도 1 {'phq9': [0, 0, 0], 'gad7': [2, 2, 2]} 26.1s
+통과 8/8

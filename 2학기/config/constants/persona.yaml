@@ -1,0 +1,12 @@
+# 페르소나 생성·평가 — 설문 점검 횟수, 다시 뽑기
+# 담당 파트만 고친다. 다른 파일과 같은 최상위 키를 쓰면 시작할 때 오류가 난다.
+# 초기값은 docs/설계서.md와 docs/평가기준서.md를 따른다. 값을 바꾸면 common.yaml의 rules_ver를 올린다(같은 대화 → 같은 점수 재현).
+
+persona:
+  survey_runs: 3
+  survey_max_range: 4
+  # 1차 통과 뒤 새 시드로 한 번 더 점검한다. 합계 흔들림이 점수대 폭과 비슷해 한 번의 통과는 운일 수 있다 [설계 제안]
+  survey_confirm_seed_offset: 500
+  # 점검에 떨어지면 시드를 바꿔 다시 뽑는다(거부 표집, docs/research/04 §8.2). 횟수는 [설계 제안]
+  survey_max_attempts: 5
+  max_regen: 3

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>히어설 내담자</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/jetson.css">
+  <script defer src="/js/face.js"></script>
+  <script defer src="/js/jetson.js"></script>
+</head>
+<body class="jetson-screen">
+  <main aria-label="히어설 내담자 화면">
+    <div id="character" role="img" aria-label="내담자 캐릭터" hidden></div>
+    <p id="status" role="status">상담 서버를 찾는 중…</p>
+  </main>
+  <section id="voice-panel" aria-label="음성 상담" hidden>
+    <p id="voice-status" role="status"></p>
+    <div id="voice-review" hidden>
+      <label for="voice-draft">인식된 문장</label>
+      <textarea id="voice-draft" rows="2" maxlength="600"></textarea>
+      <div class="voice-actions">
+        <button id="voice-send" type="button">문장 보내기</button>
+        <button id="voice-cancel" type="button">다시 말하기</button>
+      </div>
+    </div>
+  </section>
+  <output id="face-size" aria-live="polite" hidden></output>
+  <div id="voice-dot" aria-hidden="true" hidden></div>
+  <div id="voice-recording" aria-hidden="true" hidden><span class="recording-dot"></span>녹음 중</div>
+  <div id="voice-tap" aria-hidden="true" hidden></div>
+  <button id="fullscreen" type="button" aria-label="전체화면" title="전체화면">⛶</button>
+</body>
+</html>

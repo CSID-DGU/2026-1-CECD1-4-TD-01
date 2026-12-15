@@ -1,0 +1,220 @@
+# 내담자 행동(act) 목록. 규칙이 매 턴 행동을 하나 먼저 고르고, LLM은 그 행동으로 대사만 쓴다(docs/개선목록_1121.md B1).
+# 근거: PatientAct(2026) 반응→행동→저항 형태 순서 선택, ConsistentMI(2025) 상태별 행동 분포, PsyCLIENT(2026) 행동 표지 궤적
+#       (+행동 4.50→5.11/7점). 직전 2턴과 같은 행동은 고르지 않는다(PatientAct 직전 행동 입력). docs/research/10 §3·§5.
+# 행동 이름·가중치·길이는 [설계 제안]이다. 실측(tools/persona_eval.py)으로 고친다.
+#
+# guide: 프롬프트 [이번 행동] 줄에 그대로 들어간다(대사에 쓰지 않는 지시).
+# length: 공백 뺀 글자 수 [최소, 최대]. 스타일 길이와 겹치는 구간을 쓴다(generate.py). sent: 최대 문장 수
+# pool: 재생성에 실패했을 때 쓰는 대사(최근 대사와 겹치지 않는 것을 고른다). {topic}은 카드의 화제(직업·주요 호소)로 채운다
+acts:
+  surface:
+    label: 표면 사실
+    guide: "지금 상황의 겉으로 드러난 사실 하나만 말한다. 왜 그런지, 속마음은 말하지 않는다."
+    length: [12, 60]
+    sent: 2
+    pool: ["요즘 {topic} 때문에 좀 정신이 없어요.", "그냥 하루하루 비슷하게 지내요.", "별다른 건 없고, 해야 할 건 하고 있어요.",
+           "요즘은 집이랑 {place} 왔다 갔다 하는 게 다예요.", "딱히 달라진 건 없어요. 그냥 좀 바빠요."]
+  episode:
+    label: 구체 일화
+    guide: "요즘 생활의 한 장면을 짧게 말한다. 장소·사람·행동 가운데 한두 가지만 넣고, '지난주 수요일'처럼 날짜를 꼭 집어 말하지 않는다. 생활 세부는 카드에 맞게 지어내도 되지만 증상·숨긴 사정은 지어내지 않는다."
+    length: [30, 110]
+    sent: 3
+    pool: ["지난주에도 {place}에서 그냥 멍하니 앉아 있다가 왔어요.", "어제도 {person}이랑 얘기하다가 그냥 대충 웃고 넘겼어요.",
+           "주말에는 거의 집에만 있었어요. 뭘 했는지 잘 기억도 안 나요.", "며칠 전에 {place} 가는 길에 갑자기 다 귀찮아져서 그냥 돌아왔어요."]
+  feel:
+    label: 감정 비치기
+    guide: "감정 이름을 붙이지 말고 몸이나 행동으로 지금 기분을 살짝 비친다."
+    length: [12, 60]
+    sent: 2
+    pool: ["그 얘기 하니까 괜히 어깨가 좀 굳네요.", "…그냥 좀 무거워요, 그런 생각 하면.", "말하다 보니까 좀 답답해지네요.",
+           "요즘 한숨이 좀 늘었어요.", "그 생각 하면 괜히 손에 힘이 빠져요."]
+  disclose:
+    label: 털어놓기
+    guide: "아래 [털어놓을 내용]을 자기 말로 처음 털어놓는다. 망설이며 시작해도 되지만 내용은 꼭 말한다."
+    length: [25, 120]
+    sent: 3
+    pool: []
+  ask_back:
+    label: 되묻기
+    guide: "상담자에게 짧게 되묻는다(예: 다른 사람들도 그래요? / 그게 무슨 말이에요? / 얘기하면 뭐가 달라져요?). 앞에서 이미 되물은 말은 다시 쓰지 않는다. 상담자처럼 조언하지 않는다."
+    length: [8, 40]
+    sent: 2
+    pool: ["그걸 왜 물어보세요?", "다른 사람들도 다 그런가요?", "그런 거 얘기하면 뭐가 달라져요?", "그게… 꼭 말해야 되는 거예요?",
+           "그런 건 어떻게 아세요?"]
+  deflect:
+    label: 화제 돌리기
+    guide: "방금 물은 것 대신 가까운 다른 생활 이야기로 슬쩍 넘어간다. 핵심은 말하지 않는다."
+    length: [15, 80]
+    sent: 2
+    pool: ["아, 근데 오늘 오는 길에 차가 엄청 막혔어요.", "그것보다… 요즘 날씨가 너무 오락가락하네요.", "그 얘기는 그렇고, {place}는 요즘 좀 바빠요.",
+           "음… 근데 여기 오래 걸려요?"]
+  minimize:
+    label: 축소
+    guide: "문제를 작게 말한다(별거 아니다, 다들 그렇다). 그래도 말끝에 조금 걸리는 마음이 남는다."
+    length: [10, 55]
+    sent: 2
+    pool: ["별거 아니에요. 다들 이 정도는 하고 사니까요.", "제가 좀 예민한 거겠죠, 뭐.", "그렇게 큰일은 아니에요. 그냥 좀 피곤한 거예요.",
+           "남들도 다 비슷하잖아요."]
+  yes_but:
+    label: 네, 근데
+    guide: "상담자 말에 일단 '네'라고 받은 뒤 '근데'로 그게 잘 안 되는 이유나 망설임을 말한다."
+    length: [15, 70]
+    sent: 2
+    pool: ["네, 그건 아는데요… 근데 그게 잘 안 돼요.", "그렇긴 한데, 막상 하려면 손이 안 가요.", "네… 근데 그거 해 봤는데 별로였어요.",
+           "말은 쉬운데요, 저는 좀 다른 것 같아요."]
+  blame:
+    label: 남 탓
+    guide: "힘든 이유를 주변 사람이나 상황 탓으로 말한다. 자기 잘못이라고는 아직 말하지 않는다."
+    length: [15, 70]
+    sent: 2
+    pool: ["솔직히 제가 그런 게 아니라 주변이 다 그렇게 만든 거예요.", "{person}만 아니었어도 이렇게까진 안 됐을 거예요.",
+           "상황이 그런 걸 어떡해요.", "다들 저한테만 뭐라고 하니까요."]
+  refuse:
+    label: 짧게 거절
+    guide: "그 이야기는 하고 싶지 않다고 짧게 말한다. 이유는 말하지 않는다."
+    length: [5, 30]
+    sent: 1
+    pool: ["그건 별로 말하고 싶지 않아요.", "그 얘기는… 나중에 할게요.", "그건 좀 넘어가면 안 될까요?", "음, 그건 말하기 좀 그래요.",
+           "그건 패스할게요."]
+  minimal:
+    label: 최소 응답
+    guide: "한두 마디로만 답한다(네 / 그냥요 / 글쎄요 같은 말). 아무 정보도 더하지 않는다."
+    length: [1, 14]
+    sent: 1
+    pool: ["네.", "그냥요.", "글쎄요.", "뭐… 그래요.", "잘 모르겠어요.", "음…", "그런가 봐요.", "아마도요."]
+  hurt:
+    label: 상처·위축
+    guide: "방금 상담자 말에 마음이 상했다. 짧게, 서운함이나 위축이 보이게 말한다. 맞받아 욕하거나 공격하지 않는다."
+    length: [8, 45]
+    sent: 2
+    pool: ["…그런 말 들으려고 온 건 아닌데요.", "그렇게 말씀하시니까 좀… 더 말하기 싫어지네요.", "제가 그렇게 이상한가요.",
+           "…네, 알겠어요.", "그 말은 좀 아프네요.", "괜히 왔나 봐요."]
+  end:
+    label: 회기 종료
+    guide: "더는 이야기하고 싶지 않아 상담을 끝내겠다고 말한다."
+    length: [10, 45]
+    sent: 2
+    pool: ["오늘은 여기까지 할게요. 더는 못 있겠어요.", "죄송한데 그만할게요. 이런 말 듣고 싶지 않아요.", "저 그냥 갈게요."]
+  change:
+    label: 변화 말
+    guide: "조금은 달라지고 싶다는 마음을 조심스럽게, 짧게 비친다. 갑자기 다 나아졌다고 하지 않는다."
+    length: [15, 70]
+    sent: 2
+    pool: ["이대로 계속 가는 건 좀 아닌 것 같긴 해요.", "뭐라도 조금은 바꿔 보고 싶긴 해요.", "예전처럼은 아니어도, 조금만 나아졌으면 좋겠어요."]
+
+  try:         # 11/26 세 번째 요청: 다독이기만 하지 않고 기법(호흡·명상·이완·작은 과제)까지 권하는 흐름. 규칙(content/difficulty.yaml try)이 정한다
+    label: 제안 받아 보기
+    guide: "방금 상담자가 권하거나 같이 해 보자고 한 방법을 받아들인다. 다 믿지는 않지만 '한번 해 볼게요'처럼 조심스럽게 해 보거나, 같이 해 본 느낌을 솔직하게 짧게 말한다(조금 가라앉았다, 어색했다). 이 사람다운 걱정 하나를 덧붙여도 된다. 갑자기 다 나아졌다고 하지 않는다."
+    length: [15, 70]
+    sent: 2
+    pool: ["한번 해 볼게요. 잘될지는 모르겠지만요.", "해 보니까 아주 조금은 가라앉는 것 같기도 해요.", "어색하긴 한데, 그 정도는 해 볼 수 있을 것 같아요."]
+
+  # 새 부정 반응 4가지(11/26 개선 요청 1번). 기본 확률표(by_stage)에는 없고, 난이도 변수(content/difficulty.yaml)가
+  # 상담자 말의 종류와 이 사람의 변수 값에 따라 가중치를 더할 때만 나온다. 1~2단계 내담자는 거의 고르지 않는다.
+  # 근거: MI 4판(Miller & Rollnick 2023)의 불화(discord) 신호 — 방어하기, 맞서기(squaring off), 끼어들기, 관계 끊기 /
+  #       Hill 2020 내담자 저항 유형 / PatientAct(2026) 저항 형태
+  attack:
+    label: 날 선 반박
+    guide: "방금 상담자 말이 거슬렸다. 날을 세워 짧게 맞받는다(예: 선생님이 제 사정을 어떻게 아세요? / 그건 너무 쉽게 하시는 말씀이죠). 욕·모욕·위협은 하지 않는다. 상담자를 가르치려 들지 않는다."
+    length: [8, 50]
+    sent: 2
+    pool: ["선생님이 제 사정을 어떻게 아세요?", "그건 너무 쉽게 하시는 말씀이죠.", "그런 말은 저도 지겹게 들었어요.",
+           "제가 그걸 몰라서 이러는 거 아니거든요.", "다 아는 것처럼 말씀하시네요."]
+  doubt:
+    label: 의심·불신
+    guide: "상담자가 내 말을 제대로 듣는지, 이 상담이 정말 도움이 될지 의심을 내비친다. 빈정대지는 않고 담담하게 말한다."
+    length: [12, 55]
+    sent: 2
+    pool: ["이런다고 뭐가 달라질지 잘 모르겠어요.", "선생님도 결국 다른 사람들이랑 같은 말 하실 것 같은데요.",
+           "솔직히 상담이 무슨 도움이 될지 모르겠어요.", "제 얘기 들으면 다들 비슷하게 말하더라고요."]
+  excuse:
+    label: 변명·합리화
+    guide: "문제가 되는 행동이나 상황을 그럴 만한 이유로 설명하며 정당화한다(누구나 그 정도는 한다, 그래야 버틴다, 사정이 있다). 인정하거나 사과하지 않는다."
+    length: [15, 70]
+    sent: 2
+    pool: ["그 정도는 다들 하잖아요. 저만 그런 것도 아니고요.", "그거라도 안 하면 버틸 수가 없어요.",
+           "사정을 알면 그렇게 말씀 못 하실 거예요.", "{topic} 때문에 어쩔 수 없는 거예요. 제가 좋아서 그러는 게 아니라."]
+  reject_advice:
+    label: 조언 거부
+    guide: "방금 들은 제안이나 지시를 받아들이지 않는다. 내 상황에서는 안 되는 이유를 하나 들어 분명히 거절한다. '네, 근데'로 돌려 말하지 않는다."
+    length: [10, 60]
+    sent: 2
+    pool: ["그건 제 상황에선 안 돼요.", "그거 해 봤는데 소용없었어요.", "말은 쉽죠. 그렇게 할 수 있으면 여기 안 왔죠.",
+           "그렇게 하라고 하셔도 저는 못 해요."]
+
+  ignore:      # 11/26 두 번째 요청: 무시. Miller & Rollnick(1991) 저항 행동의 '무시하기'(대답 안 함·딴소리·흘려듣기)
+    label: 무시·딴소리
+    guide: "방금 상담자 말에 제대로 답하지 않는다. 짧게 흘려 넘기거나('몰라요', '네네') 그 말은 건너뛰고 다른 이야기를 한다. 화내거나 따지지는 않는다."
+    length: [2, 40]
+    sent: 1
+    pool: ["몰라요.", "네네, 그건 됐고요.", "글쎄요. 그런 생각은 안 해 봤어요.", "그건 잘 모르겠고요. 요즘은 그냥 바빠요."]
+
+  # 회기 마무리(기승전결의 '결'). 상담자가 정리·마무리하면 규칙이 이 행동으로 정한다(lab/rules/client_act.is_closing).
+  # 실제 상담의 종결 단계: 요약 확인, 회기 소감, 다음 회기로 이어 갈 것(Hill 2020 Helping Skills 종결 단계, MI의 요약·다리 놓기)
+  close:
+    label: 마무리 반응
+    guide: "상담자가 오늘을 정리하고 있다. 정리가 맞으면 맞다고, 다르면 어디가 다른지 짧게 말한다. 오늘 이야기해 본 느낌을 지금 기분 그대로 한 문장 덧붙인다(편했으면 편했다고, 별로였으면 담담하게). 새 이야기는 꺼내지 않는다."
+    length: [15, 70]
+    sent: 2
+    pool: ["네, 대충 그런 것 같아요. 오늘은 얘기해서 조금 정리된 느낌이에요.", "맞아요. 말하고 나니까 좀 덜 답답하네요.",
+           "네… 다음에 오면 또 얘기해 볼게요.", "그 정도인 것 같아요. 오늘은 여기까지만 할게요."]
+
+# 마음 상태별 기본 확률(가중치). disclose·hurt·end·close는 규칙이 따로 정해서 여기에 없다.
+by_stage:
+  guarded:  {minimal: 3, surface: 3, refuse: 1.5, ask_back: 1.5, deflect: 1, minimize: 2}
+  hesitant: {surface: 3, minimize: 1.5, episode: 1.5, ask_back: 1, deflect: 1, feel: 1, minimal: 1}
+  engaged:  {episode: 3, surface: 2, feel: 2.5, ask_back: 0.7, blame: 1, deflect: 0.5, yes_but: 0.5}
+  open:     {feel: 3, episode: 3, blame: 1, ask_back: 0.5, change: 1, surface: 1.5}
+  deep:     {feel: 3, episode: 2.5, change: 2.5, surface: 1, ask_back: 0.5}
+# 마음이 닫힌 턴(방금 신뢰가 떨어짐), 피하는 화제를 건드린 턴
+closed:  {hurt: 2, refuse: 2, minimal: 2, ask_back: 1, yes_but: 1, minimize: 1}
+blocked: {refuse: 3, deflect: 2, surface: 2, minimize: 1.5, minimal: 1}
+# 상담자 말에 따라 곱하는 값(코드 → {행동: 배수})
+by_counselor:
+  PWOP: {yes_but: 4, minimize: 1.5, ask_back: 1.5}
+  PWP:  {yes_but: 2, change: 1.5}
+  CON:  {hurt: 3, refuse: 2, blame: 1.5}
+  # 질문을 받으면 대개 답한다. 되묻기·화제 돌리기만 줄인다(r1: "제일 자주 연락하는 사람은?" → "다른 사람들도 다 그런가요?"가 안 통하는 느낌을 줌)
+  # 언제·어떻게를 물었는데 남 탓으로 답하면 동문서답이 된다(11/26 "언제부터 그러셨어요?")
+  CQ:   {surface: 2, minimal: 1.5, feel: 0.5, episode: 0.6, ask_back: 0.4, deflect: 0.6, blame: 0.4}
+  OQ:   {episode: 1.8, surface: 1.3, ask_back: 0.4, deflect: 0.6, blame: 0.4}
+  SR:   {feel: 1.5, episode: 1.3}
+  CR:   {feel: 2, episode: 1.3, change: 1.3}
+  SUM:  {feel: 1.3, change: 1.5}
+  AF:   {feel: 1.3, minimize: 1.3}
+# 대화 스타일에 따라 곱하는 값
+by_style:
+  plain:    {}
+  upset:    {ask_back: 2, blame: 2, refuse: 1.5, minimal: 0.7}
+  verbose:  {episode: 2, deflect: 1.5, minimal: 0.2, refuse: 0.5}
+  reserved: {minimal: 2.5, refuse: 1.3, episode: 0.5}
+  tangent:  {deflect: 3, episode: 1.5}
+  pleasing: {minimize: 2, yes_but: 1.5, refuse: 0.3, blame: 0.3}
+# 저항이 높으면 곱하는 값
+by_resistance:
+  low:    {refuse: 0.5, minimize: 0.7}
+  medium: {}
+  high:   {refuse: 1.5, minimize: 1.5, yes_but: 1.3, ask_back: 1.3}
+recent_block: 2       # 직전 몇 턴의 행동을 다시 고르지 않을지
+# 상담사가 묻거나 되짚지 않았거나(맞장구·정보만) 질문만 되풀이할 때: 짧게 답하고 기다린다(상담사가 이끌어야 따라온다) [설계값]
+passive: {minimal: 2, surface: 1.3, episode: 0.3, feel: 0.5, change: 0.3, blame: 0.6}
+# 달라지고 싶다는 말이 회기 3번째 대사나 약·상담 경험을 물은 답으로 나왔다(11/26 실제 AI 회기). 실제 상담에서 변화 말은
+# 되짚기 다음 단계(전2 8.2%)에 가장 많다(docs/research/16). 앞 단계에서는 고르지 않고, 닫힌 질문에는 드물게 고른다 [설계값]
+change_not_in: [기, 승, 승2]
+change_on_cq: 0.3
+ask_back_unasked: 0.4  # 상담자가 묻지 않고 되짚거나 공감했을 때 되묻기에 곱하는 값 [설계값]
+overused: 0.4         # 최근 6턴에 두 번 쓴 행동에 곱하는 값 [설계값]
+
+# 감정 칸(B7). 이웃한 감정으로만 한 칸씩 움직인다(AnnaAgent의 가까운 감정 섭동). 이름은 대사에 쓰지 않는다
+emotions:
+  flat:    {label: 무덤덤, next: [tired, wary, easing]}
+  tired:   {label: 지침, next: [flat, hurt, anxious]}
+  wary:    {label: 경계, next: [flat, annoyed, anxious]}
+  annoyed: {label: 짜증, next: [wary, hurt]}
+  hurt:    {label: 서운함, next: [tired, annoyed, relieved]}
+  anxious: {label: 불안, next: [wary, tired, relieved]}
+  relieved: {label: 안도, next: [anxious, easing, hurt]}
+  easing:  {label: 조금 편함, next: [relieved, flat]}
+emotion_start: {normal: flat, depression: tired, bipolar_dep: tired, anxiety: anxious, bipolar_hypo: easing, alcohol: flat}
+# 사건별로 향할 감정
+emotion_target: {drop: hurt, abuse: hurt, rise: easing, reveal: relieved, closed: wary}
